@@ -1,0 +1,17 @@
+{
+ "name": "カワラボガチャ",
+ "short_name": "カワラボガチャ",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1c1222",
+ "theme_color": "#1c1222",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
