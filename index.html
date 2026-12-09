@@ -754,6 +754,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <h3>カードの画像</h3>
       <div class="srw col"><span>カードの絵<small id="setImgN"></small></span><div class="sseg" id="setMine"><button data-v="true">自分の画像</button><button data-v="false">デフォルト</button></div></div>
       <div class="srw col"><span>画像リスト（JSON）<small id="dimN"></small></span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><label class="filebtn">JSONを読み込む<input type="file" accept=".json,application/json" id="dimF" hidden></label><button class="mini" id="dimDel">読み込んだ画像を消す</button></div></div>
+      <div class="srw col"><span>オフライン用画像の一括保存<small id="ofN"></small></span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><button class="mini" id="ofGo">まとめて保存</button><button class="mini" id="ofDel">保存した画像を消す</button></div><div style="height:6px;border-radius:3px;background:#f1e4ee;margin-top:8px;overflow:hidden"><i id="ofBar" style="display:block;height:100%;width:0;background:#ff5c9a;border-radius:3px;transition:width .3s"></i></div></div>
       <p class="snote">1枚ずつの画像は、カード（図鑑）でカードを押すと出てくる詳細画面から設定できるよ。</p>
     </div>
     <div class="pnl sg" id="setVenP">
@@ -2539,7 +2540,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='3.6.1';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='3.6.2';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
@@ -5178,6 +5179,37 @@ function devUI(msg){const n=$('devN'),b=!!localStorage.getItem('kawalab-devbak')
  const a=$('devAll');if(a)a.onclick=()=>{if(!ok())return;try{if(!localStorage.getItem('kawalab-devbak'))localStorage.setItem('kawalab-devbak',localStorage.getItem('kawalab-gacha-v1')||JSON.stringify(st))}catch(e){return devUI('保存できなかったので中止したよ')}
   let n=0;CARDS.forEach(c=>{if(!owned(c.id)){addInv(c.id,c.r,1);n++}});save();SE.sel();rerender();devUI(`${n}枚を持ってる状態にしたよ。「元に戻す」で押す前に戻せるよ`)};
  const u=$('devUndo');if(u)u.onclick=()=>{if(!ok())return;const b=localStorage.getItem('kawalab-devbak');if(!b)return devUI();try{localStorage.setItem('kawalab-gacha-v1',b);localStorage.removeItem('kawalab-devbak')}catch(e){return}xLock=true;location.reload()};devUI()})();
+
+
+// オフライン用画像の一括保存：画像リストの画像を、アプリの保存領域（Cache API）に入れておく。表示はService Workerが保存分を返す
+const OFC='klg-img-v1',OF={run:false,saved:0,total:0,todo:0,done:0,fail:0,msg:''};
+const ofOK=()=>'caches' in window&&!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+const ofWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function ofCount(){const us=[...new Set(Object.values(DIM.m))];OF.total=us.length;OF.saved=0;if(!('caches' in window)||!us.length)return;try{const c=await caches.open(OFC),ks=new Set((await c.keys()).map(r=>r.url));OF.saved=us.filter(u=>ks.has(new Request(u).url)).length}catch(e){}}
+function ofUI(){const n=$('ofN');if(!n)return;let t;
+ if(!ofOK())t='ホーム画面に追加したアプリ版で使えるよ。保存した画像は、ネットがなくても表示されるよ';
+ else if(!OF.total)t='先に画像リスト（JSON）を読み込んでね';
+ else if(OF.run)t=`保存中… ${OF.done+OF.fail} / ${OF.todo}枚（失敗 ${OF.fail}枚）。ライブやガチャの演出中はひと休みするよ`;
+ else t=`保存済み ${OF.saved} / ${OF.total}枚${OF.fail?`（前回の失敗 ${OF.fail}枚。もう一度押すと、保存していない分だけ取りに行くよ）`:''}。個人で楽しむ範囲で使ってね`;
+ n.textContent=OF.msg||t;const b=$('ofBar');if(b)b.style.width=(OF.run?(OF.todo?100*(OF.done+OF.fail)/OF.todo:0):(OF.total?100*OF.saved/OF.total:0))+'%';
+ const g=$('ofGo');if(g){g.disabled=!ofOK()||!OF.total;g.textContent=OF.run?'止める':'まとめて保存'}const d=$('ofDel');if(d)d.disabled=OF.run||!OF.saved}
+async function ofOne(c,u){
+ // CORSに対応している配信元は、中身の確かめられる形で保存
+ try{const r=await fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok&&/^image\//.test(r.headers.get('content-type')||'')){await c.put(u,r);return true}}catch(e){if(e&&e.name==='QuotaExceededError')throw e}
+ // 対応していない配信元：画像として表示できるか確かめてから、そのままの形（opaque）で保存
+ const ok=await new Promise(res=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>res(i.naturalWidth>0);i.onerror=()=>res(false);i.src=u});if(!ok)return false;
+ const r=await fetch(u,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'});if(r.type!=='opaque'&&!r.ok)return false;await c.put(u,r);return true}
+async function ofRun(){if(OF.run){OF.run=false;return}if(!ofOK())return ofUI();OF.msg='';await ofCount();if(!OF.total)return ofUI();
+ OF.run=true;OF.done=0;OF.fail=0;let c;try{c=await caches.open(OFC)}catch(e){OF.run=false;return ofUI()}
+ const have=new Set((await c.keys()).map(r=>r.url)),todo=[...new Set(Object.values(DIM.m))].filter(u=>!have.has(new Request(u).url));OF.todo=todo.length;ofUI();
+ for(const u of todo){if(!OF.run)break;
+  // ライブ・ガチャの演出中やアプリが裏にいるあいだは取りに行かない
+  while(OF.run&&(document.documentElement.classList.contains('ovl')||document.hidden))await ofWait(1500);if(!OF.run)break;
+  try{if(await ofOne(c,u))OF.done++;else OF.fail++}catch(e){OF.fail++;if(e&&e.name==='QuotaExceededError'){OF.msg='端末に保存できる量がいっぱいになったので止めたよ';break}}
+  ofUI();await ofWait(300)}
+ OF.run=false;await ofCount();ofUI()}
+(()=>{const g=$('ofGo');if(g)g.onclick=()=>{SE.sel();ofRun()};const d=$('ofDel');if(d)d.onclick=async()=>{SE.sel();try{await caches.delete(OFC)}catch(e){}OF.fail=0;OF.msg='';await ofCount();ofUI()};ofCount().then(ofUI)})();
+{const _rs3=renderSettings;renderSettings=function(){const r=_rs3.apply(this,arguments);if(!OF.run)ofCount().then(ofUI);else ofUI();return r}}
 
 }
 </script>
