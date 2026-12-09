@@ -1,6 +1,6 @@
 {
- "name": "カワラボガチャ",
- "short_name": "カワラボガチャ",
+ "name": "カワラボカードステージ",
+ "short_name": "カワラボカードステージ",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>カワラボガチャ</title>
+<title>カワラボカードステージ</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="カワラボガチャ">
+<meta name="apple-mobile-web-app-title" content="カワラボカードステージ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#1c1222">
 <meta name="robots" content="noindex,nofollow">
@@ -105,7 +105,7 @@ html.arn body .kchip{display:none!important}
 
 <section class="view home" data-view="home">
   <div class="hm3" id="hm3">
-    <div class="h3-top"><div class="h3-logo" id="h3Logo" aria-label="カワラボガチャ"></div><div class="h3-tip" role="status"><b>TIP</b><span id="h3TipT"></span></div></div>
+    <div class="h3-top"><div class="h3-logo" id="h3Logo" aria-label="カワラボカードステージ"></div><div class="h3-tip" role="status"><b>TIP</b><span id="h3TipT"></span></div></div>
     <div class="h3-mid">
       <div class="h3-oshi" id="h3Oshi"></div>
       <div class="h3-side"><button class="h3-col" data-cs="dex" id="h3Col" aria-label="図鑑を見る"></button><div class="h3-fn" id="h3Fn"></div></div>
@@ -724,7 +724,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <h2 class="vt">メニュー</h2>
     <div class="mn-grid" id="mnGrid"></div>
-    <p class="mn-ver">カワラボガチャ バージョン <b id="mnVer"></b></p>
+    <p class="mn-ver">カワラボカードステージ バージョン <b id="mnVer"></b></p>
     <p class="mn-note">非公式のファンメイドゲームです。KAWAII LAB.、アソビシステム、各グループとは関係ありません。写真・ロゴは使っていません。</p>
   </div>
 </section>
@@ -2439,6 +2439,20 @@ html.dbg-noled .ledgl{display:none}
 /* 画像リストの初期画像：MVのサムネイル（上下の黒い帯つき）は少し拡大して帯を隠す／スロットは名前を隠す */
 img[src*="/hqdefault"]{object-position:50% 50%!important;transform:scale(1.34)}
 .sy .smv{display:none}.sy.im .smv{display:block}.sy.im .sn{display:none!important}
+
+/* ガチャ結果：枠は細く、カード本体を大きく（枠の色はレアリティごとのまま） */
+.sum .grid.g10>.card,.res .grid>.card{padding:3px;border-radius:11px}
+.sum .grid.g10>.card .in,.res .grid>.card .in{border-radius:8px}
+/* アンコール：暗転 → 声とペンライトが少しずつ → 静寂 → 一気に点灯 */
+.arena.encd :is(.vbg,.mach,.led,.lvhud,.lvset,.spinrow,.ledgl){opacity:.1;transition:opacity .9s ease}
+.arena.encd .lvcrowd i{background:#ffffff12;box-shadow:none}
+.arena.encd .lvcrowd i.el{background:var(--c,#fff);box-shadow:0 0 6px var(--c,#fff)}
+.encv{position:absolute;left:50%;top:30%;z-index:3;pointer-events:none;white-space:nowrap;font-family:"Mochiy Pop One",sans-serif;font-size:30px;color:#fff;text-shadow:0 0 14px #ff6fb0,0 2px 0 #0008;
+ transform:translate(-50%,-50%) scale(calc(.78 + var(--k,0)*.11));opacity:calc(.4 + var(--k,0)*.15);transition:transform .5s ease-out,opacity .5s ease-out}
+.encw{position:absolute;inset:0;pointer-events:none;z-index:4}
+.encw.out{opacity:0;transition:opacity .2s}
+
+.em .emk{font-size:.66em;white-space:nowrap;letter-spacing:-.02em}
 </style>
 <script>
 // 中身だけをスクロールする入れ物（タブやHUDが一緒に動かないように）
@@ -2540,7 +2554,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='3.6.2';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='3.6.4';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
@@ -3209,7 +3223,7 @@ async function revealOne(o,i,n,auto,label){
  $('sct').textContent=label||(n>1?`${i+1} / ${n}`:'');
  stage.classList.remove('ray','rLR','rUR','rSSR','dark');$('info').className='info';$('info').innerHTML='';
  const back=lrish?'b-LR':r==='UR'?'b-UR':'';
- $('reveal').innerHTML=`<div class="tilt" id="tilt"><div class="flipper" id="flp"><div class="face back ${back}"><div class="em">カワラボ<br>ガチャ</div></div><div class="face front">${card(c,{div:true})}</div></div></div>`;
+ $('reveal').innerHTML=`<div class="tilt" id="tilt"><div class="flipper" id="flp"><div class="face back ${back}"><div class="em">カワラボ<br><small class="emk">カードステージ</small></div></div><div class="face front">${card(c,{div:true})}</div></div></div>`;
  SE.whoosh();
  await anim($('reveal'),[{transform:'translate(-50%,40%) scale(.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:skip?0:420,easing:'cubic-bezier(.3,1.3,.5,1)'});
  if(skip)return;
@@ -4032,12 +4046,12 @@ function chanceLogo(){kdefs();return `<svg class="klogo clogo" viewBox="0 0 400 
 // 上乗せの「＋2」
 function plusLogo(n){kdefs();return `<svg class="klogo plogo" viewBox="0 0 230 170" role="img" aria-label="プラス${n}" font-family="${LOGOF}" font-weight="900"><g class="kl-burst"><path d="${kburst(115,92,118,64,14)}" fill="url(#kgBurst)" opacity=".8"/></g>${t3('+'+n,115,138,142,190,'url(#kgGold)','#7a2a00')}${kstar(200,30,14)}${kstar(26,128,10,'#ffe27a')}</svg>`}
 // ゲームのタイトルロゴ（非公式ファンメイド）
-function titleLogo(cls=''){kdefs();return `<svg class="klogo tlogo ${cls}" viewBox="0 0 400 210" role="img" aria-label="カワラボガチャ" font-family="${LOGOF}" font-weight="900">
+function titleLogo(cls=''){kdefs();return `<svg class="klogo tlogo ${cls}" viewBox="0 0 400 210" role="img" aria-label="カワラボカードステージ" font-family="${LOGOF}" font-weight="900">
  <g transform="rotate(-13 64 120)"><rect x="22" y="58" width="84" height="118" rx="10" fill="url(#kgCard)" stroke="#ffd23f" stroke-width="4"/><rect x="30" y="66" width="68" height="102" rx="6" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>${kstar(64,108,16,'#ff7ab6')}</g>
  <g transform="rotate(12 338 118)"><rect x="296" y="56" width="84" height="118" rx="10" fill="url(#kgPink)" stroke="#ffd23f" stroke-width="4"/><rect x="304" y="64" width="68" height="102" rx="6" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>${kheart(338,112,1.6,'#fff')}</g>
  <path d="${kburst(200,30,30,13,5)}" fill="url(#kgGold)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
  ${t3('カワラボ',200,104,64,286,'url(#kgPink)','#5a1450')}
- ${t3('ガチャ',200,184,82,236,'url(#kgHolo)','#4a1a6a')}
+ ${t3('カードステージ',200,182,60,372,'url(#kgHolo)','#4a1a6a')}
  ${kstar(118,26,10,'#ffe27a')}${kstar(288,24,8)}${kstar(386,190,9,'#ffe27a')}${kstar(16,196,7)}
 </svg>`}
 // 金色の粒（CSSだけで動かす）
@@ -4517,12 +4531,20 @@ async function slotLive(o){
    const el=fxAdd(`<div class="trx clr"><div class="uke">${clearLogo()}</div>${gdust(14)}</div>`);ledX('clr',`<div class="lx-great"><b>CLEAR!!</b><span>ピンチ突破!!</span></div>`,1500,4.6);
    const b=p.lost+TRREC*T;pts+=b;setG();gPop(`＋${fmtN(ppl(b))}人`);rec.trw=(rec.trw||0)+1;await bw(1250);el.classList.add('out');await bw(180);el.remove()}
   else{SE.lose();shakeA(6);ledX('miss',`<div class="lx-pinch miss"><b>乗り越えられず…</b><span>＋${fmtN(ppl(p.thr))}人に届かなかった</span></div>`,1400,2);await bw(950)}}
- async function encoreChance(){fxStart();$('arena').classList.add('dim');crowd.classList.remove('on');SE.lose();await bigText(`あと ${fmtN(V.cap-ppl(pts))}人…`,'rend',1600);
-  await bw(700);$('arena').classList.remove('dim');crowd.classList.add('enc','on');const ch=fxAdd('<div class="encc">アンコール！<br>アンコール！</div>');
-  for(let i=0;i<3;i++){SE.chant();await bw(650)}
-  const win=Math.random()<ENCP;await pushWait('アンコールは…？');fxStart();ch.remove();crowd.classList.remove('enc');
-  if(win){sx('encore',SE.boom);setTimeout(()=>kyu(),300);aFlash(1,500);setTimeout(()=>{SE.rev('LR');SE.cheer()},450);confetti(150,PAL.LR);await bigText(`アンコール!!<small>${ENCN}曲追加 ・ 盛り上がり×${ENCX}</small>`,'jack',1800);return true}
-  SE.lose();crowd.classList.remove('on');$('arena').classList.add('dim');await bigText('ありがとうございました！','rend',1500);return false}
+ async function encoreChance(){fxStart();const ar=$('arena');ar.classList.add('dim');crowd.classList.remove('on');SE.lose();await bigText(`あと ${fmtN(V.cap-ppl(pts))}人…`,'rend',1600);
+  // 暗転：BGMを止め、照明とビジョンを落とす
+  encBgm(true);ledXoff();ar.classList.remove('dim');ar.classList.add('encd');await bw(900);
+  // 暗闇の中で、アンコールの声がだんだん大きく、ペンライトが少しずつ点いていく
+  const dots=[...crowd.querySelectorAll('i')];for(let k=dots.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[dots[k],dots[j]]=[dots[j],dots[k]]}
+  const ch=fxAdd('<div class="encv"><b>アンコール…</b></div>'),vs=[.3,.5,.72,.95,1.15];
+  for(let i=0;i<vs.length;i++){chantAt(vs[i]);dots.slice(0,Math.round(dots.length*.85*(i+1)/vs.length)).forEach(d=>d.classList.add('el'));ch.firstChild.textContent=i<2?'アンコール…':'アンコール！';ch.style.setProperty('--k',i);await bw(700-i*40)}
+  const win=Math.random()<ENCP;await pushWait('アンコールは…？');fxStart();ch.remove();
+  if(win){dots.forEach(d=>d.classList.remove('el'));await bw(450);
+   // 一気に点灯：照明・歓声・ビジョン・ロゴを同時に
+   ar.classList.remove('encd');encBgm(false);crowd.classList.add('on');sx('encore',SE.boom);setTimeout(()=>kyu(),300);aFlash(1,500);strobe(['#ffd23f','#ff5f9e','#ffffff'],4,70);vhit('rb');vpulse();sync();
+   setTimeout(()=>{SE.rev('LR');SE.cheer()},450);confetti(120,PAL.LR);ledX('enc',`<div class="lx-great"><b>ENCORE!!</b><span>${ENCN}曲追加・盛り上がり×${ENCX}</span></div>`,2600,4.8);
+   const el=fxAdd(`<div class="encw"><div class="uke">${encLogo()}</div></div>`);await bw(2100);el.classList.add('out');await bw(220);el.remove();return true}
+  dots.forEach(d=>d.classList.remove('el'));SE.lose();await bigText('ありがとうございました！','rend',1500);ar.classList.remove('encd');ar.classList.add('dim');encBgm(false);return false}
 }
 /* ---------- セーブデータの引き継ぎ（コードのコピー＆貼り付け。画像は入れない） ---------- */
 async function xEnc(obj){let b=new TextEncoder().encode(JSON.stringify(obj)),tag='KLG1';
@@ -4774,7 +4796,7 @@ function renderMain(res,n,best,hi){
  $('result').innerHTML=`<div class="grid${n===1?' one':''}">${res.map(o=>card(o.c,{isNew:o.isNew})).join('')}</div><div class="acts"><button class="mini" id="copy">結果をコピー</button></div>`;
  const pn=PACKS.find(p=>p[0]===st.pack)[1];
  $('resnote').textContent=hi==='mix'?`${best}ミキサーで${res[0].c.name}が出たよ`:hi?`${pn}のSSR以上確定パック${n>1?`を${n}枚`:''}。いちばん上は${best}`:`${pn}パック${n===10?'で10連':''}。いちばん上は${best}`;
- $('copy').onclick=()=>{SE.tap();const t=`カワラボガチャ${hi==='mix'?'ミキサー':hi?'確定パック':n===10?'10連':''}の結果\n`+res.map(o=>`${o.c.r} ${o.c.name}`).join('\n');const b=$('copy');if(!navigator.clipboard){b.textContent='コピーできませんでした';return}navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーしたよ'},()=>{b.textContent='コピーできませんでした'})};
+ $('copy').onclick=()=>{SE.tap();const t=`カワラボカードステージ${hi==='mix'?'ミキサー':hi?'確定パック':n===10?'10連':''}の結果\n`+res.map(o=>`${o.c.r} ${o.c.name}`).join('\n');const b=$('copy');if(!navigator.clipboard){b.textContent='コピーできませんでした';return}navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーしたよ'},()=>{b.textContent='コピーできませんでした'})};
 }
 // ゲーム内通貨「きゅん」：ガチャを回すのに使う。ライブで盛り上げるともらえる（セーブデータの名前は st.kira のまま）
 const KC1=100,KC10=1000,KSTART=3000,KB=[500,600,700,900,1100,1300,1600,2000];
@@ -4875,14 +4897,14 @@ function openCard(id,quiet){
  if(c.t==='s'){const need=c.g==='KL'?CARDS.length:pool(c.g).length,prog=c.g==='KL'?ownedCount():ownedIn(x=>x.g===c.g);
   info=`<dl><dt>種類</dt><dd>スペシャルカード</dd><dt>もらい方</dt><dd>${c.g==='KL'?CARDS.length+'枚ぜんぶ集めて、実績「図鑑コンプリート」を受け取る':`${esc(G[c.g].n)}のカードをぜんぶ集めて、実績「${esc(G[c.g].s)}コンプ」を受け取る`}</dd><dt>進み具合</dt><dd>${prog} / ${need}</dd><dt>状態</dt><dd>${n?'入手済み':'未入手'}</dd></dl>`}
  else if(c.t==='m')info=`<dl><dt>グループ</dt><dd>${esc(G[c.g].n)}</dd><dt>メンバーカラー</dt><dd>${esc(c.cn)}${CFAM[c.cn]?`<small style="opacity:.75">（ライブでは${cfamN(cfam(c))}）</small>`:''}</dd><dt>人気スコア</dt><dd>${c.score.toFixed(1)}点</dd><dt>SNS合計</dt><dd>${man(c.tot)}人</dd><dt>X</dt><dd>${man(c.x)}</dd><dt>Instagram</dt><dd>${man(c.ig)}</dd><dt>TikTok</dt><dd>${man(c.tt)}</dd><dt>ファン投票</dt><dd>${c.vote?c.vote+'位':'21位以下'}</dd>${c.bonus?`<dt>加点</dt><dd>${esc(c.bonus)}</dd>`:''}<dt>バトル</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">${pb('総合',myPow(c))}${atb(c.at)}</dd>${have}</dl>`;
- else info=`<dl><dt>グループ</dt><dd>${esc(G[c.g].n)}</dd><dt>再生回数</dt><dd>${esc(c.vlabel||c.views.toLocaleString('ja-JP')+'万回')}</dd><dt>レア基準</dt><dd>${c.views==null?'数字がないので仮':esc(MVR.find(x=>x[0]===c.r)[2])}</dd><dt>バトル</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">${pb('総合',myPow(c))}${atb(c.at)}</dd>${have}</dl>${pvHTML(c)}<div class="acts"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(c.yt)}" target="_blank" rel="noopener">YouTubeでMVを見る</a></div>`;
+ else info=`<dl><dt>グループ</dt><dd>${esc(G[c.g].n)}</dd><dt>再生回数</dt><dd>${esc(c.vlabel||c.views.toLocaleString('ja-JP')+'万回')}</dd><dt>レア基準</dt><dd>${c.views==null?'数字がないので仮':esc(MVR.find(x=>x[0]===c.r)[2])}</dd><dt>バトル</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">${pb('総合',myPow(c))}${atb(c.at)}</dd>${have}</dl><div class="acts"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(c.yt)}" target="_blank" rel="noopener">YouTubeでMVを見る</a></div>`;
  if(c.t==='m')info=info.replace('</dl>',`<dt>リーダースキル</dt><dd>${lsHTML(c)}</dd></dl>`);
  const pv=n?card(c,{div:true,r}):card(c,{div:true,locked:true,reveal:true});
  const note=n?'':`<p class="immsg" style="margin:0 0 8px">${c.t==='s'?'コンプするともらえるスペシャルカード。絵だけ先に設定できるよ':'まだ持っていないカード。絵だけ先に設定できるよ'}</p>`;
  const sc=$('sheet').scrollTop;
  $('sheet').innerHTML=`<div class="zoom" id="zoom" role="button" tabindex="0" aria-label="カードを大きく見る">${pv}<span class="zh">タップで大きく見る</span></div>`+`<div><h3>${esc(c.name)}</h3>${note}${info}<div class="acts"><button class="mini" id="close">とじる</button></div></div>`+(n&&c.t!=='s'?fuseSection(c):'')+imgSection(c);
  $('modal').classList.add('on');if(!quiet)$('close').focus();else $('sheet').scrollTop=sc;$('close').onclick=()=>{SE.tap();closeM()};bindImg(c);if(n&&c.t!=='s')bindFuse(c);
- if(c.t==='v')pvBind(c);else pvStop();
+ pvStop();
  const z=$('zoom');z.onclick=()=>openViewer(c.id);z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer(c.id)}};
 }
 function closeM(){pvStop();$('modal').classList.remove('on');$('sheet').className='sheet';openId=null}
@@ -5210,6 +5232,12 @@ async function ofRun(){if(OF.run){OF.run=false;return}if(!ofOK())return ofUI();O
  OF.run=false;await ofCount();ofUI()}
 (()=>{const g=$('ofGo');if(g)g.onclick=()=>{SE.sel();ofRun()};const d=$('ofDel');if(d)d.onclick=async()=>{SE.sel();try{await caches.delete(OFC)}catch(e){}OF.fail=0;OF.msg='';await ofCount();ofUI()};ofCount().then(ofUI)})();
 {const _rs3=renderSettings;renderSettings=function(){const r=_rs3.apply(this,arguments);if(!OF.run)ofCount().then(ofUI);else ofUI();return r}}
+
+
+// アンコール用：BGMを止める／戻す（音量だけ。曲は続いている）、声の大きさを変えて鳴らす、専用ロゴ
+function encBgm(off){if(A.c&&bgT)A.bg.gain.setTargetAtTime(off?0:.55,A.c.currentTime,off?.25:.3);CB.duck=off;cbGain(.3)}
+function chantAt(v){if(!A.c||!A.se)return SE.chant();const g=A.c.createGain();g.gain.value=v;g.connect(A.se);const o=A.se;A.se=g;try{SE.chant()}finally{A.se=o}setTimeout(()=>{try{g.disconnect()}catch(e){}},2500)}
+function encLogo(){kdefs();return `<svg class="klogo" viewBox="0 0 400 236" role="img" aria-label="ENCORE!! アンコール突入!!" font-family="${LOGOF}" font-weight="900">${t3('ENCORE!!',200,92,92,372,'url(#kgGold)','#7a2a00')}${t3('アンコール突入!!',200,160,46,330,'url(#kgPink)','#5a0a3a')}<path d="M70 186H330L344 204L330 222H70L56 204Z" fill="#7a0d45"/><path d="M76 182H324V218H76Z" fill="url(#kgRib)" stroke="#fff" stroke-width="3"/><text x="200" y="207" font-size="17" fill="#fff" text-anchor="middle" textLength="220" lengthAdjust="spacingAndGlyphs">＋${ENCN}曲 ・ 盛り上がり×${ENCX}</text>${kstar(34,34,13,'#fff')}${kstar(366,44,11,'#ffe27a')}${kstar(352,150,8,'#fff')}</svg>`}
 
 }
 </script>
