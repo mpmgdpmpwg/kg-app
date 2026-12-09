@@ -2220,7 +2220,7 @@ html.arn body .snd button[aria-pressed=false]::before{text-decoration:line-throu
 .card:is(.r-LR,.r-SP).iv::before,.noio .card:is(.r-LR,.r-SP)::before{animation:lrsh 3.2s ease-in-out infinite}
 @keyframes lrsh{0%,30%{background-position:-220% 0}100%{background-position:220% 0}}
 .card:is(.r-LR,.r-SP)::after{content:"";position:absolute;inset:-3px;border-radius:16px;pointer-events:none;z-index:4;opacity:.9;
- background:radial-gradient(circle,#fff 0 1px,#fff0 2.2px) 6% 10%/100% 100% no-repeat,radial-gradient(circle,#fff 0 1.2px,#fff0 2.6px) 94% 22%/100% 100% no-repeat,radial-gradient(circle,#ffe7a0 0 1px,#fff0 2.2px) 4% 74%/100% 100% no-repeat,radial-gradient(circle,#fff 0 1px,#fff0 2.2px) 96% 88%/100% 100% no-repeat,radial-gradient(circle,#ffd6ec 0 1px,#fff0 2.2px) 50% 1%/100% 100% no-repeat}
+ background:radial-gradient(circle,#fff 0 1px,#fff0 2.2px) 6% 10%/8px 8px no-repeat,radial-gradient(circle,#fff 0 1.2px,#fff0 2.6px) 94% 22%/8px 8px no-repeat,radial-gradient(circle,#ffe7a0 0 1px,#fff0 2.2px) 4% 74%/8px 8px no-repeat,radial-gradient(circle,#fff 0 1px,#fff0 2.2px) 96% 88%/8px 8px no-repeat,radial-gradient(circle,#ffd6ec 0 1px,#fff0 2.2px) 50% 1%/8px 8px no-repeat}
 .card:is(.r-LR,.r-SP).iv::after,.noio .card:is(.r-LR,.r-SP)::after{animation:lrsp 1.8s ease-in-out infinite alternate}
 @keyframes lrsp{from{opacity:.25}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.card.r-LR,.card:is(.r-LR,.r-SP)::before,.card:is(.r-LR,.r-SP)::after{animation:none!important}}
@@ -2419,6 +2419,10 @@ html.dbg-noled .ledgl{display:none}
 :is(.vtilt,.flipper,.fl2) .card:is(.r-LR,.r-SP) .lrs::before{content:"";position:absolute;top:0;bottom:0;left:0;width:240%;background:linear-gradient(115deg,#fff0 30%,#ffffffd8 45%,#fff0 58%);transform:translateX(128.33%);animation:lrsw 3.2s ease-in-out infinite}
 @keyframes lrsw{0%,30%{transform:translateX(128.33%)}100%{transform:translateX(-128.33%)}}
 @media (prefers-reduced-motion:reduce){:is(.vtilt,.flipper,.fl2) .card .lrf::before,:is(.vtilt,.flipper,.fl2) .card .lrs::before,:is(.vtilt,.flipper,.fl2) .card .rb::before{animation:none!important}}
+
+/* スロット：画像を設定したカードは名前の帯なしで、画像をそのまま絵柄に */
+.lv3 .sy.im::after{background:linear-gradient(transparent 72%,#0000002e)}
+.sy .smv{position:absolute;right:4px;top:3px;z-index:1;font-size:9px;font-weight:900;letter-spacing:.04em;color:#fff;background:#0007;border-radius:5px;padding:0 4px}
 @keyframes stpf2{from{opacity:1}to{opacity:0}}
 @keyframes vfl2{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 @keyframes vplp2{0%{opacity:1}25%{opacity:.55}55%{opacity:1;transform:translateY(-2px)}100%{transform:none}}
@@ -2525,7 +2529,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='3.5.2';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='3.5.3';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
@@ -4241,7 +4245,7 @@ const statHTML=(t,ki)=>`<div class="sstat"><span>1曲の平均 <b>${t.ed}</b></s
 /* ---------- スロットバトルの画面と進行 ---------- */
 const TH=()=>Math.round(Math.min(100,Math.max(58,innerHeight*.105)));
 function symHTML(c,S){const f=S.fz(c)||0,r=RK[Math.max(0,RK.indexOf(c.r)-f)],im=useMine(c)?IMG[c.id]:null,col=c.t==='m'?c.c:((G[c.g]||{}).c||c.c);
- return `<div class="sym"><div class="sy${im?' im':''}${S.center===c.id?' ctr':''}" data-r="${r}" style="--c:${col}">${im?`<img src="${esc(im.src||im.url)}" alt="" style="object-position:50% ${Number(im.pos)||0}%">`:''}<span class="sn${c.t==='v'?' mv':''}">${esc(c.t==='m'?c.gn:c.name)}</span><span class="sr">${r}</span>${S.oshi===c.id?'<span class="so">推し</span>':''}${S.center===c.id?'<span class="scb">センター</span>':''}</div></div>`}
+ return `<div class="sym"><div class="sy${im?' im':''}${S.center===c.id?' ctr':''}" data-r="${r}" style="--c:${col}">${im?`<img src="${esc(im.src||im.url)}" alt="" style="object-position:50% ${Number(im.pos)||0}%">`:''}${im?(c.t==='v'?'<span class="smv">MV</span>':''):`<span class="sn${c.t==='v'?' mv':''}">${esc(c.t==='m'?c.gn:c.name)}</span>`}<span class="sr">${r}</span>${S.oshi===c.id?'<span class="so">推し</span>':''}${S.center===c.id?'<span class="scb">センター</span>':''}</div></div>`}
 function buildStrip(deck,S){const a=[];deck.forEach(c=>{for(let i=0;i<slotW(c,S);i++)a.push(c)});
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  for(let n=0;n<3;n++)for(let i=0;i<a.length;i++){const k=(i+1)%a.length;if(a[i]===a[k]){const j=Math.floor(Math.random()*a.length);[a[k],a[j]]=[a[j],a[k]]}}
