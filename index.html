@@ -2961,7 +2961,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='4.4.0';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='4.4.1';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
@@ -5969,8 +5969,9 @@ $('trList').onclick=e=>{const b=e.target.closest('[data-tgo]');if(!b||b.disabled
  const k=$('devK');if(k)k.onclick=()=>{if(!ok()||!bak())return;st.kira+=10000;save();try{SE.coin()}catch(e){}renderTix();devUI('きゅんを＋10,000したよ。「元に戻す」で押す前に戻せるよ')};
  const c=$('devC5');if(c)c.onclick=()=>{if(!ok()||!bak())return;let n=0;CARDS.forEach(x=>{if(x.t==='s')return;addInv(x.id,x.r,5);n++});save();SE.sel();rerender();checkAch(true);devUI(`${n}種類のカードを元のレアで＋5枚ずつしたよ。「元に戻す」で押す前に戻せるよ`)}})();
 // 下のナビの実際の高さ（セーフエリア込み）を測って、ライブ開始・編成画面のボタンをその真上に固定する
-function navFit(){const t=document.querySelector('.tabs');if(t)document.documentElement.style.setProperty('--navReal',t.offsetHeight+'px')}
-navFit();addEventListener('resize',navFit,{passive:true});
+// ナビの高さは、起動直後（フォントやセーフエリアが決まる前）と後で変わることがあるので、大きさが変わるたびに測りなおす
+let NAVR=0;function navFit(){const t=document.querySelector('.tabs');if(!t||!t.offsetHeight)return;const h=Math.round(Math.max(t.offsetHeight,innerHeight-t.getBoundingClientRect().top));if(h>0&&h!==NAVR){NAVR=h;document.documentElement.style.setProperty('--navReal',h+'px')}}
+navFit();addEventListener('resize',navFit,{passive:true});try{new ResizeObserver(navFit).observe(document.querySelector('.tabs'),{box:'border-box'})}catch(e){}try{document.fonts.ready.then(navFit)}catch(e){}setTimeout(navFit,800);
 
 /* ===== v4.4 合成専用の画面（合成の処理は fuseOnce / lbDo をそのまま使う） ===== */
 let FZM='r';const FZS={},FZF={g:'',r:'',t:''};

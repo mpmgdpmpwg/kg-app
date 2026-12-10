@@ -1,5 +1,5 @@
 // カワラボカードステージ：オフラインでも遊べるようにするための仕組み（ネット優先、つながらないときは保存しておいた版）
-const C='klg-202612101151',IMGC='klg-img-v1';  // IMGC：オフライン用に保存したカード画像（アプリを更新しても消さない）
+const C='klg-202612101258',IMGC='klg-img-v1';  // IMGC：オフライン用に保存したカード画像（アプリを更新しても消さない）
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon.png','./icon.png?v=cs2'])).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==IMGC).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
