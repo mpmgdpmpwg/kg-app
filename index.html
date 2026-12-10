@@ -2857,10 +2857,10 @@ for(const k in LSD)LSD[k].k=k;
 
 /* ===== v3.9 リーダースキルの初期配置・ミキサー・スキップライブ（定数） ===== */
 // 初期スキル：各グループに「グループの絆」を1人ずつ、グループ内はなるべく別のスキル（12種がまんべんなく）
-const LSDT={m5:'grp',m7:'mv',m0:'lsp',m1:'rx',m2:'ec',m16:'fs',m20:'oc',
- m3:'grp',m6:'rm',m8:'mem',m9:'all',m13:'oc',m14:'oc',m15:'lsp',m17:'ec',
+const LSDT={m0:'grp',m20:'grp',m5:'oc',m1:'oc',m2:'all',m7:'mv',m16:'fs',
+ m3:'grp',m6:'rm',m8:'mem',m9:'all',m13:'oc',m14:'rx',m15:'oc',m17:'ec',
  m4:'grp',m11:'oc',m12:'mv',m19:'lsp',m22:'oc',m25:'col',m26:'kk',
- m10:'grp',m18:'ec',m21:'oc',m23:'oc',m24:'rm',m27:'col',m28:'fs',
+ m10:'grp',m18:'ec',m21:'lsp',m23:'oc',m24:'rm',m27:'col',m28:'fs',
  m31:'grp',m29:'mem',m30:'all',m32:'rx',m33:'mv',m34:'kk',m35:'oc'};
 const MXCOSTN={LR:3,UR:3,SSR:6,SR:6,R:8,C:8};
 const SKIPR=.8;
@@ -2961,7 +2961,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='4.4.1';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='4.4.2';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
