@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#1c1222">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png?v=cs2">
+<link rel="icon" type="image/png" href="icon.png?v=cs2">
 
 <meta name="claude:search" content="ファンメイドのアイドル系ガチャ＆ライブゲーム。カードパックを開けてカードを集め、5枚のユニットを組んで、会場ごとのスロット式ライブで観客を盛り上げる。白・ピンク・ラベンダーのソシャゲ風の画面で、ホーム・ライブ・ガチャ・カード・メニューのタブがある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,7 +125,7 @@ html.arn body .kchip{display:none!important}
   <div class="gh-tix pnl">
     <div class="gt-h">
       <span class="gt-i" aria-hidden="true"></span>
-      <span class="gt-t"><small>SSR以上確定チケット</small><b><span id="ghTixN">0</span>枚</b></span>
+      <span class="gt-t"><small>SSR以上確定チケット<em class="gtall">全グループ対象</em></small><b><span id="ghTixN">0</span>枚</b></span>
       <button class="btn gold gt-b" id="hi" disabled>確定パック<small id="hismall">チケット 0枚</small></button>
     </div>
     <button class="btn gold gt-all" id="hiAll" hidden>まとめて引く<small id="hiAllSmall"></small></button>
@@ -244,8 +244,19 @@ html.arn body .kchip{display:none!important}
   <div class="wrap">
     <div class="csub" role="group" aria-label="カード"></div>
     <h2>ミキサーガチャ</h2>
-    <p class="lede2">同じレアのダブりカードを入れて回すと、そのレアのまだ持っていないカードが1枚出る。LR・URは5枚、SSR・SRは10枚、R・Cは15枚で1回。各カードの最後の1枚は使わないから、図鑑から消えることはないよ。</p>
+    <p class="lede2">ダブったカードを入れて回すと、同じレアのカードが1枚出る。「ふつう」はLR・URが3枚、SSR・SRが6枚、R・Cが8枚で1回（持っているカードも出る）。「未所持確定」はLR・URが5枚、SSR・SRが10枚、R・Cが15枚で1回（まだ持っていないカードだけ出る）。各カードの最後の1枚と、保護したカードは使わないから、図鑑から消えることはないよ。</p>
     <div class="mxgrid" id="mxgrid"></div>
+  </div>
+</section>
+<section class="band fusev view" data-view="fuse">
+  <div class="wrap">
+    <div class="csub" role="group" aria-label="カード"></div>
+    <div class="fzhd"><h2>カード合成</h2><span id="fzCnt"></span></div>
+    <div class="dkseg bseg fz3tab" id="fzTab" role="group" aria-label="合成の種類"></div>
+    <div id="fzPrev"></div>
+    <div class="fzlh"><b>カードを選ぶ</b><div class="fzfl" id="fzFl"><select data-ff="g" aria-label="グループ"><option value="">全グループ</option></select><select data-ff="r" aria-label="レア"><option value="">全レア</option><option>LR</option><option>UR</option><option>SSR</option><option>SR</option><option>R</option><option>C</option></select><select data-ff="t" aria-label="種類"><option value="">すべて</option><option value="m">メンバー</option><option value="v">MV</option></select></div></div>
+    <div class="fzgrid" id="fzGrid"></div>
+    <div class="fzact"><button class="btn" id="fzGo">合成する</button><button class="btn alt" id="fzAll" hidden>まとめて</button></div>
   </div>
 </section>
 
@@ -597,18 +608,18 @@ html.arn body .kchip{display:none!important}
 </style>
 <section class="band battle view" data-view="battle">
   <div class="wrap">
-    <h2>ライブ</h2>
-    <div class="dkseg bseg" id="bmode" role="group" aria-label="ライブのモード"><button data-bm="cpu">ワンマンライブ</button><button data-bm="vs">対バン（2人）</button></div>
+    <div class="lvhd"><h2>ライブ</h2><span class="lvclr" id="lvClr"></span></div>
+    <div class="dkseg bseg lv3tab" id="bmode" role="group" aria-label="ライブのモード"><button data-bm="cpu">ワンマンライブ</button><button data-bm="tour">全国ツアー</button><button data-bm="vs">対バン（2人）</button></div>
     <div id="cpuMode">
-    <div class="brank" id="brank"></div>
-    <h3 class="bh">会場を選ぶ</h3>
-    <div class="opps" id="opps"></div>
-    <h3 class="bh">あなたのユニット（好きな5枚）</h3>
+    <div id="lvBan"></div>
+    <div class="lvuh"><div class="lvut" id="lvUt" role="group" aria-label="ユニット"></div><button class="lvue" id="bEdit">編成変更 ›</button></div>
+    <div class="lvu5" id="lvU5"></div>
     <div id="bunit"></div>
-    <div class="brow"><button class="mini" id="bEdit" style="min-height:44px;border-radius:12px;padding:8px 14px;font-weight:800;border:0">編成を変える</button><button class="mini" id="bAuto" style="min-height:44px;border-radius:12px;padding:8px 14px;font-weight:800;border:0">おまかせ編成</button><label class="oshi">推しメン<select id="oshiSel"></select></label></div>
-    <p class="note" style="margin:6px 0 0">推しメンはパワー＋8。推しメンが3つそろうと「推し揃い」で超KAWAII RUSHに突入！</p>
-    <button class="btn bstart" id="bStart">ライブする</button>
+    <details class="lvdet" id="lvDet"><summary id="lvDetS">くわしい情報</summary><div id="lvDetB"></div><div class="brow"><button class="mini" id="bAuto" style="min-height:44px;border-radius:12px;padding:8px 14px;font-weight:800;border:0">おまかせ編成</button><label class="oshi">推しメン<select id="oshiSel"></select></label></div><p class="note" style="margin:6px 0 0">推しメンはパワー＋8。推しメンが3つそろうと「推し揃い」で超KAWAII RUSHに突入！</p></details>
+    <div hidden><div class="brank" id="brank"></div><div class="opps" id="opps"></div></div>
+    <div class="lvact"><button class="btn bstart" id="bStart">ライブ開始</button><button class="btn alt bskip" id="bSkip" hidden></button></div><p class="note bskn" id="bSkipN" hidden></p>
     </div>
+    <div id="tourMode" hidden><div id="trList"></div></div>
     <div id="vsMode" hidden>
     <p class="note" style="margin:12px 0 0">同じ会場で2人が順番にライブをして、どっちがたくさん盛り上げたかで勝負するよ（対バン）。1台のスマホを交代で使ってね。</p>
     <h3 class="bh">会場</h3>
@@ -667,9 +678,9 @@ footer{font-size:13px;color:var(--sub);text-align:center;padding:24px 16px 40px}
       </div>
     </div>
     <details><summary>メンバー全員のスコアを見る</summary><div class="scroll"><table><thead><tr><th>順位</th><th>メンバー</th><th>レア</th><th>スコア</th><th>SNS合計</th><th>投票</th><th>加点</th></tr></thead><tbody id="mtable"></tbody></table></div></details>
-    <details open><summary>合成（凸）とSSR以上確定パック</summary><p style="margin:8px 0 0"><b>合成</b>：同じカードが同じレアで2枚そろうと、合成して1つ上のレアにできる（C 2枚→R、R 2枚→SR…LRまで）。CのカードをLRまで上げるには、同じカードが32枚必要。図鑑には持っているいちばん高いレアで表示され、「元R」のように元のレアも出るよ。</p><p style="margin:8px 0 0"><b>SSR以上確定パック</b>：ふつうのパックでSR以下のカード（SR・R・C）を50枚引くたびにチケットが1枚たまって、1枚でSSR以上確定パックを1回引ける。中身はLR 10%・UR 30%・SSR 60%の割合で、選んでいるグループのカードから出る（そのグループにないレアは割り直し）。</p><p style="margin:8px 0 0"><b>ミキサーガチャ</b>：同じレアのダブりカードをLR・URは5枚、SSR・SRは10枚、R・Cは15枚入れると、そのレア（元のレア）でまだ持っていないカードが全グループから1枚出る。合成で上げたレアのカードも、そのレアのダブりとして使える。使うのはダブりの多いカードからで、各カードのいちばん高いレアの1枚は残る。</p></details>
+    <details open><summary>合成（凸）とSSR以上確定パック</summary><p style="margin:8px 0 0"><b>合成</b>：同じカードが同じレアで2枚そろうと、合成して1つ上のレアにできる（C 2枚→R、R 2枚→SR…LRまで）。CのカードをLRまで上げるには、同じカードが32枚必要。図鑑には持っているいちばん高いレアで表示され、「元R」のように元のレアも出るよ。</p><p style="margin:8px 0 0"><b>SSR以上確定パック</b>：ふつうのパックでSR以下のカード（SR・R・C）を50枚引くたびにチケットが1枚たまって、1枚でSSR以上確定パックを1回引ける。中身はLR 10%・UR 30%・SSR 60%の割合で、いつでも全グループのカードから出る（ふつうのパックで選んでいるグループには関係なし）。</p><p style="margin:8px 0 0"><b>ミキサーガチャ</b>：同じレアのダブりカードを入れると、そのレア（元のレア）のカードが全グループから1枚出る。「ふつう」はLR・URが3枚、SSR・SRが6枚、R・Cが8枚で、持っているカードも出る。「未所持確定」はLR・URが5枚、SSR・SRが10枚、R・Cが15枚で、まだ持っていないカードだけ出る。入れるカードは自分で変えられて、カード詳細で「保護」したカードは使われない。合成で上げたレアのカードも、そのレアのダブりとして使える。使うのはダブりの多いカードからで、各カードのいちばん高いレアの1枚は残る。</p><p style="margin:8px 0 0"><b>限界突破</b>：LRのカードは、同じカードのLRをもう1枚使うと限界突破できる（＋1〜＋3でパワー＋3%・＋6%・＋10%）。メンバーカードはそのたびにリーダースキルを3つの候補から選びなおせて、MAXのあともLRを使えばスキルだけ選びなおせる。</p><p style="margin:8px 0 0"><b>リーダースキル</b>：ユニットの左はし（リーダー）のメンバーカードのスキルだけが、ライブ中ずっと発動する。グループの絆・推し色ステージ・カラフルステージ・カワラボオールスターはユニットの組み方が条件。ほかはライブの流れ（RUSH・アンコール・ラストの曲など）に効くよ。</p></details>
     <details><summary>ライブのルール</summary>
-     <p style="margin:8px 0 0"><b>ライブ</b>：デッキの5枚がスロットの絵柄になる。1スピン＝1曲で、セットリストの曲数のうちに会場のキャパぶんの人を盛り上げたらライブ成功。キャパの130%に届いたら、その場で大成功確定！「オート」を押すと、スピンを自動でやってくれるよ。スピンを押すとリールは自動で止まる。演出の途中で画面をタップすると早送り。設定で、演出スピード（通常・高速）と、強い点滅をおさえる設定を選べるよ。</p>
+     <p style="margin:8px 0 0"><b>ライブ</b>：デッキの5枚がスロットの絵柄になる。1スピン＝1曲で、セットリストの曲数のうちに会場のキャパぶんの人を盛り上げたらライブ成功。キャパの130%に届いたら、その場で大成功確定！「オート」を押すと、スピンを自動でやってくれるよ。スピンを押すとリールは自動で止まる。演出の途中で画面をタップすると早送り。設定で、演出スピード（通常・高速）と、強い点滅をおさえる設定を選べるよ。</p><p style="margin:8px 0 0"><b>スキップライブ</b>：大成功したことのある会場は、スキップ券1枚で演出なしで結果だけ出せる（今のユニットで、ふつうのライブと同じ抽選）。きゅんはふつうの80%。スキップ券は、全国ツアー以外のライブを成功させると1枚もらえる。</p>
      <p style="margin:8px 0 0"><b>セットリスト</b>：ユニットのグループの曲が流れて、本編ラストはいちばん人気の曲。ユニットに入れたMVカードの曲は必ずセトリに入って、その曲は「持ち曲ボーナス」で盛り上がり×1.3。</p>
      <p style="margin:8px 0 0"><b>盛り上がり</b>：止まった3枚のパワーの合計 × 役の倍率。パワーはカードのもとのパワー＋合成ボーナス（1段につき＋8）、推しメンは＋8。合成したカードほどリールにたくさん並ぶので止まりやすい（1枚につき「2＋合成の段階」個）。役はスピンした瞬間に決まっていて、リールは自動でその絵柄に止まるよ。</p>
      <p style="margin:8px 0 0"><b>役</b>：推し揃い（推しメン3つ）×3・スリーカード（同じカード3つ）×2.5・メンカラ揃い（メンバー3人が同じ色、ピンク系＝ピンク・ベビーピンク、水色系＝水色・そら色）×1.8（推しメンが入っていると×2）・グループ揃い×1.6・MVコンボ（MVとそのグループのメンバー）×1.4・ペア（同じカード2つ）×1.3。いちばん高い役が1つだけつくよ。2つ目のリールで同じカードが並んだら「リーチ！」。</p>
@@ -681,9 +692,9 @@ footer{font-size:13px;color:var(--sub);text-align:center;padding:24px 16px 40px}
      <p style="margin:8px 0 0"><b>会場</b>：Zepp Shinjuku（1,500人・5曲）→ Zepp DiverCity（2,473人・6曲）→ 東京国際フォーラム ホールA（5,012人・6曲）→ 日本武道館（14,501人・7曲）→ Kアリーナ横浜（20,033人・8曲）→ さいたまスーパーアリーナ（約37,000人・8曲）→ 東京ドーム（約55,000人・9曲）→ 国立競技場（約80,000人・10曲）の順に挑戦できる。キャパは各会場の最大収容人数の目安（国立競技場はコンサート時の上限）だよ。</p>
      <p style="margin:8px 0 0"><b>会場の条件</b>：どの会場にも「今日の客層」があって、そのグループのファンが多いとそのグループのカードはパワー×1.3（ライブをするたびに変わる）。日本武道館から先の大きい会場では、役なしだと盛り上がりが×0.6になる。屋外の国立競技場は天気があって、晴れ×1.1・くもり×1・雨×0.9。</p>
      <p style="margin:8px 0 0"><b>ごほうび</b>：会場ではじめてライブを成功させるとSSR以上確定チケット（Zepp Shinjuku〜東京国際フォーラム×1、日本武道館〜さいたまスーパーアリーナ×2、東京ドーム×3、国立競技場×5）。それぞれの会場ではじめて大成功すると、さらに×1。</p>
-     <p style="margin:8px 0 0"><b>きゅん</b>：ガチャを回すためのゲーム内通貨（1パック100きゅん、10連1,000きゅん）。ライブで盛り上げるほどたくさんもらえて、大きい会場ほど多い（失敗しても盛り上げたぶんはもらえる）。全国ツアーは公演が続くほど増える。はじめは3,000きゅん持っているよ。</p>
+     <p style="margin:8px 0 0"><b>きゅん</b>：ガチャを回すためのゲーム内通貨（全グループパックは1パック100きゅん・10連1,000きゅん、グループパックは1パック150きゅん・10連1,500きゅん）。ライブで盛り上げるほどたくさんもらえて、大きい会場ほど多い（失敗しても盛り上げたぶんはもらえる）。全国ツアーは公演が続くほど増える。はじめは3,000きゅん持っているよ。</p>
      <p style="margin:8px 0 0"><b>ミッション</b>：会場ごとに3つのミッションがあって、達成すると★がつく。★を3つ集めるとチケット（東京ドーム×2、国立競技場×3、ほかは×1）。見込みは「余裕・いける・五分五分・ギリギリ・かなりきびしい」の5段階で出るよ。</p>
-     <p style="margin:8px 0 0"><b>全国ツアー</b>：国立競技場を成功させると挑戦できる連続公演チャレンジ。会場がランダムに選ばれて、公演が進むほど目標が上がる。自己ベストを更新するたびにチケット×1（5の倍数なら×3）。失敗するとツアーは最初から。</p>
+     <p style="margin:8px 0 0"><b>全国ツアー</b>：ライブ画面の「全国ツアー」から選ぶ。Zeppツアー（Zeppダイバーシティ成功で解放）・ホールツアー（東京国際フォーラム）・アリーナツアー（さいたまスーパーアリーナ）・ドームツアー（東京ドーム）は全5公演で、後半ほど目標が上がる。5公演連続で成功すると制覇で、はじめての制覇は確定チケット（2・3・4・5枚）、2回目からは制覇ボーナスのきゅん。失敗すると第1公演から。公演のあいだに中断して、編成を変えてから続きをしてもOK。</p><p style="margin:8px 0 0"><b>プレイヤーランク</b>：画面上のランクをタップすると内訳が見られる。会場クリア＋2、ミッション★＋1、図鑑5種類ごとに＋1、LRのカード5種類ごとに＋1、限界突破MAX5種類ごとに＋1、ツアー初制覇＋2、全国制覇ツアーの最高記録1公演ごとに＋1（最大＋30）。ランクが上がると実績で報酬がもらえる。</p><p style="margin:8px 0 0"><b>全国制覇ツアー</b>：国立競技場を成功させると挑戦できる、終わりのない連続公演。会場がランダムに選ばれて、公演が進むほど目標が上がる。自己ベストを更新するたびにチケット×1（5の倍数なら×3）。失敗するとツアーは最初から。</p>
      <p style="margin:8px 0 0"><b>対バン（2人）</b>：同じ会場・同じ客層で2人が順番にライブをして、たくさん盛り上げたほうの勝ち。後半の人のゲージには、前半の人の記録が線で出るよ。使えるカードは「このスマホのカード（合成ボーナスあり）」か「全カード（合成なし）」から選べる。ごほうびはなし（はじめて遊んだときの実績だけ）。</p>
      </details>
     <details><summary>排出率と演出のヒント</summary><p id="baserate" style="margin:8px 0 0"></p><p class="note">グループ別パックでそのレアのカードがない場合（すいすてパックのLR・URなど）は、残りのレアで割り直します。同じレアの中ではどのカードも同じ確率です。パックが金色に光ればUR以上、虹色ならLR確定。開封前に光り方が変わる「昇格」もあるよ。</p></details>
@@ -765,8 +776,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="pnl sg" id="setSndP"><h3>BGMを自分の曲にする</h3></div>
     <div class="pnl sg" id="setXferP"><h3>セーブデータの引き継ぎ</h3></div>
     <div class="pnl sg" id="setDevP"><h3>開発者用（チェック用）</h3>
-      <div class="srw col"><span>全カードを持ってる状態にする<small id="devN"></small></span>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center"><input type="password" id="devPw" inputmode="numeric" autocomplete="off" placeholder="パスワード" style="width:120px;padding:8px 10px;border-radius:10px;border:1.5px solid #ecd6e6;font-size:16px"><button class="mini" id="devAll">全部持ってる状態に</button><button class="mini" id="devUndo">元に戻す</button></div></div>
+      <div class="srw col"><span>チェック用ツール<small id="devN"></small></span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center"><input type="password" id="devPw" inputmode="numeric" autocomplete="off" placeholder="パスワード" style="width:120px;padding:8px 10px;border-radius:10px;border:1.5px solid #ecd6e6;font-size:16px"><button class="mini" id="devAll">全部持ってる状態に</button><button class="mini" id="devK">きゅん＋1万</button><button class="mini" id="devC5">全カード＋5枚</button><button class="mini" id="devUndo">元に戻す</button></div></div>
     </div>
   </div>
 </section>
@@ -2505,6 +2516,299 @@ html.ttl #scr,html.ttl .tabs,html.ttl #hud{visibility:hidden}
 /* ガチャのカード裏面：模様・枠・リボン・エンブレムをSVGで（レア度の色はそのまま下に見える） */
 .back:not(.b-UR):not(.b-LR){background:radial-gradient(120% 90% at 30% 18%,#ffc2dd 0,#fff0 55%),linear-gradient(160deg,#ff9fc9,#ff6aa8 48%,#e5478f)}
 .back .cbk{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:10px;pointer-events:none}
+/* ===== v3.8 限界突破・リーダースキル ===== */
+.lbd{display:inline-flex;gap:4px;align-items:center;vertical-align:middle}
+.lbd i{display:block;width:7px;height:7px;transform:rotate(45deg);border:1.5px solid #e2bfd2;border-radius:1.5px;background:#fff}
+.lbd i.on{border-color:#ff4f95;background:linear-gradient(135deg,#fff 0,#ffc2dc 35%,#ff4f95 100%)}
+.card .lbm{position:absolute;left:4cqw;top:17cqw;z-index:3;display:flex;gap:2.6cqw;align-items:center;padding:2.2cqw 3cqw;border-radius:99px;background:#2b1430b8}
+.card .lbm i{display:block;width:4.4cqw;height:4.4cqw;transform:rotate(45deg);border:.8cqw solid #fff9;border-radius:.8cqw}
+.card .lbm i.on{background:linear-gradient(135deg,#fff,#ffd0e6 40%,#ff5fa2);border-color:#fff}
+.card .lbm.lbx{gap:1.4cqw;font:800 7cqw/1 var(--fnum);color:#5a3500;background:linear-gradient(135deg,#fff6c9,#f2c14a 60%,#e0a028);box-shadow:0 0 0 .8cqw #fff}
+.card .lbm.lbx svg{width:6.6cqw;height:6.6cqw;fill:#8a5200}
+.card .lbf{position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;box-shadow:inset 0 0 0 1.4cqw #fff3c4,inset 0 0 0 2.4cqw #e2aa3c}
+.ut .utlb{position:absolute;left:3px;top:17px;z-index:2;display:flex;gap:2.5px;align-items:center;padding:2px 3px;border-radius:6px;background:#2b1430b8}
+.ut .utlb i{display:block;width:4px;height:4px;transform:rotate(45deg);border:1px solid #fff9}
+.ut .utlb i.on{background:#ff8fc0;border-color:#fff}
+.ut .utlb.lbx{font:800 7px/1 var(--fnum);color:#5a3500;background:linear-gradient(135deg,#fff6c9,#f2c14a);padding:2px 4px}
+.ut.lb3 .utp{box-shadow:inset 0 0 0 2px #ffe9a8,inset 0 0 0 3px #e2aa3c}
+.lbz h4 small{font-weight:700;opacity:.7}
+.lbmx{display:inline-block;margin-left:6px;font:800 11px/1 var(--fnum);color:#5a3500;background:linear-gradient(135deg,#fff6c9,#f2c14a);padding:3px 8px;border-radius:99px;vertical-align:middle}
+.lbfx{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#fff0f7f5,#ffd6e9f5 45%,#f7b0d2f7);animation:lbIn .2s ease-out both;-webkit-user-select:none;user-select:none}
+.lbfx.lbx{background:radial-gradient(circle at 50% 40%,#fffaeaf5,#ffe6b3f5 45%,#f2c768f7)}
+.lbfx.out{opacity:0;transition:opacity .2s}
+.lbfx .lbc{width:min(44vw,190px);animation:lbCard .45s cubic-bezier(.3,1.5,.5,1) both}
+.lbfx .lbt{text-align:center;color:#5a1d3c}
+.lbfx .lbt small{display:block;font:800 11px/1 var(--fnum);letter-spacing:.3em;color:#ff3d8b}
+.lbfx.lbx .lbt small{color:#b0750a}
+.lbfx .lbt b{display:block;font-size:24px;font-weight:900;margin:6px 0 10px;animation:lbPop .4s .12s cubic-bezier(.3,1.6,.5,1) both}
+.lbfx .lbt em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:10px}
+.lbfx .lbd{gap:9px}
+.lbfx .lbd i{width:13px;height:13px;border-width:2px}
+.lbfx .lbd i.nw{animation:lbDi .5s .3s cubic-bezier(.3,1.6,.5,1) both}
+.lbfx .lbh{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;color:#8a5a74;margin:0}
+@keyframes lbIn{from{opacity:0}}
+@keyframes lbCard{from{transform:scale(.72);opacity:0}}
+@keyframes lbPop{from{transform:scale(.3);opacity:0}}
+@keyframes lbDi{from{transform:rotate(45deg) scale(0)}60%{transform:rotate(45deg) scale(1.6)}to{transform:rotate(45deg) scale(1)}}
+.lsc h3{margin:0 0 4px}
+.lso{display:block;width:100%;text-align:left;margin:8px 0 0;padding:10px 12px;border-radius:14px;border:2px solid #f1d7e5;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.lso small{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#ff6fa8;border-radius:6px;padding:2px 7px;margin-bottom:4px}
+.lso.cur small{background:#8a7a90}
+.lso b{display:block;font-size:15px}
+.lso span{display:block;font-size:12px;opacity:.8;margin-top:2px;line-height:1.45}
+.lso.on{border-color:#ff4f95;background:#fff3f8;box-shadow:0 0 0 3px #ffd0e4}
+.lso.set{animation:lbSet .45s cubic-bezier(.3,1.6,.5,1)}
+.lso.set small{background:#ffb020}
+@keyframes lbSet{40%{transform:scale(1.04)}}
+.lsv{text-align:center;font-size:11px;font-weight:800;color:#ff4f95;margin:12px 0 -2px;letter-spacing:.2em}
+.lvti em.sk{background:#ffb020;color:#4a2a00}
+html.lite .lbfx .lbc,html.lite .lbfx .lbt b{animation:none}
+/* ===== v3.9 ミキサー2種・保護・スキップライブ ===== */
+.mxmode{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}
+.mxmode button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 8px;text-align:center;color:inherit;font:inherit;cursor:pointer}
+.mxmode button b{display:block;font-size:15px}
+.mxmode button small{display:block;font-size:10.5px;opacity:.75;margin-top:3px;line-height:1.35}
+.mxmode button[aria-pressed="true"]{border-color:#2fbf9f;background:linear-gradient(135deg,#ecfff9,#e8f4ff);box-shadow:0 0 0 3px #c4f0e4}
+.mxmode button[data-mm="u"][aria-pressed="true"]{border-color:#a66bff;background:linear-gradient(135deg,#f6efff,#ffeef7);box-shadow:0 0 0 3px #e3d2ff}
+.mxnote{grid-column:1/-1;margin:2px 0 0;font-size:11px}
+.mxk{display:inline-block;margin-left:8px;font-size:11px;vertical-align:middle;padding:3px 9px;border-radius:99px;color:#fff;background:#2fbf9f}
+.mxk.u{background:#a66bff}
+.mxsel{max-height:44vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.mxsel li{display:flex;align-items:center;gap:6px}
+.mxsel .mxn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxsel .mxn small{display:block;font-size:10px;opacity:.65}
+.mxsel li>b{min-width:1.6em;text-align:center}
+.mxs{width:30px;height:30px;border-radius:50%;border:0;background:#ffe3ef;color:#c2185b;font:800 17px/1 sans-serif;flex:none;cursor:pointer}
+#mxSum b{font-size:12px;padding:2px 9px;border-radius:99px;background:#eee;color:#777;vertical-align:middle}
+#mxSum b.ok{background:#2fbf9f;color:#fff}
+.pzb[aria-pressed="true"]{background:linear-gradient(135deg,#6b5a72,#8a7a90);color:#fff}
+.bskip[hidden],.bskn[hidden]{display:none!important}
+.bskip{margin-top:8px}
+.bskip small{display:block}
+.bskn{text-align:center;margin:6px 0 0!important;font-size:12px}
+.bskn b{color:var(--pink);font-size:15px}
+.skr>small{font:800 11px/1 var(--fnum);letter-spacing:.2em;color:#9a8aa0}
+.skr h3{margin:4px 0 0}
+.skr .skt{font-size:30px;font-weight:900;margin:4px 0 10px}
+.skr.g .skt{color:#e0a000}.skr.o .skt{color:var(--pink)}.skr.f .skt{color:#8a7a90}
+.skr dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 10px}
+.skr dt{opacity:.7;font-size:12px;align-self:center}.skr dd{margin:0;font-weight:700}
+.skr dd small{font-weight:400;opacity:.7;font-size:11px}
+.skr .kyn{width:16px;height:16px;vertical-align:-3px}
+.skr #skAgain small{display:block}
+.mxc .acts,.skr .acts{flex-wrap:wrap}
+#mxgo,#skAgain{flex:1 1 100%}
+.mxc .acts .alt,#skClose{flex:1 1 0}
+.mxsel{display:block;padding:0}.mxsel li{display:flex!important;width:100%;box-sizing:border-box}
+/* ===== v4.1 全国ツアー ===== */
+.trsh{padding-top:14px}
+.trh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.trh h3{margin:0}
+.trc{border-radius:18px;background:var(--card);box-shadow:0 0 0 2px var(--line) inset;padding:0 0 12px;margin:12px 0 0;overflow:hidden}
+.trc>*:not(.trbn){margin-left:12px;margin-right:12px}
+.trbn{position:relative;padding:14px 14px 12px;color:#fff;background:repeating-linear-gradient(115deg,#ffffff1f 0 10px,#fff0 10px 26px),linear-gradient(120deg,var(--ta),var(--tb));overflow:hidden}
+.trbn::after{content:'';position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ffffff59,#fff0 70%)}
+.trbn small{display:block;font:800 10.5px/1 var(--fnum);letter-spacing:.28em;opacity:.9}
+.trbn b{display:block;font-size:22px;font-weight:900;margin:6px 0 4px;text-shadow:0 2px 0 #0002}
+.trbn span{display:block;font-size:10.5px;font-weight:700;opacity:.92;line-height:1.4}
+.trc.lock .trbn{filter:grayscale(.85) brightness(.95)}
+.trm{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;font-weight:700}
+.trst{color:#ffb020;letter-spacing:1px}.trst i{color:#e6dbe8;font-style:normal}
+.trok{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ffcb45,#ff8f3d);padding:3px 9px;border-radius:99px}
+.trinf,.trrw,.trlk{font-size:12px;margin:6px 0 0}
+.trrw b{color:var(--pink)}
+.trlk{font-weight:700;opacity:.75}
+.trgo{width:calc(100% - 24px);margin-top:10px}
+.trp{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0;margin:10px 0 0}
+.trp li{position:relative;text-align:center;border-radius:10px;padding:6px 2px 7px;background:#f6eef4;color:#8a7a90;min-width:0}
+.trp li b{display:block;font-size:10px;font-weight:800;white-space:nowrap}
+.trp li small{display:block;font-size:8.5px;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trp li em{display:block;font-style:normal;font-size:9.5px;font-weight:800;margin-top:2px}
+.trp li.fin{background:linear-gradient(135deg,#fff3c4,#ffe0ee);color:#9a6a00}
+.trp li.fin b{letter-spacing:.06em}
+.trp li.ok{background:#e3f8ef;color:#1f9a72}
+.trp li.live,.trp li.next{background:#ffe3ef;color:#e0337a;box-shadow:0 0 0 2px #ff8fbd inset}
+.trp li.ng{background:#eee;color:#888;box-shadow:0 0 0 2px #c9bccd inset}
+.arena .trp li{background:#ffffff1c;color:#ffffffb0}.arena .trp li.ok{background:#3fe0b533;color:#8fffd8}.arena .trp li.live,.arena .trp li.next{background:#ff5c8a40;color:#fff;box-shadow:0 0 0 2px #ff8fbd inset}.arena .trp li.fin{background:#ffd23f33;color:#ffe9a0}.arena .trp li.ng{background:#ffffff14;color:#ffffff80}
+.trfin{color:#ffd23f;letter-spacing:.12em}
+.trsum{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 0}
+.trsum th{font-size:10px;opacity:.7;font-weight:700;padding:3px}
+.trsum td{padding:4px 3px;text-align:center;border-top:1px solid #ffffff22}
+.trsum td b{color:#ffd23f;margin-left:2px}
+.trsum tr.fin td{color:#ffe9a0;font-weight:800}
+.trsum tr.tot td{font-weight:900;border-top:2px solid #ffffff44}
+.trcb{text-align:center;margin:0 0 6px;animation:trCb .6s cubic-bezier(.3,1.6,.5,1) both}
+.trcb b{display:block;font-size:30px;font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,#ff5f9e,#ffd23f,#3fe0b5,#5cb8ff,#b78bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0006)}
+.trcb small{display:block;font-weight:800;color:#ffe9a0;margin-top:2px}
+@keyframes trCb{from{transform:scale(.4);opacity:0}}
+html.lite .trcb{animation:none}
+.trsum{table-layout:fixed}
+.trsum th:nth-child(1),.trsum td:nth-child(1){width:15%}.trsum th:nth-child(2),.trsum td:nth-child(2){width:33%}
+.trsum td,.trsum th{font-size:11.5px!important;line-height:1.3!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trsum tr.tot td{font-size:12.5px!important}
+/* ===== v4.2 ランクバッジ（常時アニメーションなし） ===== */
+.hud .rk{position:relative;cursor:pointer}
+.hud .rk::after{content:'';position:absolute;inset:-9px -8px}
+.rk.rkt-br,.rkbig.rkt-br{background:linear-gradient(135deg,#e7ad7e,#b06c3c 60%,#d9935f);color:#fff;box-shadow:0 0 0 1px #ffffff80 inset}
+.rk.rkt-sv,.rkbig.rkt-sv{background:linear-gradient(135deg,#f4f6fa,#aeb7c6 55%,#e3e8ef);color:#3b4250;box-shadow:0 0 0 1px #fff inset}
+.rk.rkt-gd,.rkbig.rkt-gd{background:linear-gradient(135deg,#fff3b8,#f2c14a 50%,#d79a1c);color:#5a3a00;box-shadow:0 0 0 1px #fff9 inset}
+.rk.rkt-pt,.rkbig.rkt-pt{background:linear-gradient(135deg,#f6fdff,#bfe8f4 40%,#d7d0ff 75%,#f6fdff);color:#2c4a66;box-shadow:0 0 0 1px #fff inset,0 0 0 1.5px #9fd6ea}
+.rk.rkt-lg,.rkbig.rkt-lg{background:linear-gradient(90deg,#ff5f9e,#ffb020,#3fe0b5,#5cb8ff,#a66bff);color:#fff;text-shadow:0 1px 1px #0005;box-shadow:0 0 0 1px #fff inset,0 0 0 2px #ffd23f}
+.hud .rk.rkt-gd::before{content:'★ '}.hud .rk.rkt-pt::before{content:'◆ '}.hud .rk.rkt-lg::before{content:'♛ '}
+.rkh{text-align:center;margin-bottom:6px}
+.rkbig{display:inline-block;padding:10px 26px 12px;border-radius:18px;color:#fff;background:linear-gradient(90deg,#a98bff,#ff7fb9)}
+.rkbig small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;opacity:.9}
+.rkbig b{display:block;font:800 30px/1.1 var(--fnum)}
+.rkh p{margin:8px 0 0;font-weight:800}
+.rksh h4{margin:14px 0 6px}
+.rkl{list-style:none;padding:0;margin:0}
+.rkl li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.rkl li span{min-width:0}.rkl li b{display:block;font-size:13px}.rkl li small{display:block;font-size:11px;opacity:.7}
+.rkl li em{font-style:normal;font-weight:800;color:var(--pink);flex:none}
+.rkl li.rkg{border:0;padding:10px 2px 2px;font-weight:900;font-size:12px;color:#8a5a9a}
+.rknx{padding:10px 12px;border-radius:14px;background:#fff6e0;box-shadow:0 0 0 2px #ffe2a0 inset}
+.rknx b{display:block}.rknx span{display:block;font-size:12px;margin-top:2px}
+.rkgo{width:100%;margin-top:10px}
+.achtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:6px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.achtabs::-webkit-scrollbar{display:none}
+.achtabs button{flex:none;position:relative;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:12.5px;font-weight:700;border-radius:99px;padding:6px 12px}
+.achtabs button[aria-pressed="true"]{background:linear-gradient(135deg,#ff7fb9,#a98bff);color:#fff;border-color:transparent}
+.achtabs button i{position:absolute;top:-6px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3d6e;color:#fff;font:800 10px/17px var(--fnum);font-style:normal;box-shadow:0 0 0 2px #fff}
+.rw.rwk{background:#ffe3ef;color:#d02a6f}
+.achlist .at{display:block;padding:0;border-radius:0;background:none;color:inherit;font:inherit;white-space:normal}
+/* ===== v4.3 ライブ画面 ===== */
+.lvhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.lvclr{font:800 13px/1 var(--fnum);color:#9a6bd8}
+.lv3tab{margin-top:10px}
+.lv3tab button{font-size:13px;padding-left:4px;padding-right:4px}
+.vban{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:clamp(150px,42vw,200px);margin-top:12px;border:0;border-radius:20px;overflow:hidden;color:#fff;text-align:left;padding:12px 14px;background:#1a0a22;font:inherit;cursor:pointer;box-shadow:0 10px 24px -14px var(--vc)}
+.vbg5{position:absolute;inset:0;background-size:cover;background-position:50% 30%}
+.vban::after,.vcd5::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 25%,#000000b3 100%),linear-gradient(100deg,color-mix(in srgb,var(--vc) 45%,#0000),#0000 60%);pointer-events:none}
+.vban>span:not(.vbg5),.vcd5>span:not(.vbg5){position:relative;z-index:1}
+.vb5a{display:flex;justify-content:space-between;align-items:center}
+.vb5a small{font:800 12px/1 var(--fnum);letter-spacing:.14em;text-shadow:0 1px 3px #0008}
+.vst5,.vcs5 em{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#ffffff2e;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vst5.g,.vcs5 em.g{background:linear-gradient(135deg,#ffe27a,#f2a623);color:#4a2c00}
+.vst5.c,.vcs5 em.c{background:#3fe0b5cc;color:#063a2c}
+.vst5.n,.vcs5 em.n{background:#ff5c8acc}
+.vb5b b{display:block;font-size:22px;font-weight:900;line-height:1.15;text-shadow:0 2px 6px #000a}
+.vb5m{display:block;font-size:12px;font-weight:700;opacity:.92;margin-top:2px;text-shadow:0 1px 3px #0009}
+.vb5f{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.vb5f .vst{font-size:16px;color:#ffd23f;text-shadow:0 1px 3px #0008}.vb5f .vst i{color:#ffffff55;font-style:normal}
+.vchg{font-size:12px;font-weight:800;padding:6px 11px;border-radius:99px;background:#ffffff33;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lvuh{display:flex;align-items:center;gap:8px;margin:12px 0 7px}
+.lvut{display:flex;gap:4px;flex:1;min-width:0}
+.lvut button{border:0;border-radius:99px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--sub);background:light-dark(#f6e8f1,#3a2742)}
+.lvut button[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#ff7fb9,#a98bff)}
+.lvue{border:0;background:none;color:#9a6bd8;font:inherit;font-size:13px;font-weight:800;padding:6px 2px;white-space:nowrap;cursor:pointer}
+.lvu5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.lvc{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.lvc.ld .ut{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #f2c14a,0 6px 14px -6px #c98a1088}
+.lvinf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.lvi{background:var(--card);border-radius:14px;padding:8px 12px;box-shadow:0 0 0 2px var(--line) inset;min-width:0}
+.lvi small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+.lvi b{display:block;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvi .lvsk{color:#9a6bd8}.lvi .lvsk.off{opacity:.55}
+.lvi em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#e0337a}
+.lvwarn{margin:12px 0 0}
+.lvdet{margin-top:8px;background:var(--card);border-radius:14px;box-shadow:0 0 0 2px var(--line) inset;padding:9px 12px}
+.lvdet summary{font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:6px}
+.lvdet summary::-webkit-details-marker{display:none}
+.lvdet summary::after{content:'›';transform:rotate(90deg);font-weight:900;transition:transform .2s}
+.lvdet[open] summary::after{transform:rotate(-90deg)}
+.lvdet summary b{color:var(--ink)}
+.lvdet .lvcond{margin:8px 0 0}.lvdet .ldline{margin:8px 0 0;font-size:12.5px}
+.lvdet .brow{margin-top:10px}
+/* 下のボタン：ナビの真上に固定（うしろの内容は下にフェードして隠れる） */
+.lvact,.uvacts{position:fixed!important;left:0;right:0;bottom:var(--navReal,calc(var(--navH) + env(safe-area-inset-bottom)));z-index:20;margin:0 auto!important;width:min(560px,100%);padding:14px 12px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 0%,#0000),var(--bg) 38%)}
+.lvact{display:grid;grid-template-columns:1fr minmax(96px,32%);gap:8px}
+#cpuMode{padding-bottom:84px}
+[data-view=unit] .wrap{padding-bottom:84px}
+.lvact .btn{margin:0!important;min-height:56px;width:100%}
+.lvact .btn small{display:block;font-size:10.5px;font-weight:700;opacity:.9}
+.lvact .bskip[hidden]{display:none!important}
+.lvact:has(.bskip[hidden]){grid-template-columns:1fr}
+/* 会場選択 */
+.vsum5{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--sub)}.vsum5 b{color:var(--ink)}
+.vgrid5{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vcd5{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:116px;padding:9px 10px;border:0;border-radius:16px;overflow:hidden;color:#fff;text-align:left;background:#1a0a22;font:inherit;cursor:pointer}
+.vcd5.on{box-shadow:0 0 0 3px var(--pink)}
+.vcd5.lock{filter:grayscale(.9) brightness(.7);cursor:default}
+.vc5t{display:flex;justify-content:space-between;align-items:center}
+.vc5t small{font:800 10.5px/1 var(--fnum);letter-spacing:.12em;text-shadow:0 1px 3px #0009}
+.vc5t i{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--pink)}
+.vc5b b{display:block;font-size:15px;font-weight:900;text-shadow:0 1px 4px #000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcs5{display:flex;align-items:center;gap:6px;margin-top:3px}
+.vcs5 em{font-size:10px;padding:2px 7px}
+.vcs5 em.l{background:#0007}
+.vcs5 .vst{font-size:12px;color:#ffd23f}.vcs5 .vst i{color:#ffffff55;font-style:normal}
+/* 全国ツアー（タブ） */
+.trc5{border-radius:16px;background:var(--card);box-shadow:0 0 0 2px var(--line) inset;margin:10px 0 0;overflow:hidden;padding-bottom:10px}
+.trc5>*:not(.trbn5){margin-left:10px;margin-right:10px}
+.trbn5{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#fff;background:repeating-linear-gradient(115deg,#ffffff1f 0 10px,#fff0 10px 26px),linear-gradient(120deg,var(--ta),var(--tb))}
+.trt5 small{display:block;font:800 9.5px/1 var(--fnum);letter-spacing:.24em;opacity:.9}
+.trt5 b{display:block;font-size:18px;font-weight:900;margin-top:3px;text-shadow:0 2px 0 #0002}
+.trbr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.trbn5 .trst{font-size:12px;color:#fff3a0}.trbn5 .trst i{color:#ffffff55}
+.trc5.lock .trbn5{filter:grayscale(.85) brightness(.95)}
+.trc5 .trp{margin-top:8px}
+.trft{display:flex;align-items:center;gap:10px;margin-top:8px}
+.trft>span{flex:1;min-width:0}.trft b{display:block;font-size:13px}.trft small{display:block;font-size:11px;color:var(--sub)}
+.trgo5{flex:none;margin:0!important;min-height:44px;padding:6px 16px;font-size:14px}
+.trlk5{font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 0}
+.trn5{margin:10px 0 0;font-size:11.5px}
+.trp li{background:light-dark(#f6eef4,#3a2742)}
+/* SSR以上確定パック：全グループ対象のプレミアム */
+.gh-tix.pnl{background:radial-gradient(120% 80% at 85% 0%,#7a3cc955,#0000 60%),linear-gradient(135deg,#2a1240,#4b2277 55%,#2a1240);color:#fff;box-shadow:0 0 0 2px #e9b949 inset,0 12px 26px -14px #5a2a9a}
+.gh-tix .gt-t small{color:#ffe08a}
+.gh-tix .gtall{display:inline-block;margin-left:6px;font-style:normal;font-size:10px;font-weight:900;color:#3a2200;background:linear-gradient(135deg,#fff1b0,#f2c14a);padding:2px 7px;border-radius:99px;vertical-align:1px}
+.gh-tix .ceil{color:#e8d9f5}.gh-tix .cbar{background:#ffffff26}.gh-tix .hr{color:#f3e6ff}
+.lv3tab{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.lv3tab button{white-space:nowrap;font-size:12.5px;min-width:0}
+.lvact .bskip{padding-left:6px;padding-right:6px;white-space:nowrap}
+.lvdet summary>span{flex:1;min-width:0}
+.dkseg.bseg.lv3tab{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.dkseg.bseg.lv3tab button{font-size:13px}
+/* ===== v4.4 合成専用の画面 ===== */
+.fzhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fzhd span{font:800 13px/1 var(--fnum);color:var(--pinkd)}
+.dkseg.bseg.fz3tab{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;overflow:visible}
+.dkseg.bseg.fz3tab button{position:relative;font-size:13px;overflow:visible}
+.fz3tab button i{position:absolute;top:-6px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff3d6e;color:#fff;font:800 10.5px/18px var(--fnum);font-style:normal;box-shadow:0 0 0 2px #fff}
+.fzpv{margin-top:12px;border-radius:22px;padding:12px 12px 12px;color:#fff;text-align:center;background:radial-gradient(90% 60% at 50% 0%,#ff6fae40,#0000 70%),linear-gradient(165deg,#3b1d52,#5c2f73);box-shadow:0 12px 26px -16px #5a2a7a}
+.fzpv.m-lb{background:radial-gradient(90% 60% at 50% 0%,#ffd23f33,#0000 70%),linear-gradient(165deg,#3a1636,#6b2b57)}
+.fzpv.m-ls{background:radial-gradient(90% 60% at 50% 0%,#b78bff44,#0000 70%),linear-gradient(165deg,#24164a,#4a2d7a)}
+.fzpv.emp p{margin:16px 0 10px;font-weight:700;opacity:.85}
+.fzk{display:block;font:800 13px/1 var(--fnum);letter-spacing:.22em;color:#ffd9ec}
+.fzpv.m-lb .fzk{color:#ffe08a}.fzpv.m-ls .fzk{color:#d9c8ff}
+.fzrow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,.78fr) 18px minmax(0,1fr);align-items:center;gap:4px;margin:10px 0 4px}
+.fzc{min-width:0}.fzc .card{width:100%;margin:0}
+.fzm{position:relative}
+.fzm em{position:absolute;left:8%;right:8%;bottom:8%;z-index:5;font-style:normal;font-size:11px;font-weight:800;padding:2px 0;border-radius:8px;background:#000a}
+.fzop{font-size:18px;font-weight:900;color:#ffe08a;text-align:center}
+.fzn{display:block;font-size:17px;margin-top:6px}
+.fzls{margin:4px 0 0;font-size:12px;font-weight:700;color:#ffe08a}
+.fzd{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;text-align:left;margin:10px 0 0;padding-top:9px;border-top:1px solid #ffffff2e;font-size:12.5px}
+.fzd dt{opacity:.72}.fzd dd{margin:0;text-align:right;font-weight:700}
+.fzd small{font-weight:400;opacity:.75}
+.fzd b.up{color:#ffe08a}
+.fzd b.mx{font:800 10px/1 var(--fnum);color:#5a3500;background:linear-gradient(135deg,#fff6c9,#f2c14a);padding:2px 6px;border-radius:99px;vertical-align:1px}
+.fzlh{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px}
+.fzlh>b{font-size:14px;white-space:nowrap}
+.fzfl{display:flex;gap:4px;min-width:0}
+.fzfl select{font:inherit;font-size:12px;font-weight:700;padding:5px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0;max-width:92px}
+.fzgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 8px}
+.fzi{position:relative;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;min-width:0;text-align:center}
+.fzi:not(.ok) .ut{opacity:.5}
+.fzi.on .ut{box-shadow:0 0 0 2.5px var(--card),0 0 0 5px var(--pink)}
+.fzi em{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:4px;color:var(--sub)}
+.fzi.ok em{color:var(--pinkd)}
+.fzemp{grid-column:1/-1;text-align:center;margin:20px 0}
+.fzact{position:fixed;left:0;right:0;bottom:var(--navReal,calc(var(--navH) + env(safe-area-inset-bottom)));z-index:20;margin:0 auto;width:min(560px,100%);padding:14px 12px 8px;background:linear-gradient(180deg,#0000,var(--bg) 38%);display:grid;grid-template-columns:1fr auto;gap:8px}
+.fzact .btn{margin:0!important;min-height:54px}
+.fzact #fzAll[hidden]{display:none!important}
+.fzact:has(#fzAll[hidden]){grid-template-columns:1fr}
+[data-view=fuse] .wrap{padding-bottom:84px}
+.fzm em{top:-9px;bottom:auto;left:18%;right:18%;background:linear-gradient(135deg,#ff7fb9,#a98bff);box-shadow:0 2px 6px #0005}
+.fzfl select{max-width:82px;padding:5px 2px}
 </style>
 <script>
 // 中身だけをスクロールする入れ物（タブやHUDが一緒に動かないように）
@@ -2529,6 +2833,57 @@ function ctrC(el){if(el._cv===CTRV&&el._cc)return el._cc;const r=el.getBoundingC
 function ledGlow(on){const L=document.getElementById('led');if(!L||!L.parentNode)return;let g=L.parentNode.querySelector(':scope>.ledgl');if(!on||RM){if(g)g.remove();return}
  if(!g){g=document.createElement('i');g.className='ledgl';g.setAttribute('aria-hidden','true');L.before(g)}
  g.style.cssText=`left:${L.offsetLeft}px;top:${L.offsetTop}px;width:${L.offsetWidth}px;height:${L.offsetHeight}px;transform:translate(-50%,-50%);border-radius:${getComputedStyle(L).borderRadius}`}
+
+/* ===== v3.8 グループパックの価格・LRの限界突破・リーダースキル（定数） ===== */
+const KCG1=150,KCG10=1500;
+const LBX=[1,1.03,1.06,1.10],LBT=['','＋3%','＋6%','＋10%'];
+const FZ0=()=>0;
+const LBCRN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+// リーダースキル12種（リーダーのスキルだけが発動）。v＝上がる割合、x＝置きかわる値
+const LSD={
+ grp:{n:'グループの絆',v:.25,d:'ユニット5枚が全員同じグループなら、全員のパワー＋25%'},
+ oc:{n:'推し色ステージ',v:.20,d:'メンバーカードが3枚以上で全員同じメンカラなら、全員のパワー＋20%（MVカードもOK）'},
+ col:{n:'カラフルステージ',v:.20,d:'メンバーカード5枚のメンカラが全部ちがう色なら、全員のパワー＋20%'},
+ all:{n:'カワラボオールスター',v:.20,d:'ユニットに3グループ以上いると、全員のパワー＋20%'},
+ mem:{n:'アイドルの輝き',v:.15,d:'メンバーカードのパワー＋15%'},
+ fs:{n:'ファンサービス',v:.6,d:'推しメンのカードのパワー＋60%'},
+ mv:{n:'ミュージックマスター',v:0,x:2,d:'持ち曲ボーナスが×1.3→×2.0'},
+ rm:{n:'ラッシュメーカー',v:.4,d:'保留から超KAWAII RUSHに入る確率×1.4'},
+ rx:{n:'ラッシュマスター',v:0,x:2,d:'RUSH中の盛り上がりが×1.5→×2.0'},
+ ec:{n:'奇跡のステージ',v:0,x:.7,d:'アンコールの成功率が1/3→70%'},
+ lsp:{n:'ラストスパート',v:.7,d:'ラストの曲の盛り上がり×1.7'},
+ kk:{n:'起死回生',v:.6,d:'後半の曲で、盛り上がりが目標の半分未満なら×1.6'}};
+for(const k in LSD)LSD[k].k=k;
+
+/* ===== v3.9 リーダースキルの初期配置・ミキサー・スキップライブ（定数） ===== */
+// 初期スキル：各グループに「グループの絆」を1人ずつ、グループ内はなるべく別のスキル（12種がまんべんなく）
+const LSDT={m5:'grp',m7:'mv',m0:'lsp',m1:'rx',m2:'ec',m16:'fs',m20:'oc',
+ m3:'grp',m6:'rm',m8:'mem',m9:'all',m13:'oc',m14:'oc',m15:'lsp',m17:'ec',
+ m4:'grp',m11:'oc',m12:'mv',m19:'lsp',m22:'oc',m25:'col',m26:'kk',
+ m10:'grp',m18:'ec',m21:'oc',m23:'oc',m24:'rm',m27:'col',m28:'fs',
+ m31:'grp',m29:'mem',m30:'all',m32:'rx',m33:'mv',m34:'kk',m35:'oc'};
+const MXCOSTN={LR:3,UR:3,SSR:6,SR:6,R:8,C:8};
+const SKIPR=.8;
+
+/* ===== v4.1 全国ツアー（4つのツアー＋全国制覇ツアー）の定数 ===== */
+// 会場はすべて実在の会場（キャパは目安の概数）。bi＝背景ときゅん報酬の基準にする通常会場。各公演の目標Tは固定（ユニットに合わせて変わらない）
+const TRS=[
+ {id:'zp',n:'Zeppツアー',e:'ZEPP TOUR',need:2,cond:'Zeppダイバーシティでライブ成功',bi:1,a:'#2fc9a5',b:'#5c9bff',dif:2,fc:2,rp:1000,
+  v:[['Zepp Sapporo','Zepp札幌',2000,6,2800],['Zepp Nagoya','Zepp名古屋',1800,6,3100],['Zepp Fukuoka','Zepp福岡',2000,6,3400],['Zepp Namba (OSAKA)','Zeppなんば',2500,6,3750],['Zepp Haneda (TOKYO)','Zepp羽田',2900,7,4600]]},
+ {id:'hl',n:'ホールツアー',e:'HALL TOUR',need:3,cond:'東京国際フォーラムでライブ成功',bi:2,a:'#f2a623',b:'#ff6f61',dif:3,fc:3,rp:1500,
+  v:[['仙台サンプラザホール','仙台サンプラザ',2000,6,3600],['福岡サンパレス','福岡サンパレス',2300,6,3900],['フェスティバルホール','フェスティバルホール',2700,7,4500],['名古屋国際会議場 センチュリーホール','センチュリーホール',3000,7,4800],['パシフィコ横浜 国立大ホール','パシフィコ横浜',5000,7,5100]]},
+ {id:'ar',n:'アリーナツアー',e:'ARENA TOUR',need:6,cond:'さいたまスーパーアリーナでライブ成功',bi:4,big:1,a:'#ff4f8b',b:'#b35cff',dif:4,fc:4,rp:2500,
+  v:[['北海きたえーる','北海きたえーる',8000,8,6000],['日本ガイシホール','日本ガイシホール',10000,8,6850],['マリンメッセ福岡 A館','マリンメッセ福岡',15000,8,7250],['大阪城ホール','大阪城ホール',16000,8,7500],['横浜アリーナ','横浜アリーナ',17000,9,9000]]},
+ {id:'dm',n:'ドームツアー',e:'DOME TOUR',need:7,cond:'東京ドームでライブ成功',bi:6,big:1,a:'#5b6cff',b:'#c06bff',dif:5,fc:5,rp:4000,
+  v:[['大和ハウス プレミストドーム','プレミストドーム',40000,9,7900],['バンテリンドーム ナゴヤ','バンテリンドーム',40000,9,8500],['みずほPayPayドーム福岡','PayPayドーム',40000,9,8900],['京セラドーム大阪','京セラドーム',45000,9,9150],['東京ドーム','東京ドーム',55000,10,11200]]}];
+const TRBY={};TRS.forEach(t=>{TRBY[t.id]=t;t.V=t.v.map(([n,s,cap,songs,T])=>({n,s,cap,songs,T,k:t.n,big:t.big||0,out:0,col:t.a}))});
+
+/* ===== v4.2 プレイヤーランク・ランク報酬・実績のカテゴリ（定数） ===== */
+let RKC=null,ACF='all';
+const RKTIER=[[100,'lg','レジェンド'],[80,'pt','プラチナ'],[60,'gd','ゴールド'],[40,'sv','シルバー'],[20,'br','ブロンズ'],[0,'nm','ノーマル']];
+// ランク到達報酬：[ランク, 称号, チケット, きゅん]
+const RKA=[[10,'駆け出しプロデューサー',0,500],[20,'期待のプロデューサー',1,0],[30,'人気プロデューサー',2,0],[40,'敏腕プロデューサー',3,0],[50,'名プロデューサー',5,0],[60,'トッププロデューサー',5,0],[80,'カリスマプロデューサー',7,0],[100,'スターを導く者',10,0],[120,'伝説の仕掛け人',10,0],[140,'LEGEND PRODUCER',15,0]];
+const ACATS=[['all','すべて'],['gacha','ガチャ'],['col','コレクション'],['grow','育成'],['live','ライブ'],['tour','ツアー'],['rank','ランク']];
 
 const G={FZ:{n:'FRUITS ZIPPER',s:'ふるっぱー',c:'#ff5c8a'},CS:{n:'CUTIE STREET',s:'きゅーすと',c:'#7b84ff'},CT:{n:'CANDY TUNE',s:'きゃんちゅー',c:'#ff9a3d'},SS:{n:'SWEET STEADY',s:'すいすて',c:'#2fbfc6'},MS:{n:'MORE STAR',s:'もあすた',c:'#d65fd0'},TK:{n:'TEAM KAWAII LAB.',s:'チームカワラボ',c:'#ff6f61'}};
 const RK=['LR','UR','SSR','SR','R','C'];
@@ -2606,7 +2961,7 @@ if(!st.ver){const UP=['m11','m17','m18','m19','m23','m24','m25','m26'];for(const
 if((st.ver||0)<3){const SH={v71:1,v73:-1};for(const id in SH){const o=st.inv&&st.inv[id];if(!o)continue;const nn={};for(const r in o){const k=RK[Math.min(RK.length-1,Math.max(0,RK.indexOf(r)-SH[id]))];nn[k]=(nn[k]||0)+o[r]}st.inv[id]=nn}st.ver=3;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}}
 if(st.kira==null)st.kira=3000;st.bt=Object.assign({rk:0,w:0,l:0,deck:[],oshi:'',sel:0},st.bt||{});st.lv=Object.assign({rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:false,day:{},star:{}},st.lv||{});st.lv.tour=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.lv.tour||{});st.bt.ex=Object.assign({cur:0,best:0,nx:-1,pv:-1},st.bt.ex||{});
 if(st.own){if(!Object.keys(st.inv).length)for(const id in st.own)if(BY[id]&&st.own[id]>0)st.inv[id]={[BY[id].r]:st.own[id]};delete st.own}
-const APPV='3.7.3';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
+const APPV='4.4.0';let xLock=false;const save=()=>{if(xLock)return;try{localStorage.setItem('kawalab-gacha-v1',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const PACKS=[['ALL','全グループ'],['FZ','ふるっぱー'],['CS','きゅーすと'],['CT','きゃんちゅー'],['SS','すいすて'],['MS','もあすた']];
 const PACKBG={ALL:'linear-gradient(160deg,#ff7ab4,#ffb36b 35%,#7fe3c8 65%,#8f9bff)',FZ:'linear-gradient(160deg,#ff8db0,#ff4f7f)',CS:'linear-gradient(160deg,#a8b0ff,#6670f0)',CT:'linear-gradient(160deg,#ffc07a,#ff7f2a)',SS:'linear-gradient(160deg,#7fe6ea,#1fa6b0)',MS:'linear-gradient(160deg,#f3a6ec,#b33fae)'};
@@ -3131,7 +3486,7 @@ function card(c,o={}){
  const tag=o.isNew?'<span class="badge new">NEW</span>':(o.count>1?`<span class="badge cnt">×${o.count}</span>`:'');
  const fz=o.fz?'<span class="badge fzok">合成OK</span>':'';
  const from=r!==c.r?`<small class="from">元${c.r}</small>`:'';
- return `<${tg} class="card r-${r}${c.g==='KL'?' kl':''}" data-id="${c.id}"${c.t==='s'?` style="--sc:${c.c}"`:''}${tg==='button'?` aria-label="${esc(c.name)} ${r}"`:''}>${LRX(r)}<span class="in"><span class="ctop${cim(c)?' pc':''}"><span class="rb">${r}${from}</span><span class="stars">${c.t==='s'?'SPECIAL':'★'.repeat(STARS[r])}</span></span>${art(c)}<span class="cap"><b>${esc(c.name)}</b><span>${esc(sub)}</span></span></span>${fz}${tag}</${tg}>`;
+ return `<${tg} class="card r-${r}${c.g==='KL'?' kl':''}" data-id="${c.id}"${c.t==='s'?` style="--sc:${c.c}"`:''}${tg==='button'?` aria-label="${esc(c.name)} ${r}"`:''}>${LRX(r)}<span class="in"><span class="ctop${cim(c)?' pc':''}"><span class="rb">${r}${from}</span><span class="stars">${c.t==='s'?'SPECIAL':'★'.repeat(STARS[r])}</span></span>${lbTag(c,r)}${art(c)}<span class="cap"><b>${esc(c.name)}</b><span>${esc(sub)}</span></span></span>${fz}${tag}</${tg}>`;
 }
 
 /* ---------- 所持・合成・天井 ---------- */
@@ -3147,7 +3502,7 @@ function fuseCount(id){const iv={...inv(id)};let k=0;for(const r of RK.slice().r
 function fuseOnce(id){const f=fuseFrom(id);if(!f)return null;addInv(id,f,-2);addInv(id,upR(f),1);st.fuse=(st.fuse||0)+1;return [f,upR(f)]}
 const CEIL=50,HRATE={LR:10,UR:30,SSR:60};
 const MXCOST={LR:5,UR:5,SSR:10,SR:10,R:15,C:15};
-const spare=(id,r)=>{const n=inv(id)[r]||0;return n-(n&&topR(id)===r?1:0)};
+const spare=(id,r)=>{if(mxProt(id))return 0;const n=inv(id)[r]||0;return n-(n&&topR(id)===r?1:0)};
 const spares=r=>CARDS.map(c=>[c.id,spare(c.id,r)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
 const spareTotal=r=>spares(r).reduce((a,x)=>a+x[1],0);
 const missing=r=>CARDS.filter(c=>c.r===r&&!owned(c.id));
@@ -3165,7 +3520,7 @@ function doPull(n){
  const res=record(got);let gain=0;
  for(const c of got)if(RK.indexOf(c.r)>=3){st.low++;if(st.low>=CEIL){st.low-=CEIL;st.tix++;gain++}}
  st.pulls+=n;st.lr+=got.filter(c=>c.r==='LR').length;save();return [res,gain]}
-function doHigh(k=1){k=Math.max(1,Math.min(k,st.tix));st.tix-=k;st.hiUsed=(st.hiUsed||0)+k;const got=[];for(let i=0;i<k;i++)got.push(drawHigh(st.pack));const res=record(got);st.pulls+=k;st.lr+=got.filter(c=>c.r==='LR').length;save();return [res,0]}
+function doHigh(k=1){k=Math.max(1,Math.min(k,st.tix));st.tix-=k;st.hiUsed=(st.hiUsed||0)+k;const got=[];for(let i=0;i<k;i++)got.push(drawHigh('ALL'));const res=record(got);st.pulls+=k;st.lr+=got.filter(c=>c.r==='LR').length;save();return [res,0]}
 
 /* ---------- 紙吹雪・きらめき ---------- */
 const fx=$('fx'),fc=fx.getContext('2d');let P=[],raf=0;
@@ -3310,7 +3665,7 @@ stage.addEventListener('pointermove',e=>{const t=$('tilt');if(!t||!$('flp')||!$(
 function openStage(){stage.className='stage on';$('sum').className='sum';$('sbtns').style.display='';$('sct').textContent='';hint('');$('reveal').innerHTML='';$('info').className='info'}
 async function play(kind,cnt){
  const hi=kind==='hi';if(busy||(hi&&st.tix<1))return;
- const n=hi?Math.max(1,Math.min(cnt||1,st.tix)):kind,cost=hi?0:n===10?KC10:KC1;if(st.kira<cost){renderTix();return}
+ const n=hi?Math.max(1,Math.min(cnt||1,st.tix)):kind,cost=hi?0:n===10?kc10():kc1();if(st.kira<cost){renderTix();return}
  busy=true;skip=st.fx==='skip';st.kira-=cost;if(cost)kChip();
  const [res,gain]=hi?doHigh(n):doPull(n);
  const order=res.slice().sort((a,b)=>RK.indexOf(b.c.r)-RK.indexOf(a.c.r));
@@ -3329,7 +3684,7 @@ async function play(kind,cnt){
  renderMain(res,n,best,hi);renderStats();renderDex();renderTix();
  busy=false;checkAch();
 }
-function summary(res,best,n,hi,gain){const cost=hi?0:n===10?KC10:KC1;
+function summary(res,best,n,hi,gain){const cost=hi?0:n===10?kc10():kc1();
  stage.classList.remove('dark','ray','rLR','rUR','rSSR');stage.classList.add('sumon');$('packwrap').style.display='none';$('reveal').innerHTML='';$('info').className='info';hint('');$('sbtns').style.display='none';$('sct').textContent='';
  const sorted=res.slice().sort((a,b)=>RK.indexOf(a.c.r)-RK.indexOf(b.c.r));
  const nNew=res.filter(o=>o.isNew).length;
@@ -3368,7 +3723,7 @@ async function fuseFx(c,from,to,times){
  $('info').innerHTML=`<b>${esc(c.name)}</b><span>${times>1?`${times}回合成して ${to} になった！`:`${from} ＋ ${from} → ${to} になった！`}</span>`;$('info').classList.add('on');
  await new Promise(r=>setTimeout(r,500));
  hint('タップでもどる');await tapWait();hint('');bgmDuck(false);
- closeStage();busy=false;renderDex();renderStats();if(last)renderMain(...last);openCard(c.id,true);checkAch();
+ closeStage();busy=false;renderDex();renderStats();if(last)renderMain(...last);if(curView==='fuse')renderFuse();else openCard(c.id,true);checkAch();
 }
 
 /* ---------- 実績 ---------- */
@@ -3406,38 +3761,49 @@ const ACH=[
  {id:'bw20',t:'ライブの常連',d:'ライブを20回成功させる',n:20,v:()=>st.lv.ok,rw:2},
  {id:'starAll',t:'ミッションコンプリート',d:'全会場のミッション★を24個集める',n:24,v:()=>starTot(),rw:5},
  {id:'great1',t:'ライブ大成功',d:'ライブを大成功させる（キャパの130%）',n:1,v:()=>st.lv.gN||0,rw:1},
- {id:'ex1',t:'ツアーデビュー',d:'全国ツアーで1公演成功させる',n:1,v:()=>st.lv.tour.best,rw:1},
- {id:'ex5',t:'5公演連続',d:'全国ツアーで5公演連続成功させる',n:5,v:()=>st.lv.tour.best,rw:3},
- {id:'ex10',t:'カワラボ最強',d:'全国ツアーで10公演連続成功させる',n:10,v:()=>st.lv.tour.best,rw:5},
+ {id:'ex1',t:'ツアーデビュー',d:'全国制覇ツアーで1公演成功させる',n:1,v:()=>st.lv.tour.best,rw:1},
+ {id:'ex5',t:'5公演連続',d:'全国制覇ツアーで5公演連続成功させる',n:5,v:()=>st.lv.tour.best,rw:3},
+ {id:'ex10',t:'カワラボ最強',d:'全国制覇ツアーで10公演連続成功させる',n:10,v:()=>st.lv.tour.best,rw:5},
  {id:'vs1',t:'はじめての対バン',d:'対バン（2人）を1回あそぶ',n:1,v:()=>(st.bt.vs&&st.bt.vs.g)||0,rw:1},
  {id:'rush1',t:'超KAWAII RUSH！',d:'ライブで超KAWAII RUSHに突入する',n:1,v:()=>st.bt.rushN||0,rw:1},
  {id:'oshi3',t:'推しが揃った',d:'ライブのスロットで推し揃いを出す',n:1,v:()=>st.bt.oshi3||0,rw:2},
  {id:'img1',t:'わたし好みのカード',d:'カードに自分の画像を設定する',n:1,v:()=>Object.keys(IMG).length},
- {id:'img10',t:'推しアルバム',d:'自分の画像を10枚設定する',n:10,v:()=>Object.keys(IMG).length,rw:1}];
+ {id:'img10',t:'推しアルバム',d:'自分の画像を10枚設定する',n:10,v:()=>Object.keys(IMG).length,rw:1},
+ {id:'lb1',t:'はじめての限界突破',d:'LRのカードを限界突破する',n:1,v:()=>Object.values(st.lb||{}).filter(x=>x>0).length,rw:1},
+ {id:'lbMax',t:'限界の向こうへ',d:'LRのカードを限界突破MAX（＋3）にする',n:1,v:()=>Object.values(st.lb||{}).filter(x=>x>=3).length,rw:3},
+ {id:'lbMax3',t:'トリプルMAX',d:'限界突破MAXのカードを3枚にする',n:3,v:()=>Object.values(st.lb||{}).filter(x=>x>=3).length,rw:5},
+ {id:'ls1',t:'スキルえらび',d:'LRの合成でリーダースキルを選ぶ',n:1,v:()=>st.lsRe||0},
+ {id:'ls10',t:'スキル研究家',d:'リーダースキルを10回選ぶ',n:10,v:()=>st.lsRe||0,rw:2},
+ {id:'mxN1',t:'ふつうのミキサー',d:'ふつうのミキサーを1回回す',n:1,v:()=>st.mixN||0},
+ {id:'mxN20',t:'ミキサー名人',d:'ふつうのミキサーを20回回す',n:20,v:()=>st.mixN||0,rw:2},
+ {id:'sk1',t:'おつかれスキップ',d:'スキップライブを1回する',n:1,v:()=>st.lv.skN||0},
+ {id:'sk30',t:'時短プロデューサー',d:'スキップライブを30回する',n:30,v:()=>st.lv.skN||0,rw:2},
+ {id:'skG',t:'スキップでも大成功',d:'スキップライブで大成功する',n:1,v:()=>st.lv.skG||0,rw:1},
+ {id:'tr1',t:'はじめてのツアー',d:'全国ツアーの公演に参加する',n:1,v:()=>Math.min(1,(st.trN||0)+((st.lv.tour&&st.lv.tour.best)||0))},
+ {id:'trZP',t:'Zeppツアー制覇',d:'Zeppツアーの5公演を連続で成功させる',n:1,v:()=>trClr('zp'),rw:1},
+ {id:'trHL',t:'ホールツアー制覇',d:'ホールツアーの5公演を連続で成功させる',n:1,v:()=>trClr('hl'),rw:1},
+ {id:'trAR',t:'アリーナツアー制覇',d:'アリーナツアーの5公演を連続で成功させる',n:1,v:()=>trClr('ar'),rw:2},
+ {id:'trDM',t:'ドームツアー制覇',d:'ドームツアーの5公演を連続で成功させる',n:1,v:()=>trClr('dm'),rw:2},
+ {id:'trAll',t:'ツアーマスター',d:'4種類のツアーをすべて制覇する',n:4,v:()=>TRS.filter(t=>trClr(t.id)).length,rw:5},
+ {id:'ex20',t:'全国制覇への道',d:'全国制覇ツアーで20公演連続成功させる',n:20,v:()=>st.lv.tour.best,rw:7},
+ {id:'ex30',t:'KAWAII LAB. 全国制覇',d:'全国制覇ツアーで30公演連続成功させる',n:30,v:()=>st.lv.tour.best,rw:10},
+ ...RKA.map(([n,t,rw,kc])=>({id:'rk'+n,t,d:`プレイヤーランク${n}に到達する`,n,v:()=>rankNum(),rw,kc,cat:'rank'}))];
 const MEDAL='<svg class="medal" viewBox="0 0 44 44" aria-hidden="true"><circle class="rim" cx="22" cy="22" r="21"/><circle cx="22" cy="22" r="17"/><path d="M22 10l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L22 28.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></svg>';
 let tq=[],tBusy=false;
 function toast(a){tq.push(a);if(!tBusy)nextToast()}
 async function nextToast(){const a=tq.shift();if(!a){tBusy=false;return}tBusy=true;const el=$('toast');
- el.innerHTML=`${MEDAL.replace('class="medal"','')}<div><b>実績解除！${a.sp?'（スペシャルカード＋チケット）':a.rw?`（チケット×${a.rw}）`:''}</b><span>${esc(a.t)}</span></div>`;
+ el.innerHTML=`${MEDAL.replace('class="medal"','')}<div><b>実績解除！${a.sp?'（スペシャルカード＋チケット）':a.rw?`（チケット×${a.rw}）`:a.kc?`（きゅん${fmtN(a.kc)}）`:''}</b><span>${esc(a.t)}</span></div>`;
  el.querySelector('svg circle').setAttribute('fill','#e09a00');el.querySelectorAll('svg circle')[1].setAttribute('fill','#ffc21a');el.querySelector('svg path').setAttribute('fill','#fff');
  SE.promo();
  await anim(el,[{opacity:0,transform:'translate(-50%,-30px)'},{opacity:1,transform:'translate(-50%,0)',offset:.12},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,-20px)'}],{duration:2600,easing:'ease-out'});
  if(RM)await new Promise(r=>setTimeout(r,1800));
  nextToast()}
-function checkAch(silent){
- const nw=[];let fixed=false;for(const a of ACH){if(!st.ach[a.id]&&a.v()>=a.n){st.ach[a.id]=(a.rw||a.sp)?1:2;nw.push(a)}if(st.ach[a.id]===2&&a.sp&&!owned(a.sp)){addInv(a.sp,'SP',1);fixed=true}}
+function checkAch(silent){const r0=RKC&&RKC.v;rkCalc();if(RKC.v!==r0)try{renderHud()}catch(e){}
+ const nw=[];let fixed=false;for(const a of ACH){if(!st.ach[a.id]&&a.v()>=a.n){st.ach[a.id]=(a.rw||a.sp||a.kc)?1:2;nw.push(a)}if(st.ach[a.id]===2&&a.sp&&!owned(a.sp)){addInv(a.sp,'SP',1);fixed=true}}
  if(nw.length||fixed)save();if(nw.length&&!silent)nw.forEach(toast);
  renderAch();
 }
-function renderAch(){
- const done=ACH.filter(a=>st.ach[a.id]).length,cl=ACH.filter(a=>st.ach[a.id]===1),sum=cl.reduce((s,a)=>s+(a.rw||0),0),nsp=cl.filter(a=>a.sp).length;
- $('achhead').innerHTML=`<span><b>${done}</b> / ${ACH.length} 達成</span>`+(cl.length?`<button class="btn" id="claimAll">まとめて受け取る（${nsp?`スペシャル${nsp}枚・`:''}チケット${sum}枚）</button>`:'');
- const ord=ACH.slice().sort((x,y)=>{const k=a=>{const s=st.ach[a.id]||0;return s===1?0:s===0?1:2};return k(x)-k(y)});
- $('achlist').innerHTML=ord.map(a=>{const s=st.ach[a.id]||0,v=Math.min(a.v(),a.n);
-  return `<li class="${s?'done':''}${s===1?' claim':''}">${MEDAL}<div class="at"><b>${esc(a.t)}</b><span>${esc(a.d)}</span><div class="cbar"><i style="width:${v/a.n*100}%"></i></div><small>${v} / ${a.n}</small></div><div class="ar">${a.sp?`<span class="rw spr">スペシャルカード</span>`:''}${a.rw?`<span class="rw">チケット×${a.rw}</span>`:''}${s===1?`<button class="btn mini2" data-claim="${a.id}">受け取る</button>`:s===2?'<span class="okd">達成</span>':''}</div></li>`}).join('');
- $('nbAch').textContent=cl.length||'';
-}
-function claim(ids){if(busy)return;let k=0;const sps=[];for(const id of ids){const a=ACH.find(x=>x.id===id);if(a&&st.ach[id]===1){st.ach[id]=2;st.tix+=a.rw||0;k+=a.rw||0;if(a.sp&&!owned(a.sp)){addInv(a.sp,'SP',1);sps.push(BY[a.sp]);try{pushRecent([{c:BY[a.sp],r:'SP',isNew:true}])}catch(e){}}}}if(!k&&!sps.length)return;save();renderAch();renderTix();
+function claim(ids){if(busy)return;let k=0,kk=0;const sps=[];for(const id of ids){const a=ACH.find(x=>x.id===id);if(a&&st.ach[id]===1){st.ach[id]=2;st.tix+=a.rw||0;k+=a.rw||0;if(a.kc){st.kira+=a.kc;kk+=a.kc}if(a.sp&&!owned(a.sp)){addInv(a.sp,'SP',1);sps.push(BY[a.sp]);try{pushRecent([{c:BY[a.sp],r:'SP',isNew:true}])}catch(e){}}}}if(!k&&!kk&&!sps.length)return;save();renderAch();renderTix();if(kk)$('achhead').insertAdjacentHTML('beforeend',`<span class="rw">きゅん${fmtN(kk)} 受け取った！</span>`);
  if(k)$('achhead').insertAdjacentHTML('beforeend',`<span class="rw">チケット${k}枚 受け取った！</span>`);
  if(sps.length)spReveal(sps.sort((x,y)=>(x.g==='KL')-(y.g==='KL')));else SE.rev('SSR')}
 async function spReveal(list){busy=true;skip=false;openStage();$('sbtns').style.display='none';$('packwrap').style.display='none';
@@ -3472,24 +3838,7 @@ function closeViewer(){if(!$('viewer').classList.contains('on'))return;$('viewer
  $('vprev').onclick=()=>vstep(-1);$('vnext').onclick=()=>vstep(1);$('vclose').onclick=closeViewer;}
 
 /* ---------- ミキサーガチャ ---------- */
-function renderMixer(){
- $('mxgrid').innerHTML=RK.map(r=>{const have=spareTotal(r),cost=MXCOST[r],miss=missing(r).length,ok=have>=cost&&miss>0;
-  const lbl=!miss?'コンプリート！':ok?'ミキサーを回す':`あと${cost-have}枚`;
-  return `<div class="mx r-${r}"><div class="mxh"><span class="pill r-${r}">${r}</span><b>${cost}枚で1回</b></div><div class="cbar"><i style="width:${Math.min(100,have/cost*100)}%"></i></div><p><span>使えるダブり <b>${have}</b>枚</span><span>未所持 <b>${miss}</b>枚</span></p><button class="btn mxbtn" data-mx="${r}"${ok?'':' disabled'}>${lbl}</button></div>`}).join('');
-}
-function openMix(r){
- const use=pickUse(r),miss=missing(r);if(busy||!use||!miss.length)return;SE.sel();openId=null;
- $('sheet').innerHTML=`<div class="mxc"><h3>${r}ミキサー</h3><p>ダブっている${r}を${MXCOST[r]}枚入れて回すと、まだ持っていない${r}（${miss.length}枚）の中から1枚が出るよ。</p><h4>入れるカード</h4><ul class="uses">${use.map(([id,k])=>`<li><span class="dot" style="background:${BY[id].c}"></span>${esc(BY[id].name)}<b>×${k}</b></li>`).join('')}</ul><p class="note" style="margin-top:10px">各カードの最後の1枚は使わないので、図鑑から消えることはありません。合成に使いたいカードがあれば、先に合成してね。</p><div class="acts"><button class="btn" id="mxgo">ミキサーを回す</button><button class="btn alt" id="mxno">やめる</button></div></div>`;
- $('modal').classList.add('on');$('mxgo').focus();
- $('mxgo').onclick=()=>{SE.tap();doMix(r)};$('mxno').onclick=()=>{SE.tap();closeM()};
-}
-function doMix(r){
- const use=pickUse(r),miss=missing(r);if(busy||!use||!miss.length)return;
- for(const [id,k] of use)addInv(id,r,-k);
- const c=miss[Math.floor(Math.random()*miss.length)];addInv(c.id,r,1);st.mix=(st.mix||0)+1;try{pushRecent([{c,r,isNew:true}])}catch(e){}save();
- mixFx(r,use,c);
-}
-async function mixFx(r,use,c){
+async function mixFx(r,use,c,nw=true){
  busy=true;skip=false;closeM();openStage();$('sbtns').style.display='none';$('packwrap').style.display='none';$('sct').textContent=`${r}ミキサー`;
  const mx=$('mix');mx.className='mix on';
  const cols=[];use.forEach(([id,k])=>{for(let i=0;i<k;i++)cols.push(BY[id].c)});
@@ -3502,18 +3851,18 @@ async function mixFx(r,use,c){
  hint('まぜまぜ中…');mx.classList.add('fast');bgmDuck(true);SE.mix(1.6);
  await sleep(1600);
  hint('');flash(500,1);SE.boom();mx.className='mix';
- await revealOne({c,isNew:true},0,1,true,`${r}ミキサー`);
+ await revealOne({c,isNew:nw},0,1,true,`${r}ミキサー`);
  bgmDuck(false);closeStage();busy=false;
- renderMain([{c,isNew:true}],1,r,'mix');renderStats();renderDex();checkAch();
+ renderMain([{c,isNew:nw}],1,r,'mix');renderStats();renderDex();checkAch();
 }
-const VIEWS=['home','gacha','mixer','battle','dex','achievements','rules','menu','settings','unit'];
+const VIEWS=['home','gacha','mixer','battle','dex','achievements','rules','menu','settings','unit','fuse'];
 let curView='home';const dirty={dex:1,battle:1};
-const viewTrack=()=>curView==='dex'||curView==='mixer'?'calm':'main';
+const viewTrack=()=>curView==='dex'||curView==='mixer'||curView==='fuse'?'calm':'main';
 function showView(v,silent){gqApply();
  if(!VIEWS.includes(v))v='home';curView=v;document.documentElement.dataset.cv=v;
  if(v==='dex'&&dirty.dex)renderDex();if(v==='battle'&&dirty.battle)renderBattle();
  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.view===v));kChip();if(!$('arena').classList.contains('on'))setTrack(viewTrack());
- if(v==='unit'){uvInit();renderUnit()}if(v==='home')renderHome();if(v==='menu')renderMenu();if(v==='settings')renderSettings();if(v==='dex'||v==='mixer')renderCsub();
+ if(v==='unit'){uvInit();renderUnit()}if(v==='home')renderHome();if(v==='menu')renderMenu();if(v==='settings')renderSettings();if(v==='dex'||v==='mixer'||v==='fuse')renderCsub();if(v==='fuse')renderFuse();
  const tb=TABOF[v];document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===tb)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(!silent){const sc=document.getElementById('scr');if(sc)sc.scrollTop=0;else window.scrollTo(0,0)}
 }
@@ -3523,7 +3872,7 @@ function badges(){
 }
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;SE.sel();const v=b.dataset.tab==='cards'?(curView==='mixer'?'mixer':'dex'):b.dataset.tab;if(location.hash==='#'+v)showView(v);else{try{location.hash=v}catch(_){showView(v)}}};
 addEventListener('hashchange',()=>showView(location.hash.slice(1)));
-$('mxgrid').onclick=e=>{const b=e.target.closest('button[data-mx]');if(b&&!b.disabled)openMix(b.dataset.mx)};
+$('mxgrid').onclick=e=>{const mm=e.target.closest('button[data-mm]');if(mm){SE.sel();st.mxMode=mm.dataset.mm;save();renderMixer();return}const b=e.target.closest('button[data-mx]');if(b&&!b.disabled)openMix(b.dataset.mx)};
 
 /* ---------- 対戦 ---------- */
 // パワー：本物の数字を1〜100に直したもの（差が大きすぎないように対数で縮める）。S〜Gでランク表示
@@ -3549,7 +3898,7 @@ const FZB=8,OSHI=8,JKX=1.15,UBCAP=30;
 const ROUNDS=[{n:'1回戦',t:'オープニング',cr:[-4,6]},{n:'2回戦',t:'中盤戦',cr:[-8,12]},{n:'3回戦',t:'決着戦',cr:[-12,18]}];
 const crTxt=R=>`ライブの調子 ${R.cr[0]}〜+${R.cr[1]}`;
 const fuseSteps=id=>owned(id)?Math.max(0,RK.indexOf(BY[id].r)-RK.indexOf(topR(id))):0;
-const myPow=c=>c.pT+fuseSteps(c.id)*FZB;
+const myPow=c=>Math.round((c.pT+fuseSteps(c.id)*FZB)*LBX[lbOf(c.id)]);
 function avatar(o,s){const c=o.col;return `<svg class="av" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 15l4-8 5 6M28 13l5-6 4 8" fill="${c}"/><circle cx="24" cy="25" r="20" fill="${c}"/><circle cx="24" cy="28" r="14" fill="#fff"/><circle cx="19" cy="27" r="2.2" fill="#2b1430"/><circle cx="29" cy="27" r="2.2" fill="#2b1430"/><path d="M21 32q3 2.6 6 0" stroke="#2b1430" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15.5" cy="31" r="2.3" fill="#ff8fb8" opacity=".75"/><circle cx="32.5" cy="31" r="2.3" fill="#ff8fb8" opacity=".75"/></svg>`}
 const pb=(l,p)=>`<span class="pr" style="--pc:${PRC[prank(p)]}">${l?`<small>${l}</small>`:''}${prank(p)}<b>${p}</b></span>`;
 const atb=a=>'';
@@ -3581,10 +3930,10 @@ function bestDeck(av,pw,oshi='',fz){const own=ALLB.filter(av);if(own.length<5)re
  return best.c.map(c=>c.id)}
 function autoDeck(){const d=bestDeck(c=>owned(c.id),myPow,st.bt.oshi,c=>fuseSteps(c.id));if(!d)return false;unitsInit();st.bt.units[st.bt.uSel]=upad(d);st.bt.deck=d;save();return true}
 const oshiOpts=v=>`<option value="">なし</option>${Object.keys(G).filter(g=>g!=='TK').map(g=>`<optgroup label="${esc(G[g].n)}">${MEM.filter(c=>c.g===g).map(c=>`<option value="${c.id}"${v===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}`;
-function bcard(c,S){const f=S?S.fz(c):0,p=c.pT+f*FZB,r=RK[Math.max(0,RK.indexOf(c.r)-f)];return `<div class="bc" data-id="${c.id}">${card(c,{div:true,r})}<div class="bstat">${pb('',p)}${atb(c.at)}</div></div>`}
-function renderBattle(){if(curView!=='battle'){dirty.battle=1;return}dirty.battle=0;const m=st.bt.mode==='vs'?'vs':'cpu';
+function bcard(c,S){const f=S?S.fz(c):0,p=Math.round((c.pT+f*FZB)*(S&&S.fz!==FZ0?LBX[lbOf(c.id)]:1)),r=RK[Math.max(0,RK.indexOf(c.r)-f)];return `<div class="bc" data-id="${c.id}">${card(c,{div:true,r})}<div class="bstat">${pb('',p)}${atb(c.at)}</div></div>`}
+function renderBattle(){if(curView!=='battle'){dirty.battle=1;return}dirty.battle=0;const m=st.bt.mode==='vs'?'vs':st.bt.mode==='tour'?'tour':'cpu';
  document.querySelectorAll('#bmode [data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===m));
- $('cpuMode').hidden=m!=='cpu';$('vsMode').hidden=m!=='vs';renderCpu();renderVs()}
+ $('cpuMode').hidden=m!=='cpu';$('vsMode').hidden=m!=='vs';$('tourMode').hidden=m!=='tour';if(m==='cpu')renderCpu();else if(m==='tour')renderTourTab();else renderVs()}
 /* ---------- ライブ：1スピン＝1曲。セットリストの曲数のうちに、会場のキャパぶん盛り上げたら成功 ----------
  キャパは各会場の公式などで案内されている最大収容人数の目安（国立競技場はコンサート時の上限） */
 const VEN=[
@@ -3619,9 +3968,9 @@ const VMIS=[['ok','oshi','none1'],['ok','rush1','mochi1'],['ok','great','trw'],[
 const starN=i=>{const b=(st.lv.star||{})[i]||0;return (b&1)+(b>>1&1)+(b>>2&1)};
 const starTot=()=>VEN.reduce((a,v,i)=>a+starN(i),0);
 const WX={sun:{n:'晴れ',e:'☀️',m:1.1},cloud:{n:'くもり',e:'☁️',m:1},rain:{n:'雨',e:'☔',m:.9}};
-const LVT=[1400,2250,2900,3850,5000,5450,6500,8600];
+const LVT=[2600,4000,4500,5500,6800,7600,10000,12500];
 // 125通りの止まり方を先に計算しておいて、ライブ1回ぶんをすばやく試す（成功の見込みの計算用）
-function lvPre(deck,S){const W=deck.map(c=>slotW(c,S)),tw=W.reduce((a,b)=>a+b,0),cum=[],N=[],R=[],t4=[],nn=[],tr=[];let acc=0;
+function lvPre(deck,S){lsPrep(deck,S);const W=deck.map(c=>slotW(c,S)),tw=W.reduce((a,b)=>a+b,0),cum=[],N=[],R=[],t4=[],nn=[],tr=[];let acc=0;
  for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let k=0;k<5;k++){const L=[deck[i],deck[j],deck[k]],a=slotDmg(L,S,false);acc+=W[i]*W[j]*W[k]/tw**3;cum.push(acc);N.push(a.dmg);R.push(slotDmg(L,S,true).dmg);t4.push(ROLES[a.k].t>=4);nn.push(a.k!=='none');tr.push(ROLES[a.k].t)}
  return {cum,N,R,t4,nn,tr}}
 // ライブ1回ぶんを試す：センターは強い順に2回ずつ（いちばん強い組み方に近い）、保留・保留変化・アンコール・大成功確定もそのまま
@@ -3630,18 +3979,18 @@ const TRQ=.35;
 function trThr(P){const ix=[...Array(125).keys()].sort((a,b)=>P.N[b]-P.N[a]);let acc=0,tw=P.cum[124];for(const i of ix){acc+=(P.cum[i]-(i?P.cum[i-1]:0))/tw;if(acc>=TRQ)return P.N[i]}return P.N[ix[124]]}
 // ライブ1回ぶんを試す：保留・保留変化・トラブル・アンコール・大成功確定もそのまま
 function lvSim(deck,S,songs,T,n=1200,vs=false){
- const P=lvPre(deck,S),thr=trThr(P);
+ const P=lvPre(deck,S),thr=trThr(P),hsx=S.hsx||1,encp=S.encp||ENCP,lastx=S.lastx||1,kkx=S.kkx||0,trx=S.trx||1,mox=S.mox||MOCHIX,km=deck.filter(c=>c.t==='v').length,kh=Math.ceil(songs/2);
  const pick=()=>{const r=Math.random()*P.cum[124];let lo=0,hi=124;while(lo<hi){const m=(lo+hi)>>1;if(P.cum[m]<r)lo=m+1;else hi=m}return lo};
  let ok=0,gr=0,sum=0;
- for(let it=0;it<n;it++){const hold=[],TP=vs?{}:trPlan(S.big,S.out,songs);for(let i=0;i<songs+ENCN;i++)hold.push(rollHold());let tot=0,end=false;
-  const play=(s,enc)=>{const em=enc?ENCX:1;let left=1,rush=false,first=true,pend=null;
-   if(!enc&&TP[s]){if(Math.random()<TRLUCK)tot+=TRBON*T;else{const lost=Math.min(tot,TP[s].d*T);tot-=lost;pend={lost,m:TP[s].m}}}
+ for(let it=0;it<n;it++){const hold=[],TP=vs?{}:trPlan(S.big,S.out,songs),mo=lvMo(songs,km);for(let i=0;i<songs+ENCN;i++)hold.push(rollHold());let tot=0,end=false;
+  const play=(s,enc)=>{let em=(enc?ENCX:1)*(mo[s]?mox:1);if(!enc&&s===songs-1)em*=lastx;if(kkx&&!enc&&s>=kh&&tot<T*.5)em*=kkx;let left=1,rush=false,first=true,pend=null;
+   if(!enc&&TP[s]){if(Math.random()<TRLUCK)tot+=TRBON*T;else{const lost=Math.min(tot,TP[s].d*T*trx);tot-=lost;pend={lost,m:1-(1-TP[s].m)*trx}}}
    while(left>0){left--;const c=pick(),val=(rush?P.R[c]:P.N[c])*em;if(pend){if(val>=thr)tot+=val+pend.lost+TRREC*T;else tot+=val*pend.m;pend=null}else tot+=val;if(!vs&&tot>=T*LGREAT)return true;
-    if(P.t4[c]){left+=RUSHN;rush=true}else if(first&&!rush&&Math.random()<HOLD[hold[s]].s){left+=RUSHN;rush=true}
+    if(P.t4[c]){left+=RUSHN;rush=true}else if(first&&!rush&&Math.random()<Math.min(1,HOLD[hold[s]].s*hsx)){left+=RUSHN;rush=true}
     if(P.tr[c]>=2&&Math.random()<UPG){const lo=s+1,hi=enc?songs+ENCN:songs;if(hi>lo){const k=lo+Math.floor(Math.random()*(hi-lo));if(hold[k]<4)hold[k]++}}
     first=false}return false};
   for(let s=0;s<songs&&!end;s++)end=play(s,false);
-  if(!end&&!vs&&tot<T&&tot>=T*ENCMIN&&Math.random()<ENCP)for(let e=0;e<ENCN&&!end;e++)end=play(songs+e,true);
+  if(!end&&!vs&&tot<T&&tot>=T*ENCMIN&&Math.random()<encp)for(let e=0;e<ENCN&&!end;e++)end=play(songs+e,true);
   sum+=tot;if(tot>=T)ok++;if(tot>=T*LGREAT)gr++}
  return {p:ok/n,pg:gr/n,mean:sum/n}}
 
@@ -3660,26 +4009,7 @@ const tourT=(i,s)=>Math.round(lvRho(i)*VEN[i].songs*(EXE0+EXE1*s));
 const tourNext=pv=>{let i;do{i=Math.floor(Math.random()*VEN.length)}while(i===pv);return i};
 function tourPrep(){const t=st.lv.tour;if(!(t.nx>=0&&t.nx<VEN.length)){t.nx=tourNext(t.pv);save()}return t}
 const estC=new Map();
-function lvEst(deck,S,songs,T){const k=[deck.map(c=>c.id+':'+S.fz(c)).join(),S.oshi,S.cg,S.big,S.wx,songs,T,S.lead?S.lead.id:''].join('|');let v=estC.get(k);if(!v){v=lvSim(deck,S,songs,T,1200);estC.set(k,v);if(estC.size>80)estC.delete(estC.keys().next().value)}return v}
-function renderCpu(){
- vthumbCSS();const L=st.lv,rk=L.rk;unitsInit();if(!deckCards()&&st.bt.units.every(u=>u.every(x=>!x)))autoDeck();const d=deckCards();
- const tourOn=rk>=VEN.length,TT=tourPrep(),mx=tourOn?TOUR:Math.min(rk,VEN.length-1);if(L.sel==null||L.sel>mx)L.sel=mx;
- $('brank').innerHTML=`<div class="rkname">${rk>=VEN.length?'国立制覇！':rk?`到達：${esc(VEN[rk-1].s)}`:'さあ、はじめてのライブへ'}</div><div class="rkdots">${VEN.map((v,i)=>`<i class="${i<rk?'on':''}${L.great>>i&1?' g':''}"></i>`).join('')}</div><p>成功${L.ok}回 ・ 大成功${L.gN}回${rk<VEN.length?` ・ 次は${esc(VEN[rk].s)}（はじめて成功するとチケット×${LVREW[rk]}）`:' ・ 全国ツアーに挑戦できるよ'}</p>`;
- $('opps').innerHTML=VEN.map((v,i)=>{const s=i<rk?'clr':i===rk?'now':'lock',dy=i<=rk?lvDay(i):null,gr=L.great>>i&1;
-   return `<button class="opp ven ${s}${v.boss?' boss':''}" data-op="${i}" aria-pressed="${L.sel===i}"${i>rk?' disabled':''}><span class="vb" style="--vc:${v.col}">${i+1}</span><span><small>${esc(v.k)} ・ ${v.songs}曲${s==='clr'?(gr?' ・ 大成功済み':' ・ クリア済み'):s==='now'?' ・ 挑戦中':' ・ まだ挑戦できない'}${v.boss?' ・ ラスボス':''}${i<=rk?' ・ '+starHTML(i):''}</small><b>${esc(v.n)}</b><em>キャパ ${fmtN(v.cap)}人${dy?` ・ 客層 ${esc(G[dy.cg].s)}多め${v.out?` ・ ${WX[dy.wx].e}${WX[dy.wx].n}`:''}`:''}</em></span></button>`}).join('')
-  +(tourOn?`<button class="opp ex ven" data-op="${TOUR}" aria-pressed="${L.sel===TOUR}"><span class="vb tour">★</span><span><small>全国ツアー ・ ${TT.cur?`${TT.cur}公演連続成功中`:'連続公演チャレンジ'} ・ 第${TT.cur+1}公演</small><b>次の会場：${esc(VEN[TT.nx].n)}</b><em>自己ベスト ${TT.best}公演 ・ 公演が進むほど目標が上がるよ</em></span></button>`
-   :`<button class="opp ex ven lock" data-op="${TOUR}" disabled><span class="vb tour">★</span><span><small>全国ツアー ・ まだ挑戦できない</small><b>連続公演チャレンジ</b><em>国立競技場のライブを成功させると挑戦できるよ</em></span></button>`);
- if(!d){const n5=ALLB.filter(c=>owned(c.id)).length>=5;$('bunit').innerHTML=n5?`<div class="empty">ユニット${st.bt.uSel+1}がまだ5枚そろっていないよ<br><button class="btn alt" data-go="unit" style="margin-top:8px">ユニット編成へ</button></div>`:'<div class="empty">カードを5枚持っていないとライブできないよ。ガチャで集めてね</div>';$('bStart').disabled=true;return}
- const tour=L.sel===TOUR,vi=tour?TT.nx:L.sel,V=VEN[vi],dy=lvDay(vi),base={fz:c=>fuseSteps(c.id),oshi:st.bt.oshi,ki:0,lead:d[0]},S=lvS(vi,dy,base),Tg=tour?tourT(vi,TT.cur):LVT[vi],e=lvEst(d,S,V.songs,Tg),ts=slotStats(d,base);
- $('bunit').innerHTML=`<div class="slots">${d.map((c,i)=>`<div class="bc" data-id="${c.id}">${i?'':'<span class="ldb">♛リーダー</span>'}${card(c,{div:true,r:topR(c.id)})}<div class="bstat">${pb('',uPow(c,base))}${atb(c.at)}${mcb(c)}</div>${st.bt.oshi===c.id?'<span class="osb">推し</span>':''}</div>`).join('')}</div>
- ${statHTML(ts,0)}<p class="ldline">♛ ${LSK(d[0])?`リーダースキル（${esc(d[0].name)}）：<b>${esc(LSK(d[0]).n)}</b> ${esc(LSK(d[0]).d)}`:'リーダーがMVカードなので、リーダースキルはなし'}<br><small>パワーは推しメン・合成・リーダースキル込み。会場や天気のボーナスはライブ中にかかるよ</small></p>
- <div class="lvest"><span>${esc(V.s)}での見込み <b class="est ${estLbl(e.p)[1]}">${estLbl(e.p)[0]}</b></span><small>${condTxt(vi,dy).join('<br>')}</small></div>${tour?'':misHTML(vi)}
- <p class="note" style="margin:6px 0 0">1曲の平均は、スロットを1回まわしたときの盛り上がりの平均。会場の客層に合わせてユニットを組むと、見込みが上がるよ。</p>`;
- $('oshiSel').innerHTML=oshiOpts(st.bt.oshi);
- const gr=L.great>>vi&1;
- $('bStart').disabled=false;$('bStart').innerHTML=tour?`全国ツアー 第${TT.cur+1}公演へ<small>${esc(V.n)} ・ ${V.songs}曲 ・ 自己ベストを更新するとチケット</small>`
-  :`${esc(V.s)}でライブする<small>${V.songs}曲 ・ キャパ${fmtN(V.cap)}人 ・ ${vi<rk?(gr?'クリア済み':'クリア済み・はじめて大成功するとチケット×1'):`はじめて成功するとチケット×${LVREW[vi]}`}</small>`;
-}
+function lvEst(deck,S,songs,T){const k=[deck.map(c=>c.id+':'+S.fz(c)+':'+lbOf(c.id)).join(),S.oshi,S.cg,S.big,S.wx,songs,T,S.lead?S.lead.id+':'+lsKey(S.lead):''].join('|');let v=estC.get(k);if(!v){v=lvSim(deck,S,songs,T,1200);estC.set(k,v);if(estC.size>80)estC.delete(estC.keys().next().value)}return v}
 // 編成画面のしぼりこみ・並び順（図鑑と同じようにグループで切り替え、並び順はパワー・グループ・メンカラ・じゃんけん）
 const DKG=[['ALL','全グループ'],...PACKS.slice(1),['TK','チームカワラボ']];
 const DKS=[['pow','パワー順'],['grp','グループ順'],['col','メンカラ順']];
@@ -3718,7 +4048,7 @@ function openDeckEdit(opt){
   $('dkclr').onclick=()=>{if(!sel.size)return;sel.clear();SE.drop();draw()};
  };draw(true);$('modal').classList.add('on');
 }
-$('opps').onclick=e=>{const b=e.target.closest('[data-op]');if(!b||b.disabled)return;SE.sel();st.lv.sel=+b.dataset.op;save();renderBattle()};
+$('opps').onclick=e=>{if(e.target.closest('[data-trs]')){SE.sel();openTours();return}const b=e.target.closest('[data-op]');if(!b||b.disabled)return;SE.sel();st.lv.sel=+b.dataset.op;save();renderBattle()};
 $('bEdit').onclick=()=>{SE.tap();uvFrom='battle';goView('unit')};
 $('bAuto').onclick=()=>{SE.tap();autoDeck();renderBattle()};
 $('oshiSel').onchange=e=>{st.bt.oshi=e.target.value;save();SE.sel();renderBattle()};
@@ -4158,17 +4488,10 @@ const LSV={grp:.08,col:.10,mv:.10,mem:.06,all:.04};
 const LSM=['grp','col','mv','grp','col','mem','all'],LSC={};
 function lsHash(id){let h=7;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h}
 const lsPct=v=>Math.round(v*100);
-function LSK(c){if(!c||c.t!=='m')return null;if(LSC[c.id])return LSC[c.id];const h=lsHash(c.id);const k=LSM[h%LSM.length];
- const g=G[c.g]||{},v=LSV[k],p=lsPct(v);let n,d;
- if(k==='grp'){n=`${g.s||g.n}の絆`;d=`${g.n}のカードのパワー＋${p}%`}
- else if(k==='col'){n='推し色ステージ';d=`${cfamN(cfam(c))}のメンバーカードのパワー＋${p}%`}
- else if(k==='mv'){n='ミュージックパワー';d=`MVカードのパワー＋${p}%`}
- else if(k==='mem'){n='アイドルオーラ';d=`メンバーカードのパワー＋${p}%`}
- else{n='みんなでKAWAII';d=`ユニット全員のパワー＋${p}%`}
- return LSC[c.id]={k,v,n,d,g:c.g,f:cfam(c)}}
+function LSK(c,def){if(!c||c.t!=='m')return null;return LSD[def?lsDef(c):lsKey(c)]}
 function lsHit(L,c){if(!L||!c)return false;switch(L.k){case'grp':return c.g===L.g;case'col':return c.t==='m'&&cfam(c)===L.f;case'mv':return c.t==='v';case'mem':return c.t==='m';case'all':return true}return false}
 // ライブの計算（slotPow）で使う倍率。リーダーがいないときは1
-const lsMul=(c,S)=>{const ld=S&&S.lead;if(!ld)return 1;const L=LSK(ld);return L&&lsHit(L,c)?1+L.v:1};
+const lsMul=(c,S)=>S&&S._lsx?(S._lsx[c.id]||1):1;
 const lsHTML=c=>{const L=LSK(c);return L?`<b class="lsn">${esc(L.n)}</b><small class="lsd">${esc(L.d)}</small>`:''};
 /* ===== ユニット1〜3（いまのユニットは st.bt.deck にも入れて、ほかの処理と互換）===== */
 const upad=a=>[0,1,2,3,4].map(i=>a&&a[i]&&BY[a[i]]&&BY[a[i]].t!=='s'?a[i]:null);
@@ -4176,12 +4499,12 @@ function unitsInit(){const b=st.bt;if(!Array.isArray(b.units)||b.units.length!==
 function curUnit(){unitsInit();return st.bt.units[st.bt.uSel]}
 function unitDone(u){return u.every(id=>id&&BY[id]&&owned(id))}
 function unitSync(){const u=curUnit();st.bt.deck=unitDone(u)?u.slice():[]}
-function unitS(cs,oshi=st.bt.oshi){return {fz:c=>fuseSteps(c.id),oshi,ki:0,lead:cs&&cs[0]||null}}
+function unitS(cs,oshi=st.bt.oshi){return lsPrep(cs||[],{fz:c=>fuseSteps(c.id),oshi,ki:0,lead:cs&&cs[0]||null})}
 // 会場・天気・センター・保留のボーナスなしの「基準」のパワー（推しメン・合成・リーダースキル込み）
 const uPow=(c,S)=>Math.round(slotPow(c,Object.assign({},S,{cg:null,center:null})));
 /* ===== ホーム左下：いまのユニット ===== */
 function utile(c,o={}){if(!c)return `<span class="ut empty"><i>＋</i></span>`;const r=owned(c.id)?topR(c.id):c.r,v=cim(c),col=c.t==='m'?c.c:((G[c.g]||{}).c||c.c);
- return `<span class="ut r-${r}"><span class="utp" style="--c:${col}">${v?`<img src="${esc(v.src||v.url)}" alt="" style="object-position:50% ${Number(v.pos)||0}%">`:`<em>${c.t==='v'?'♪':''}${esc(c.t==='m'?(c.gn||c.name):c.name)}</em>`}</span><span class="utr">${r}</span>${o.lead?'<span class="utc" aria-label="リーダー">♛</span>':''}${o.pw!=null?`<span class="utw">${o.pw}</span>`:''}</span>`}
+ return `<span class="ut r-${r}${r==='LR'&&lbOf(c.id)>=3?' lb3':''}"><span class="utp" style="--c:${col}">${v?`<img src="${esc(v.src||v.url)}" alt="" style="object-position:50% ${Number(v.pos)||0}%">`:`<em>${c.t==='v'?'♪':''}${esc(c.t==='m'?(c.gn||c.name):c.name)}</em>`}</span><span class="utr">${r}</span>${lbUt(c,r)}${o.lead?'<span class="utc" aria-label="リーダー">♛</span>':''}${o.pw!=null?`<span class="utw">${o.pw}</span>`:''}</span>`}
 function homeUnit(){const el=$('h3Rec');if(!el)return;const u=curUnit(),cs=u.map(id=>id&&BY[id]&&owned(id)?BY[id]:null),done=cs.every(Boolean),S=unitS(cs);
  const tot=done?cs.reduce((a,c)=>a+uPow(c,S),0):0;
  el.innerHTML=`<button class="h3-unit" data-go="unit" aria-label="ユニット編成へ"><span class="h3-rh">現在のユニット<small>ユニット${st.bt.uSel+1}${done?` ・ 計<b>${fmtN(tot)}</b>`:' ・ 未完成'}</small></span><span class="h3-ul">${cs.map((c,i)=>utile(c,{lead:i===0&&!!c})).join('')}</span></button>`}
@@ -4195,12 +4518,12 @@ function renderUnit(){if(!$('uvSlots'))return;unitsInit();const b=st.bt,u=curUni
  $('uvStats').innerHTML=done?`<div class="uvst"><small>合計パワー</small><b>${fmtN(tot)}</b></div><div class="uvst"><small>1曲の平均</small><b class="g">${ts.ed}</b></div><div class="uvst"><small>RUSH率</small><b class="p">${pct(ts.rushAll)}%</b></div><p class="uvnote">会場・天気・センター・保留のボーナスなしの基準の値（推しメン・合成・リーダースキル込み）。</p>`
   :`<p class="uvwarn">あと${cs.filter(x=>!x).length}枚えらぶと、このユニットでライブできるよ</p>`;
  // 発動中のボーナス（実際にかかるものだけを「発動中」にする）
- const ld=cs[0],L=ld?LSK(ld):null,tg=L?cs.filter(c=>c&&lsHit(L,c)):[],om=cs.find(c=>c&&c.id===b.oshi),mv=cs.filter(c=>c&&c.t==='v');
+ const ld=cs[0],L=ld?LSK(ld):null,LI=L?lsInfo(cs,S):null,om=cs.find(c=>c&&c.id===b.oshi),mv=cs.filter(c=>c&&c.t==='v');
  const row=(ic,on,t,d)=>`<li class="${on?'on':'off'}"><span class="ui i-${ic}">${UIC[ic]}</span><span><b>${t}</b><small>${d}</small></span>${on?'<em>発動中</em>':''}</li>`;
- $('uvInfo').innerHTML=`<h3>リーダースキル</h3><ul class="uvb">${L?row('crown',tg.length>0,esc(L.n),`${esc(L.d)}<br>対象：${tg.length?tg.map(c=>esc(c.name)).join('・'):'今のユニットには対象のカードがいないよ'}`):ld?row('crown',false,'リーダースキルなし','リーダーがMVカードなので発動しないよ。リーダースキルはメンバーカードだけが持っているよ'):row('crown',false,'リーダーがいない','左はしの枠にメンバーカードを入れると、そのカードのリーダースキルが発動するよ')}</ul>
+ $('uvInfo').innerHTML=`<h3>リーダースキル</h3><ul class="uvb">${L?row('crown',LI.on,esc(L.n),`${esc(L.d)}<br>${LI.t}`):ld?row('crown',false,'リーダースキルなし','リーダーがMVカードなので発動しないよ。リーダースキルはメンバーカードだけが持っているよ'):row('crown',false,'リーダーがいない','左はしの枠にメンバーカードを入れると、そのカードのリーダースキルが発動するよ')}</ul>
   <h3>ユニット情報</h3><ul class="uvb">
   ${row('heart',!!om,'推しメンボーナス',om?`${esc(om.name)}のパワー＋${OSHI}`:(b.oshi&&BY[b.oshi]?`推しメン（${esc(BY[b.oshi].name)}）がユニットにいないので、今は発動しない`:'推しメンを決めると、ユニットにいるときパワー＋'+OSHI))}
-  ${row('note',mv.length>0,'持ち曲ボーナス',mv.length?`${mv.map(c=>'「'+esc(c.name)+'」').join('')}を演奏する曲で、盛り上がり×${MOCHIX}（その曲のときだけ）`:'MVカードを入れると、その曲を演奏するとき×'+MOCHIX)}
+  ${row('note',mv.length>0,'持ち曲ボーナス',mv.length?`${mv.map(c=>'「'+esc(c.name)+'」').join('')}を演奏する曲で、盛り上がり×${S.mox||MOCHIX}（その曲のときだけ）`:'MVカードを入れると、その曲を演奏するとき×'+MOCHIX)}
   ${done?row('star',true,'出やすい役',esc(roleTxt(ts))):''}</ul>
   <button class="uvoshi" id="uvOshi">推しメンを変える</button>`;
  $('uvUse').textContent=b.uSel+1;$('uvGo').disabled=!done}
@@ -4232,7 +4555,7 @@ function uvInit(){if(!$('uvSlots')||$('uvSlots').dataset.on)return;$('uvSlots').
  $('uvBack').onclick=()=>{SE.tap();goView(uvFrom==='unit'?'home':uvFrom)};
  $('uvInfo').addEventListener('click',e=>{if(e.target.closest('#uvOshi')){SE.tap();openOshi()}})}
 // ライブ開始時：リーダースキルを短く表示（進行は止めない）
-function leaderToast(c){if(!c||RM)return;const L=LSK(c);if(!L)return;const el=document.createElement('div');el.className='ldt';el.innerHTML=`${utile(c,{lead:true})}<span><small>LEADER SKILL</small><b>${esc(L.n)}</b><em>${esc(L.d)}</em></span>`;$('arena').appendChild(el);setTimeout(()=>el.remove(),2600)}
+function leaderToast(c,on=true){if(!c||RM)return;const L=LSK(c);if(!L)return;const el=document.createElement('div');el.className='ldt';el.innerHTML=`${utile(c,{lead:true})}<span><small>LEADER SKILL</small><b>${esc(L.n)}</b><em>${on?'':'【条件未達成】'}${esc(L.d)}</em></span>`;$('arena').appendChild(el);setTimeout(()=>el.remove(),2600)}
 /* ===== v3.4 ハプニング演出の部品 ===== */
 function kdefs2(){if(document.getElementById('kdefs2'))return;document.body.insertAdjacentHTML('beforeend',`<svg id="kdefs2" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <linearGradient id="kgRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0e6"/><stop offset=".45" stop-color="#ff4f6a"/><stop offset="1" stop-color="#b3102e"/></linearGradient>
@@ -4255,8 +4578,8 @@ async function live(k){
  const L=st.lv,tour=k===TOUR,TT=tourPrep(),vi=tour?TT.nx:k,V=VEN[vi],dy=lvDay(vi),stg=TT.cur+1;
  const S=lvS(vi,dy,{fz:c=>fuseSteps(c.id),oshi:st.bt.oshi,ki:0,lead:me[0]}),Tg=tour?tourT(vi,TT.cur):LVT[vi],e=lvEst(me,S,V.songs,Tg);
  const ar=$('arena');ar.classList.add('on');ar.classList.toggle('exm',tour);ar.classList.remove('vsm','final','rush','dim');fxClear();setVbg(vi,V.out?dy.wx:'');$('aover').className='aover';LBOSS=!!V.boss;RUSHON=false;setTrack('battle');
- $('around').textContent=tour?`全国ツアー 第${stg}公演`:`STAGE ${vi+1}${V.boss?' ・ ラスボス':''}`;$('ascore').textContent='';
- $('abody').innerHTML=`<div class="intro lvin"><p class="irk">${tour?`全国ツアー 第${stg}公演${TT.cur?`（${TT.cur}公演連続成功中）`:''}`:`${esc(V.k)}${V.boss?' ・ ラスボス':''}`}</p><h3 class="vh" style="--vc:${V.col}">${esc(V.n)}</h3>
+ $('around').textContent=tour?`全国制覇ツアー 第${stg}公演`:`STAGE ${vi+1}${V.boss?' ・ ラスボス':''}`;$('ascore').textContent='';
+ $('abody').innerHTML=`<div class="intro lvin"><p class="irk">${tour?`全国制覇ツアー 第${stg}公演${TT.cur?`（${TT.cur}公演連続成功中）`:''}`:`${esc(V.k)}${V.boss?' ・ ラスボス':''}`}</p><h3 class="vh" style="--vc:${V.col}">${esc(V.n)}</h3>
   <p class="vcap">キャパ <b>${fmtN(V.cap)}</b>人 ・ セットリスト <b>${V.songs}</b>曲</p>
   <ul class="lvcond">${condTxt(vi,dy).map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="iu"><small>あなたのユニット</small><div class="mini5">${me.map(c=>bcard(c,S)).join('')}</div>${statHTML(slotStats(me,S),0)}</div>
@@ -4266,10 +4589,10 @@ async function live(k){
  SE.drop();
  const quit=await new Promise(r=>{$('aGo').onclick=()=>{SE.tap();r(false)};$('aQuit').onclick=()=>{SE.tap();r(true)}});
  if(quit){ar.classList.remove('on','exm');busy=false;LBOSS=false;setTrack(viewTrack());return}
- const res=await slotLive({V,T:Tg,S,deck:me,name:'あなた',col:'#ff5c8a',human:true,title:V.s,sub:tour?`全国ツアー 第${stg}公演`:''});
+ const res=await slotLive({V,T:Tg,S,deck:me,name:'あなた',col:'#ff5c8a',human:true,title:V.s,sub:tour?`全国制覇ツアー 第${stg}公演`:''});
  const ok=res.ok,great=res.great;let got=0,gotG=0,ended=0,first=false;
  const kira=Math.max(10,Math.round(KB[vi]*Math.min(res.pts/Tg,1.6)*(tour?1+.1*TT.cur:1)/10)*10);st.kira+=kira;
- if(ok)L.ok++;else L.ng++;if(great)L.gN++;
+ if(ok){L.ok++;if(!tour)L.skc=(L.skc||0)+1}else L.ng++;if(great)L.gN++;
  if(tour){if(ok){TT.cur++;if(TT.cur>TT.best){TT.best=TT.cur;got=TT.best%5===0?3:1}}else{ended=TT.cur;TT.cur=0}TT.pv=vi;TT.nx=tourNext(vi)}
  else{if(ok&&vi===L.rk){got=LVREW[vi];L.rk++;first=true}if(great&&!(L.great>>vi&1)){L.great|=1<<vi;gotG=1}}
  let newS=0,gotS=0;if(!tour){const R={ok,great,rec:res.rec,mono:new Set(me.map(c=>c.g)).size===1},old=(L.star[vi]||0);let nw=old;VMIS[vi].forEach((k,j)=>{if(MIS[k].f(R))nw|=1<<j});L.star[vi]=nw;newS=nw&~old;if(nw===7&&old!==7)gotS=STARREW[vi]}
@@ -4277,9 +4600,9 @@ async function live(k){
  const heat=Math.floor(res.pts/Tg*100),head=great?'大成功!!':ok?'成功!':heat>=80?'あと少し…':'また挑戦しよう';
  L.best=L.best||{};const best0=L.best[vi]||0,isBest=!tour&&heat>best0&&best0>0;if(!tour&&heat>best0)L.best[vi]=heat;save();
  const nx=!tour&&ok&&vi+1<VEN.length&&vi+1<=L.rk,toTour=first&&vi===VEN.length-1;
- const tk=got+gotG+gotS,ppl0=res.people,why=[first?(vi===VEN.length-1?'国立制覇！':`${esc(V.s)}クリア！`):'',tour&&got?'ツアー自己ベスト更新！':'',gotG?'はじめての大成功！':'',gotS?'ミッションコンプ！':''].filter(Boolean);
+ const tk=got+gotG+gotS,ppl0=res.people,why=[first?(vi===VEN.length-1?'国立制覇！':`${esc(V.s)}クリア！`):'',tour&&got?'ツアー自己ベスト更新！':'',gotG?'はじめての大成功！':'',gotS?'ミッションコンプ！':'',ok&&!tour?'スキップ券＋1':''].filter(Boolean);
  $('aover').innerHTML=`<div class="rs3 ${great?'g':ok?'o':'f'}" style="--vc:${V.col}">
-  <div class="rs-hd"><small>${tour?`全国ツアー 第${stg}公演`:`STAGE ${vi+1}`} ・ ${esc(V.n)}</small><p class="rs-t">${great?'大成功':ok?'成功':'失敗'}</p><p class="rs-s">${great?'GREAT LIVE!!':ok?'LIVE CLEAR!':heat>=80?'あと少しだった…！':'また挑戦しよう'}</p></div>
+  <div class="rs-hd"><small>${tour?`全国制覇ツアー 第${stg}公演`:`STAGE ${vi+1}`} ・ ${esc(V.n)}</small><p class="rs-t">${great?'大成功':ok?'成功':'失敗'}</p><p class="rs-s">${great?'GREAT LIVE!!':ok?'LIVE CLEAR!':heat>=80?'あと少しだった…！':'また挑戦しよう'}</p></div>
   <div class="rs-pn"><div class="rs-big"><span>盛り上げた人数</span><b><span id="rsP">0</span><small>人</small></b><span class="rs-cap">会場のキャパ ${fmtN(V.cap)}人${res.people>V.cap?` ・ 満員より ${fmtN(res.people-V.cap)}人 多く盛り上げた！`:''}</span></div>
    <div class="rs-bar"><i id="rsBar"></i><em style="left:${(100/1.3).toFixed(1)}%"></em></div>
    <div class="rs-mt"><span>達成率<b><span id="rsH">0</span>%</b></span><span>1回の最高<b>＋${fmtN(res.rec.maxP)}人</b></span><span>RUSH<b>${res.rec.rush}回</b></span></div>
@@ -4289,21 +4612,20 @@ async function live(k){
   ${why.length?`<p class="rs-why">${why.join(' ・ ')}</p>`:''}
   ${tour?`<p class="rs-streak${ok?'':' l'}">${ok?`<b>${TT.cur}</b>公演連続成功！`:`ツアー終了（${ended}公演連続成功）`}</p>`:''}
   ${tour?'':`<div class="misr">${misHTML(vi,newS)}${newS?`<p class="misn">★ミッション達成！</p>`:''}</div>`}
-  ${toTour?'<p class="exnote">全国ツアー（連続公演チャレンジ）に挑戦できるようになったよ！</p>':''}
-  <div class="rs-btn">${nx?'<button class="btn" id="aNx">次の会場へ</button>':''}${toTour?'<button class="btn" id="aEx">全国ツアーへ</button>':''}<button class="btn${nx||toTour?' alt':''}" id="aRe">${tour?(ok?'次の公演へ':'もう一度ツアーへ'):'もう一度ライブする'}</button>
+  ${toTour?'<p class="exnote">全国ツアーに「全国制覇ツアー」（終わりのない連続公演）が登場したよ！</p>':''}
+  <div class="rs-btn">${nx?'<button class="btn" id="aNx">次の会場へ</button>':''}${toTour?'<button class="btn" id="aEx">全国制覇ツアーへ</button>':''}<button class="btn${nx||toTour?' alt':''}" id="aRe">${tour?(ok?'次の公演へ':'もう一度ツアーへ'):'もう一度ライブする'}</button>
   <div class="rs-sm"><button class="mini" id="aHome">ホームへ</button><button class="mini" id="aClose">ライブ選択へ</button></div></div></div>`;
  $('aover').className='aover on';$('afoot').innerHTML='';setTrack(ok?'win':'lose');
  if(got||gotG||gotS)setTimeout(()=>SE.promo(),900);
  setTimeout(()=>{SE.combo(6);numUp($('kgv'),0,kira,900,'+').then(()=>SE.coin())},350);if(newS)setTimeout(()=>{SE.hold();SE.kyuin()},500);
  numUp($('rsP'),0,ppl0,1000);numUp($('rsH'),0,heat,1000);requestAnimationFrame(()=>{const b=$('rsBar');if(b)b.style.width=Math.min(100,heat/130*100).toFixed(1)+'%'});
  if(great&&!RM)setTimeout(()=>{confetti(st.calm?40:120,PAL.LR);run()},400);
- if(tour)L.sel=TOUR;
- busy=false;renderBattle();renderTix();
+  busy=false;renderBattle();renderTix();
  const end=()=>{$('arena').classList.remove('on','rush','dim','final','exm','enc');P=[];LBOSS=false;setTrack(viewTrack());checkAch();kChip()};
- $('aClose').onclick=()=>{SE.tap();end()};$('aHome').onclick=()=>{SE.tap();end();goView('home')};
+ $('aClose').onclick=()=>{SE.tap();end();if(tour)openTours()};$('aHome').onclick=()=>{SE.tap();end();goView('home')};
  $('aRe').onclick=()=>{SE.tap();P=[];$('arena').classList.remove('dim','final','enc','rush');live(tour?TOUR:k)};
  if($('aNx'))$('aNx').onclick=()=>{SE.tap();P=[];$('arena').classList.remove('dim','final','enc','rush');L.sel=vi+1;save();renderBattle();live(vi+1)};
- if($('aEx'))$('aEx').onclick=()=>{SE.tap();P=[];L.sel=TOUR;save();renderBattle();live(TOUR)};
+ if($('aEx'))$('aEx').onclick=()=>{SE.tap();P=[];renderBattle();live(TOUR)};
 }
 /* ---------- スロットバトル（デッキの5枚がリールの絵柄になる） ----------
  リール：各カードは「2＋合成段階」個ずつ並ぶ（合成するほど止まりやすい）
@@ -4312,7 +4634,7 @@ async function live(k){
 const HPMAX=1800,RUSHN=2,RUSHX=1.5,RLOT=.1,RGASE=.05;
 const ROLES={oshi:{n:'推し揃い',m:3,t:4},three:{n:'スリーカード',m:2.5,t:4},color:{n:'メンカラ揃い',m:1.8,t:3},group:{n:'グループ揃い',m:1.6,t:2},jk:{n:'じゃんけんコンボ',m:1.5,t:2},mv:{n:'MVコンボ',m:1.4,t:1},pair:{n:'ペア',m:1.3,t:1},none:{n:'役なし',m:1,t:0}};
 const slotW=(c,S)=>2+(S.fz(c)||0)+(S.center&&S.center===c.id?CTRW:0);
-const slotPow=(c,S)=>(c.pT+(S.fz(c)||0)*FZB+(S.oshi&&S.oshi===c.id?OSHI:0)+(S.ki||0))*(S.cg&&c.g===S.cg?CGX:1)*(S.center&&S.center===c.id?CTRX:1)*lsMul(c,S);
+const slotPow=(c,S)=>(c.pT+(S.fz(c)||0)*FZB+(S.oshi&&S.oshi===c.id?OSHI:0)+(S.ki||0))*(S.cg&&c.g===S.cg?CGX:1)*(S.center&&S.center===c.id?CTRX:1)*lsMul(c,S)*(S.fz===FZ0?1:LBX[lbOf(c.id)]);
 function slotRole(L,S){const [a,b,c]=L;
  if(a.id===b.id&&b.id===c.id)return S.oshi&&a.id===S.oshi?'oshi':'three';
  if(L.every(x=>x.t==='m')&&cfam(a)===cfam(b)&&cfam(b)===cfam(c))return 'color';
@@ -4321,8 +4643,8 @@ function slotRole(L,S){const [a,b,c]=L;
  if(a.id===b.id||b.id===c.id||a.id===c.id)return 'pair';
  return 'none'}
 const slotMult=(k,L,S)=>k==='none'&&S.big?BIGNONE:ROLES[k].m+(k==='color'&&S.oshi&&L.some(x=>x.id===S.oshi)?.2:0);
-function slotDmg(L,S,rush){const k=slotRole(L,S),m=slotMult(k,L,S),b=L.reduce((s,c)=>s+slotPow(c,S),0);return {k,m,base:Math.round(b),dmg:Math.round(b*m*(rush?RUSHX:1)*(S.wx||1)*(S.sb||1)*(S.en||1))}}
-function slotStats(deck,S){const W=deck.reduce((s,c)=>s+slotW(c,S),0),p=deck.map(c=>slotW(c,S)/W),rp={};let ed=0,rush=0;
+function slotDmg(L,S,rush){const k=slotRole(L,S),m=slotMult(k,L,S),b=L.reduce((s,c)=>s+slotPow(c,S),0);return {k,m,base:Math.round(b),dmg:Math.round(b*m*(rush?(S.rx||RUSHX):1)*(S.wx||1)*(S.sb||1)*(S.en||1))}}
+function slotStats(deck,S){lsPrep(deck,S);const W=deck.reduce((s,c)=>s+slotW(c,S),0),p=deck.map(c=>slotW(c,S)/W),rp={};let ed=0,rush=0;
  for(let i=0;i<deck.length;i++)for(let j=0;j<deck.length;j++)for(let k=0;k<deck.length;k++){const pr=p[i]*p[j]*p[k],r=slotDmg([deck[i],deck[j],deck[k]],S,false);ed+=pr*r.dmg;rp[r.k]=(rp[r.k]||0)+pr;if(ROLES[r.k].t>=4)rush+=pr}
  return {ed:Math.round(ed),rush,rushAll:rush+(1-rush-(rp.none||0))*RLOT,rp}}
 const pct=v=>v>=.995?'100':String(Math.max(1,Math.round(v*100)));
@@ -4388,7 +4710,7 @@ function ykPick(t){let r=Math.random();const row=YKT[t];for(let i=0;i<row.length
 // o:{V 会場, T 目標(pt), S, deck, name, col, human, title, sub, vs, rival:{name,pts,col}}
 async function slotLive(o){
  const h=TH(),V=o.V,T=o.T,S0=o.S,songs=V.songs,deck=o.deck,vs=!!o.vs,ppl=p=>Math.round(p*V.cap/T),auto=()=>!o.human||st.lv.auto;
- const SL=setlist(deck,songs),hold=SL.map(()=>rollHold()),TP=vs?{}:trPlan(!!V.big,!!V.out,songs);let combo=0;
+ lsPrep(deck,S0);const SL=setlist(deck,songs),hold=SL.map(()=>rollHold()),TP=vs?{}:trPlan(!!V.big,!!V.out,songs);let combo=0;
  const rec={max:0,maxP:0,rush:0,spins:0,oshi:0,none:0,mochi:0,left:0,encore:false,trw:0};
  let rTimer=0,pts=0,shown=0,full=false,done=false,cur=0,mile=0,nEnc=0,reels=[];
  const rv=o.rival?Math.min(1,o.rival.pts/(T*LGREAT)):0;
@@ -4422,13 +4744,13 @@ async function slotLive(o){
  fxEnd();
  return {pts,ok,great,rec,people:ppl(pts),early:done};
 
- async function song(s,enc){cur=s;BF=FXB();ffTap=false;const sg=SL[s],lastM=!enc&&s===songs-1,lastE=enc&&s===songs+ENCN-1,mochi=deck.some(c=>c.id===sg.id);renderSet();$('sbinfo').innerHTML='';$('sbt').innerHTML='';if(s===0&&!enc&&S0&&S0.lead)leaderToast(S0.lead);
+ async function song(s,enc){cur=s;BF=FXB();ffTap=false;const sg=SL[s],lastM=!enc&&s===songs-1,lastE=enc&&s===songs+ENCN-1,mochi=deck.some(c=>c.id===sg.id);renderSet();$('sbinfo').innerHTML='';$('sbt').innerHTML='';if(s===0&&!enc&&S0&&S0.lead)leaderToast(S0.lead,S0.lsOn!==false);
   $('lvsong').textContent=enc?`EN${s-songs+1} / ${ENCN}`:lastM?`ラスト ${s+1} / ${songs}`:`M${s+1} / ${songs}`;
-  $('lvti').innerHTML=`♪ <b>${esc(sg.name)}</b><small>${esc(G[sg.g].s)}</small>${mochi?`<em>持ち曲×${MOCHIX}</em>`:''}${enc?`<em class="en">アンコール×${ENCX}</em>`:''}`;
+  $('lvti').innerHTML=`♪ <b>${esc(sg.name)}</b><small>${esc(G[sg.g].s)}</small>${mochi?`<em>持ち曲×${S0.mox||MOCHIX}</em>`:''}${enc?`<em class="en">アンコール×${ENCX}</em>`:''}`;
   ledSong(sg,enc);
   if(s>0&&!lastM)anim($('lvsong'),[{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:320});
   if(lastM){$('arena').classList.add('final');setTrack('final');fxStart();await bandCut('ラスト1曲',pts<T?`あと ${fmtN(V.cap-ppl(pts))}人！`:'満員の会場をもっと沸かせよう！',true)}
-  const Ss=Object.assign({},S0,{sb:mochi?MOCHIX:1,en:enc?ENCX:1});buildReels(Ss);
+  const skL=lastM&&S0.lastx>1?S0.lastx:1,skK=S0.kkx&&!enc&&s>=Math.ceil(songs/2)&&pts<T*.5?S0.kkx:1;const Ss=Object.assign({},S0,{sb:mochi?(S0.mox||MOCHIX):1,en:(enc?ENCX:1)*skL*skK});if(skL>1||skK>1)$('lvti').insertAdjacentHTML('beforeend',`${skL>1?`<em class="sk">ラストスパート×${skL}</em>`:''}${skK>1?`<em class="sk">起死回生×${skK}</em>`:''}`);buildReels(Ss);
   fxStart();telop(s,enc,sg,mochi);
   if(hold[s]>=3){sx('sakibare',SE.kyuin);aFlash(.45,220);const ic=$('lvset').children[s];if(ic)anim(ic,[{transform:'scale(1.35)'},{transform:'scale(2.2)'},{transform:'scale(1.35)'}],{duration:500,iterations:2});
    await bandCls(hold[s]===4?'先バレ!!!':'先バレ!!',hold[s]===4?'虹保留 ・ RUSH確定!!':'金保留 ・ この曲はアツい！',hold[s]===4?'yr':'y3')}
@@ -4449,7 +4771,7 @@ async function slotLive(o){
    if(!full&&pts>=T){full=true;await fullFx()}
    if(!vs&&pts>=T*LGREAT){done=true;rec.left=enc?0:songs-1-s;await greatFx();break}
    if(ROLES[r.k].t>=4){left+=RUSHN;if(!rush){rush=true;rec.rush++;await rushIn();rushPlate(left,rushTot)}else{rUwa++;await uwaFx(RUSHN);rushPlate(left,rushTot)}}
-   else if(first&&!rush){const H=HOLD[hold[s]],roll=Math.random();if(roll<H.s){await chance(true);left+=RUSHN;rush=true;rec.rush++;await rushIn();rushPlate(left,rushTot)}else if(roll<H.s+H.g)await chance(false)}
+   else if(first&&!rush){const H=HOLD[hold[s]],roll=Math.random();const hs=Math.min(1,H.s*(S0.hsx||1));if(roll<hs){await chance(true);left+=RUSHN;rush=true;rec.rush++;await rushIn();rushPlate(left,rushTot)}else if(roll<hs+H.g)await chance(false)}
    first=false;
    if(ROLES[r.k].t>=2&&Math.random()<UPG)await holdUp(s,enc);
    if(rush&&!done){rushPlate(left,rushTot);if(left>0)await bw(80)}
@@ -4457,7 +4779,7 @@ async function slotLive(o){
   if(rush&&!done){fxStart();await rushEnd(rSpins,rUwa,rushTot);$('sbt').innerHTML='';ledRush(false);RUSHON=false;BF=FXB();$('arena').classList.remove('rush');crowd.classList.remove('rush');setTrack(enc?'rush':lastM?'final':'battle')}
  }
  async function telop(s,enc,sg,mochi){CTRV++;if(RM||st.spd==='fast')return;
-  const el=fxAdd(`<div class="telop"><small>${enc?`ENCORE ${s-songs+1}`:`M${s+1}`}</small><b>${esc(sg.name)}</b><span>${esc(G[sg.g].n)}</span>${mochi?`<em>持ち曲ボーナス ×${MOCHIX}</em>`:''}</div>`);
+  const el=fxAdd(`<div class="telop"><small>${enc?`ENCORE ${s-songs+1}`:`M${s+1}`}</small><b>${esc(sg.name)}</b><span>${esc(G[sg.g].n)}</span>${mochi?`<em>持ち曲ボーナス ×${S0.mox||MOCHIX}</em>`:''}</div>`);
   if(mochi)SE.sparkle();else SE.whoosh();
   await fxA(el,[{transform:'translateX(-110%)'},{transform:'translateX(0)',offset:.2},{transform:'translateX(0)',offset:.8},{transform:'translateX(-110%)'}],1100);el.remove()}
  function autoCancel(){if(!o.human)return;$('afoot').insertAdjacentHTML('beforeend','<button class="autob on" id="autoB" aria-pressed="true">オート中（タップで手動にもどす）</button>');const ab=$('autoB');ab.onclick=()=>{st.lv.auto=false;save();ab.textContent='次から手動';ab.disabled=true;ab.classList.remove('on')}}
@@ -4576,11 +4898,11 @@ async function slotLive(o){
    el.insertAdjacentHTML('beforeend',`<div class="uke">${ukeLogo()}</div>${gdust(18)}`);ledX('uke',`<div class="lx-great"><b>NICE!!</b><span>逆にウケた!!</span></div>`,1700,4.6);
    const b=TRBON*T;pts+=b;setG();gPop(`＋${fmtN(ppl(b))}人`);rec.luck=(rec.luck||0)+1;await bw(1300);el.classList.add('out');await bw(200);el.remove();return null}
   el.classList.add('ng');SE.lose();shakeA(6);el.insertAdjacentHTML('beforeend',`<div class="pnc">${pinchLogo()}<small>ピンチ発生!!</small></div>`);
-  const lost=Math.min(pts,t.d*T);if(lost>0){pts-=lost;setG();gPop(`−${fmtN(ppl(lost))}人`);hurt()}if(t.k==='pen'||t.k==='cool')crowd.classList.add('blk');
+  const lost=Math.min(pts,t.d*T*(Ss.trx||1));if(lost>0){pts-=lost;setG();gPop(`−${fmtN(ppl(lost))}人`);hurt()}if(t.k==='pen'||t.k==='cool')crowd.classList.add('blk');
   await bw(950);el.classList.add('out');await bw(180);el.remove();ar.classList.remove('trbx');ar.classList.add('pinch');
   ledX('pinch',`<div class="lx-pinch"><b>PINCH!!</b><span>次のスピンで <em>＋${fmtN(ppl(thr))}人</em> 以上で突破！</span></div>`,1900,2);
   $('sbt').innerHTML=`<div class="trbb2"><span class="tb-i">⚡</span><span class="tb-t"><b>ピンチ中</b><small>${esc(t.s)}${lost>0?` ・ −${fmtN(ppl(lost))}人`:''}</small></span><span class="tb-n"><small>突破ライン</small><b>＋${fmtN(ppl(thr))}人</b></span></div>`;bgmDuck(false);
-  return {t,lost,mul:t.m,vg,thr}}
+  return {t,lost,mul:1-(1-t.m)*(Ss.trx||1),vg,thr}}
  async function trEnd(p,win){if(p.vg)p.vg.remove();const ar=$('arena');crowd.classList.remove('trb','blk');ar.classList.remove('pinch','trbx','trk-'+p.t.k);$('sbt').innerHTML='';fxStart();ledXoff('trb');ledXoff('pinch');
   if(win){sx('revive',SE.boom);setTimeout(()=>{SE.revive();SE.cheer()},450);strobe(['#ffd23f','#ffffff'],4,70);rays(mach,'gold');aFlash(.6,280);sync();vhit('gold');vpulse();
    const el=fxAdd(`<div class="trx clr"><div class="uke">${clearLogo()}</div>${gdust(14)}</div>`);ledX('clr',`<div class="lx-great"><b>CLEAR!!</b><span>ピンチ突破!!</span></div>`,1500,4.6);
@@ -4593,7 +4915,7 @@ async function slotLive(o){
   const dots=[...crowd.querySelectorAll('i')];for(let k=dots.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[dots[k],dots[j]]=[dots[j],dots[k]]}
   const ch=fxAdd('<div class="encv"><b>アンコール…</b></div>'),vs=[.3,.5,.72,.95,1.15];
   for(let i=0;i<vs.length;i++){chantAt(vs[i]);dots.slice(0,Math.round(dots.length*.85*(i+1)/vs.length)).forEach(d=>d.classList.add('el'));ch.firstChild.textContent=i<2?'アンコール…':'アンコール！';ch.style.setProperty('--k',i);await bw(700-i*40)}
-  const win=Math.random()<ENCP;await pushWait('アンコールは…？');fxStart();ch.remove();
+  const win=Math.random()<(S0.encp||ENCP);await pushWait('アンコールは…？');fxStart();ch.remove();
   if(win){dots.forEach(d=>d.classList.remove('el'));await bw(450);
    // 一気に点灯：照明・歓声・ビジョン・ロゴを同時に
    ar.classList.remove('encd');encBgm(false);crowd.classList.add('on');sx('encore',SE.boom);setTimeout(()=>kyu(),300);aFlash(1,500);strobe(['#ffd23f','#ff5f9e','#ffffff'],4,70);vhit('rb');vpulse();sync();
@@ -4780,7 +5102,7 @@ async function showClash(R,mc,cc,S1,S2,nA,nB,jm,flipA,o={}){
 /* ---------- 2人対戦（1台のスマホで交代） ---------- */
 const VSC=['#ff5c8a','#4a8bff'];
 function vsS(){const d={n:['',''],d:[[],[]],o:['',''],pool:'mine',r:[0,0],g:0,ven:3},v=st.bt.vs||(st.bt.vs={});for(const k in d)if(v[k]==null)v[k]=d[k];return v}
-function vsPool(){return vsS().pool==='all'?{av:()=>true,pw:c=>c.pT,fz:()=>0}:{av:c=>owned(c.id),pw:myPow,fz:c=>fuseSteps(c.id)}}
+function vsPool(){return vsS().pool==='all'?{av:()=>true,pw:c=>c.pT,fz:FZ0}:{av:c=>owned(c.id),pw:myPow,fz:c=>fuseSteps(c.id)}}
 const vsName=i=>String(vsS().n[i]||'').trim()||`プレイヤー${i+1}`;
 function vsDeck(i){const V=vsS(),pl=vsPool(),d=(V.d[i]||[]).filter(id=>BY[id]&&BY[id].t!=='s'&&pl.av(BY[id]));return d.length===5?d.map(id=>BY[id]):null}
 function renderVs(){const V=vsS(),pl=vsPool();
@@ -4864,16 +5186,16 @@ function kChip(){const el=$('hudK'),ar=$('arena');if(!el||(ar&&ar.classList.cont
  const f=document.createElement('i');if(d<0)f.className='m';f.textContent=(d<0?'−':'+')+fmtN(Math.abs(d));el.querySelectorAll('i').forEach(x=>x.remove());el.appendChild(f);setTimeout(()=>f.remove(),1500)}
 function renderTix(){
  kChip();renderHud();
- $('kbal').textContent=st.kira<KC10?`${st.kira<KC1?'きゅんが足りないよ。':''}きゅんはライブで集めよう →`:'';
+ $('kbal').textContent=st.kira<kc10()?`${st.kira<kc1()?'きゅんが足りないよ。':''}きゅんはライブで集めよう →`:'';
  const sr=pool(st.pack).some(c=>RK.indexOf(c.r)<=3);
- $('one').innerHTML=`<span class="pl">1パック</span><span class="pc">${kIco}<b>${fmtN(KC1)}</b></span><span class="ps">1枚入り</span>`;
- $('ten').innerHTML=`${sr?'<span class="rib">SR以上1枚確定</span>':''}<span class="pl">10連パック</span><span class="pc">${kIco}<b>${fmtN(KC10)}</b></span><span class="ps">10枚入り</span>`;
+ $('one').innerHTML=`<span class="pl">1パック</span><span class="pc">${kIco}<b>${fmtN(kc1())}</b></span><span class="ps">1枚入り</span>`;
+ $('ten').innerHTML=`${sr?'<span class="rib">SR以上1枚確定</span>':''}<span class="pl">10連パック</span><span class="pc">${kIco}<b>${fmtN(kc10())}</b></span><span class="ps">10枚入り</span>`;
  $('ghTixN').textContent=st.tix;const gi=document.querySelector('.gt-i');if(gi&&!gi.firstChild)gi.innerHTML=TIXI;
- $('one').disabled=st.kira<KC1;$('ten').disabled=st.kira<KC10;
+ $('one').disabled=st.kira<kc1();$('ten').disabled=st.kira<kc10();
  $('hi').disabled=st.tix<1;$('hismall').textContent=st.tix>1?`1枚使う（残り${st.tix}枚）`:`チケット ${st.tix}枚`;
  $('hiAll').hidden=st.tix<2;$('hiAllSmall').textContent=`チケット${st.tix}枚ぜんぶ使う`;
  $('ceiltxt').textContent=`SR以下をあと ${CEIL-st.low}枚 引くとチケット1枚`;$('ceilbar').style.width=(st.low/CEIL*100)+'%';
- $('hirate').textContent=(hiPool(st.pack)!==st.pack?'このグループにSSR以上がないので全グループから・':'')+'確定パック '+highRates(st.pack).map(([r,v])=>`${r} ${fmtRate(v)}%`).join('・');
+ $('hirate').textContent='全グループ対象 ・ '+highRates('ALL').map(([r,v])=>`${r} ${fmtRate(v)}%`).join('・');
 }
 function renderPacks(){
  $('packs').innerHTML=PACKS.map(([k,l])=>`<button aria-pressed="${st.pack===k}" data-p="${k}" style="--pc:${k==='ALL'?'#ff7db5':G[k].c}"><i></i>${l}</button>`).join('');
@@ -4891,11 +5213,11 @@ function renderGHero(){const p=st.pack,g=p==='ALL'?null:G[p],Q=pool(p),o=Q.filte
  const fan=[top[1],top[0],top[2]].filter(Boolean),h=$('ghHero');h.style.setProperty('--gb',PACKBG[p]);
  h.innerHTML=`<div class="gh-txt"><small>${p==='ALL'?'ALL GROUPS':'PICK UP'}</small><b>${g?esc(g.n):'KAWAII LAB.'}</b><span>${esc(PACKS.find(x=>x[0]===p)[1])}パック ・ ${Q.length}種類</span></div><div class="gh-fan" aria-hidden="true">${fan.map(c=>card(c,{div:true})).join('')}</div><div class="gh-comp">コンプ ${o}/${Q.length}<div class="cbar"><i style="width:${(o/Q.length*100).toFixed(1)}%"></i></div></div><button class="gh-rate" id="ghRate">提供割合</button>`;
  $('ghRate').onclick=()=>{SE.tap();openRates()}}
-function openRates(){if(busy)return;const p=st.pack,rs=rateFor(p),hr=highRates(p),Q=pool(p);openId=null;
+function openRates(){if(busy)return;const p=st.pack,rs=rateFor(p),hr=highRates('ALL'),Q=pool(p);openId=null;
  $('sheet').className='sheet rate';$('sheet').innerHTML=`<div class="rt"><h3>提供割合</h3><p class="note">${esc(PACKS.find(x=>x[0]===p)[1])}パック（${Q.length}種類）。1枚ごとの確率だよ。</p>
  <table><thead><tr><th>レア</th><th>確率</th><th style="text-align:right">種類</th></tr></thead><tbody>${rs.map(([r,v])=>`<tr><td><span class="pill r-${r}">${r}</span></td><td>${fmtRate(v)}%</td><td class="n">${Q.filter(c=>c.r===r).length}</td></tr>`).join('')}</tbody></table>
  <p class="note" style="margin:8px 0 0">${Q.some(c=>RK.indexOf(c.r)<=3)?'10連パックは、SR以上が1枚確定。':'このパックにはSR以上がないので、10連の確定はないよ。'}</p>
- <h4>SSR以上確定パック</h4><p class="note" style="margin:0">${hr.map(([r,v])=>`${r} ${fmtRate(v)}%`).join('・')}${hiPool(p)!==p?'（このグループにSSR以上がないので全グループから）':''}</p>
+ <h4>SSR以上確定パック</h4><p class="note" style="margin:0">${hr.map(([r,v])=>`${r} ${fmtRate(v)}%`).join('・')}（全グループ対象。選んでいるパックには関係なし）</p>
  <div class="oshf" style="padding:14px 0 0;border:0"><button class="btn alt" id="rtClose">とじる</button></div></div>`;
  $('modal').classList.add('on');$('rtClose').onclick=()=>{SE.tap();closeM()}}
 function renderStats(){$('stats').textContent=`これまで ${st.pulls}枚 引いた・LR ${st.lr}枚・図鑑 ${ownedCount()}/${CARDS.length}`}
@@ -4910,7 +5232,7 @@ function renderDex(){
  if(curView!=='dex'){dirty.dex=1;return}dirty.dex=0;
  const spl=SPC.filter(c=>F.t==='all'&&!F.fz&&(F.g==='ALL'||c.g===F.g||c.g==='KL')&&(!F.own||owned(c.id)));
  $('sprow').style.display=spl.length?'':'none';$('spgrid').innerHTML=spl.map(c=>owned(c.id)?card(c,{}):card(c,{locked:true})).join('');
- $('dexgrid').innerHTML=list.length?list.map(c=>owned(c.id)?card(c,{r:topR(c.id),count:total(c.id),fz:canFuse(c.id)}):card(c,{locked:true})).join(''):'<div class="empty" style="grid-column:1/-1">まだないよ</div>';
+ $('dexgrid').innerHTML=list.length?list.map(c=>owned(c.id)?card(c,{r:topR(c.id),count:total(c.id),fz:canFuse(c.id)||lbCan(c.id)}):card(c,{locked:true})).join(''):'<div class="empty" style="grid-column:1/-1">まだないよ</div>';
 }
 function renderFilters(){
  const b=(k,v,l)=>`<button data-f="${k}" data-v="${v}" aria-pressed="${String(F[k])===String(v)}">${l}</button>`;
@@ -4932,20 +5254,20 @@ function bindImg(c){
  const p=$('impos');if(p){p.oninput=()=>{const v=IMG[c.id];v.pos=+p.value;const im=document.querySelector('#sheet .art.pic img');if(im)im.style.objectPosition=`50% ${v.pos}%`};p.onchange=()=>{putImg(c.id);renderDex();if(last)renderMain(...last)}}
 }
 function fuseSection(c){
- if(c.r==='LR')return `<div class="fz"><h4>合成（凸）</h4><p class="note" style="margin:0">LRはいちばん上のレアなので、これ以上は合成できないよ。</p></div>`;
+ if(c.r==='LR')return lbSection(c);
  const iv=inv(c.id),lv=RK.slice(0,RK.indexOf(c.r)+1).reverse();
  const chips=lv.map(r=>`<span class="lv${iv[r]?'':' zero'}"><b class="r-${r}">${r}</b>×${iv[r]||0}</span>`).join('<span class="arr">→</span>');
  const f=fuseFrom(c.id),k=fuseCount(c.id);
  const btn=f?`<button class="btn fzb" id="fz1">${f} 2枚 → ${upR(f)} に合成</button>${k>1?`<button class="btn alt fzb" id="fzall">まとめて合成（${k}回）</button>`:''}`:'<p class="note" style="margin:0">同じレアが2枚そろうと、1つ上のレアに合成できるよ。</p>';
- return `<div class="fz"><h4>合成（凸）</h4><div class="lvs">${chips}</div><div class="imrow">${btn}</div></div>`;
+ return `<div class="fz"><h4>合成（凸）</h4><div class="lvs">${chips}</div><div class="imrow">${btn}</div></div>`+lbSection(c);
 }
 function bindFuse(c){
- const a=$('fz1'),b=$('fzall');
+ const a=$('fz1'),b=$('fzall'),lb=$('lb1');if(lb)lb.onclick=()=>lbDo(c);
  if(a)a.onclick=()=>{if(busy)return;SE.tap();const r=fuseOnce(c.id);if(!r)return;save();fuseFx(c,r[0],r[1],1)};
  if(b)b.onclick=()=>{if(busy)return;SE.tap();let first=null,k=0,x;while((x=fuseOnce(c.id))){if(!first)first=x[0];k++}save();if(k)fuseFx(c,first,topR(c.id),k)};
 }
 function openCard(id,quiet){
- const c=BY[id];if(!c)return;const n=total(id);if(!quiet)SE.sel();openId=id;
+ const c=BY[id];if(!c)return;if(st.lsPend&&st.lsPend.id===id){lsChoose();return}const n=total(id);if(!quiet)SE.sel();openId=id;
  const r=topR(id);
  const have=n?`<dt>持ってる数</dt><dd>${n}枚</dd>${r!==c.r?`<dt>いまのレア</dt><dd>${r}（元${c.r}）</dd>`:''}`:'';
  let info;
@@ -4953,12 +5275,12 @@ function openCard(id,quiet){
   info=`<dl><dt>種類</dt><dd>スペシャルカード</dd><dt>もらい方</dt><dd>${c.g==='KL'?CARDS.length+'枚ぜんぶ集めて、実績「図鑑コンプリート」を受け取る':`${esc(G[c.g].n)}のカードをぜんぶ集めて、実績「${esc(G[c.g].s)}コンプ」を受け取る`}</dd><dt>進み具合</dt><dd>${prog} / ${need}</dd><dt>状態</dt><dd>${n?'入手済み':'未入手'}</dd></dl>`}
  else if(c.t==='m')info=`<dl><dt>グループ</dt><dd>${esc(G[c.g].n)}</dd><dt>メンバーカラー</dt><dd>${esc(c.cn)}${CFAM[c.cn]?`<small style="opacity:.75">（ライブでは${cfamN(cfam(c))}）</small>`:''}</dd><dt>人気スコア</dt><dd>${c.score.toFixed(1)}点</dd><dt>SNS合計</dt><dd>${man(c.tot)}人</dd><dt>X</dt><dd>${man(c.x)}</dd><dt>Instagram</dt><dd>${man(c.ig)}</dd><dt>TikTok</dt><dd>${man(c.tt)}</dd><dt>ファン投票</dt><dd>${c.vote?c.vote+'位':'21位以下'}</dd>${c.bonus?`<dt>加点</dt><dd>${esc(c.bonus)}</dd>`:''}<dt>バトル</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">${pb('総合',myPow(c))}${atb(c.at)}</dd>${have}</dl>`;
  else info=`<dl><dt>グループ</dt><dd>${esc(G[c.g].n)}</dd><dt>再生回数</dt><dd>${esc(c.vlabel||c.views.toLocaleString('ja-JP')+'万回')}</dd><dt>レア基準</dt><dd>${c.views==null?'数字がないので仮':esc(MVR.find(x=>x[0]===c.r)[2])}</dd><dt>バトル</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">${pb('総合',myPow(c))}${atb(c.at)}</dd>${have}</dl><div class="acts"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(c.yt)}" target="_blank" rel="noopener">YouTubeでMVを見る</a></div>`;
- if(c.t==='m')info=info.replace('</dl>',`<dt>リーダースキル</dt><dd>${lsHTML(c)}</dd></dl>`);
+ if(n&&r==='LR'&&c.t!=='s')info=info.replace('</dl>',`<dt>限界突破</dt><dd>${lbTxt(c.id)}</dd></dl>`);if(c.t==='m')info=info.replace('</dl>',`<dt>リーダースキル</dt><dd>${lsHTML(c)}</dd></dl>`);
  const pv=n?card(c,{div:true,r}):card(c,{div:true,locked:true,reveal:true});
  const note=n?'':`<p class="immsg" style="margin:0 0 8px">${c.t==='s'?'コンプするともらえるスペシャルカード。絵だけ先に設定できるよ':'まだ持っていないカード。絵だけ先に設定できるよ'}</p>`;
  const sc=$('sheet').scrollTop;
- $('sheet').innerHTML=`<div class="zoom" id="zoom" role="button" tabindex="0" aria-label="カードを大きく見る">${pv}<span class="zh">タップで大きく見る</span></div>`+`<div><h3>${esc(c.name)}</h3>${note}${info}<div class="acts"><button class="mini" id="close">とじる</button></div></div>`+(n&&c.t!=='s'?fuseSection(c):'')+imgSection(c);
- $('modal').classList.add('on');if(!quiet)$('close').focus();else $('sheet').scrollTop=sc;$('close').onclick=()=>{SE.tap();closeM()};bindImg(c);if(n&&c.t!=='s')bindFuse(c);
+ $('sheet').innerHTML=`<div class="zoom" id="zoom" role="button" tabindex="0" aria-label="カードを大きく見る">${pv}<span class="zh">タップで大きく見る</span></div>`+`<div><h3>${esc(c.name)}</h3>${note}${info}<div class="acts"><button class="mini" id="close">とじる</button></div></div>`+(n&&c.t!=='s'?fuseSection(c)+protSection(c):'')+imgSection(c);
+ $('modal').classList.add('on');if(!quiet)$('close').focus();else $('sheet').scrollTop=sc;$('close').onclick=()=>{SE.tap();closeM()};bindImg(c);if(n&&c.t!=='s'){bindFuse(c);bindProt(c)}
  pvStop();
  const z=$('zoom');z.onclick=()=>openViewer(c.id);z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer(c.id)}};
 }
@@ -5022,20 +5344,20 @@ let armed=false;
 $('filters').onchange=e=>{if(e.target.id==='dxSort'){F.s=e.target.value;SE.sel();renderDex()}};
 $('dexnums').onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;SE.sel();F.g=F.g===b.dataset.gp?'ALL':b.dataset.gp;renderFilters();renderDex()};
 $('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;SE.sel();
- if(b.id==='reset'){if(!armed){armed=true;b.textContent='本当にリセットする？もう一度押してね';setTimeout(()=>{armed=false;renderFilters()},4000);return}armed=false;st.inv={};st.pulls=0;st.lr=0;st.low=0;st.tix=0;st.ach={};st.fuse=0;st.mix=0;st.hiUsed=0;st.bt={rk:0,w:0,l:0,deck:[],oshi:st.bt.oshi||'',sel:0,ex:{cur:0,best:0,nx:-1,pv:-1}};st.lv={rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:!!st.lv.auto,day:{},star:{},tour:{cur:0,best:0,nx:-1,pv:-1}};st.kira=KSTART;save();renderAch();renderBattle();renderFilters();renderDex();renderStats();renderTix();last=null;$('result').innerHTML='<div class="empty">記録をリセットしました（自分で設定した画像は残っています）</div>';return}
+ if(b.id==='reset'){if(!armed){armed=true;b.textContent='本当にリセットする？もう一度押してね';setTimeout(()=>{armed=false;renderFilters()},4000);return}armed=false;st.inv={};st.lb={};st.ls={};delete st.lsPend;st.prot={};st.mixN=0;st.lbN=0;st.lsRe=0;st.pulls=0;st.lr=0;st.low=0;st.tix=0;st.ach={};st.fuse=0;st.mix=0;st.hiUsed=0;st.bt={rk:0,w:0,l:0,deck:[],oshi:st.bt.oshi||'',sel:0,ex:{cur:0,best:0,nx:-1,pv:-1}};st.lv={rk:0,ok:0,ng:0,great:0,gN:0,sel:0,auto:!!st.lv.auto,day:{},star:{},tour:{cur:0,best:0,nx:-1,pv:-1}};st.kira=KSTART;save();renderAch();renderBattle();renderFilters();renderDex();renderStats();renderTix();last=null;$('result').innerHTML='<div class="empty">記録をリセットしました（自分で設定した画像は残っています）</div>';return}
  const k=b.dataset.f,v=b.dataset.v;F[k]=(k==='own'||k==='fz')?v==='true':v;renderFilters();renderDex()};
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&c.tagName==='BUTTON'&&!e.target.closest('#sheet'))openCard(c.dataset.id)});
 $('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
 
 /* ===================== ver3：HUD・ホーム・ナビ・メニュー・設定 ===================== */
-const TABOF={unit:'cards',home:'home',battle:'battle',gacha:'gacha',dex:'cards',mixer:'cards',achievements:'menu',rules:'menu',menu:'menu',settings:'menu'};
+const TABOF={fuse:'cards',unit:'cards',home:'home',battle:'battle',gacha:'gacha',dex:'cards',mixer:'cards',achievements:'menu',rules:'menu',menu:'menu',settings:'menu'};
 const TIXI='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4.5" y="10.5" width="31" height="19" rx="3.5" fill="url(#gtk)"/><rect x="4.5" y="10.5" width="31" height="19" rx="3.5" fill="none" stroke="#c48b12" stroke-width="1.2"/><circle cx="4.5" cy="20" r="3.3" fill="#fff"/><circle cx="35.5" cy="20" r="3.3" fill="#fff"/><path d="M20 14.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8-2.8-2.6 3.8-.5z" fill="#fff"/></svg>';
 const pName=()=>(st.name||'').trim()||'プロデューサー';
-const rankNum=()=>1+st.lv.rk*2+starTot()+Math.min(30,(st.lv.tour&&st.lv.tour.best)||0);
+const rankNum=()=>(RKC||rkCalc()).v;
 const RKT=['デビュー前','ライブハウスの新星','Zeppの星','ホールアイドル','武道館アイドル','アリーナアイドル','スーパーアリーナ','ドームアイドル','国立アイドル'];
 const goView=v=>{if(location.hash==='#'+v)showView(v);else{try{location.hash=v}catch(_){showView(v)}}};
 function oshiCard(){return st.bt.oshi&&BY[st.bt.oshi]?BY[st.bt.oshi]:null}
-function renderHud(){if(!$('hud'))return;$('hudName').textContent=pName();$('hudRk').textContent='Rank '+rankNum();
+function renderHud(){if(!$('hud'))return;$('hudName').textContent=pName();{const v=rankNum(),e=$('hudRk');e.textContent='Rank '+v;e.className='rk rkt-'+rkTier(v)[1]}
  const c=oshiCard(),col=c?c.c:'#ff5ca0';document.documentElement.style.setProperty('--oc',col);
  const im=c&&cim(c);$('hudAv').innerHTML=im?`<img src="${esc(im.src||im.url)}" alt="" style="object-position:50% ${Number(im.pos)||0}%">`:esc(c?c.name[0]:pName()[0]);
  $('hudT').innerHTML=`${TIXI}<b>${st.tix}</b>`}
@@ -5063,7 +5385,7 @@ const BIC={live:'<svg class="bic" viewBox="0 0 80 80"><circle cx="40" cy="40" r=
  tix:'<svg class="bic" viewBox="0 0 40 40">'+TIXI.replace(/^<svg[^>]*>/,'').replace('</svg>','')+'</svg>'};
 function bannerList(){const L=st.lv,B=[];
  if(L.rk<VEN.length){const i=L.rk,V=VEN[i];B.push({tag:'NEXT LIVE',h:V.n,s:`STAGE ${i+1} ・ ${V.songs}曲 ・ キャパ ${fmtN(V.cap)}人${V.boss?' ・ ラスボス':''}`,bb:`linear-gradient(135deg,#2c1d5c,color-mix(in srgb,${V.col} 70%,#6a3cff))`,ic:BIC.live,go:()=>{L.sel=i;save();dirty.battle=1;goView('battle')}})}
- else{const T=tourPrep();B.push({tag:'NATIONAL TOUR',h:'全国ツアー',s:`自己ベスト ${T.best}公演 ・ 次は${VEN[T.nx].s}`,bb:'linear-gradient(135deg,#ff5f9e,#b06bff 55%,#5c7dff)',ic:BIC.live,go:()=>{L.sel=TOUR;save();dirty.battle=1;goView('battle')}})}
+ else{const T=tourPrep();B.push({tag:'NATIONAL TOUR',h:'全国ツアー',s:`自己ベスト ${T.best}公演 ・ 次は${VEN[T.nx].s}`,bb:'linear-gradient(135deg,#ff5f9e,#b06bff 55%,#5c7dff)',ic:BIC.live,go:()=>{dirty.battle=1;goView('battle');setTimeout(openTours,60)}})}
  if(st.tix>0)B.push({tag:'TICKET',h:'SSR以上確定パック',s:`チケット ${st.tix}枚 ・ SSR以上が必ず出る`,bb:'linear-gradient(135deg,#2a1240,#6b2fb8 55%,#d9a227)',ic:BIC.tix,go:()=>goView('gacha')});
  for(const [g] of PACKS.slice(1)){const Q=pool(g),o=Q.filter(c=>owned(c.id)).length;B.push({tag:'GROUP PACK',h:`${G[g].n}パック`,s:`${G[g].s}のカードだけが出る ・ ${o}/${Q.length}枚`,bb:PACKBG[g],cards:packCards(g),go:()=>{st.pack=g;save();renderPacks();goView('gacha')}})}
  const own=ownedCount(),p=Math.round(own/CARDS.length*100);B.push({tag:'COLLECTION',h:'カードコレクション',s:`${own} / ${CARDS.length}枚 ・ ${p}%`,bar:p,bb:'linear-gradient(135deg,#ff8fc1,#a98bff)',ic:BIC.dex,go:()=>goView('dex')});
@@ -5152,14 +5474,14 @@ function renderSettings(){try{vsetInit();renderVenSet()}catch(e){}if(!setInit){s
  pr('setSpd',st.spd==='fast'?'fast':'normal');pr('setFx',st.fx==='skip'?'skip':'all');pr('setMine',!!st.mine);
  const k=Object.keys(IMG).length;$('setImgN').textContent=k?`${k}枚の画像を設定中`:'まだ画像は設定されていないよ'}
 const CSUB=[['dex','図鑑'],['unit','編成'],['fuse','合成'],['mixer','ミキサー']];
-function renderCsub(){const a=curView==='mixer'?'mixer':F.fz?'fuse':'dex';
+function renderCsub(){const a=curView==='mixer'?'mixer':curView==='fuse'?'fuse':'dex';
  document.querySelectorAll('.csub').forEach(el=>{el.innerHTML=CSUB.map(([k,t])=>`<button data-cs="${k}" aria-pressed="${a===k}">${t}${k==='fuse'?'<span class="nb nbFz"></span>':k==='mixer'?'<span class="nb nbMx"></span>':''}</button>`).join('')});badges()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-cs]');if(!b||busy)return;
  if(b.dataset.cs){const k=b.dataset.cs;SE.sel();if(k==='unit'){uvFrom=curView;goView('unit');return}
-  if(k==='mixer'){goView('mixer');return}F.fz=k==='fuse';renderFilters();renderDex();renderCsub();if(curView!=='dex')goView('dex');return}
+  if(k==='mixer'||k==='fuse'){goView(k);return}F.fz=false;renderFilters();renderDex();renderCsub();if(curView!=='dex')goView('dex');return}
  const g=b.dataset.go;SE.sel();if(g==='unit'){uvFrom=curView;goView('unit');return}
  const [v,sec]=g.split('#');goView(v);if(sec){setTimeout(()=>{const el=$({bgm:'setSndP',img:'setImgP',xfer:'setXferP'}[sec]);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},60)}});
-$('hudSet').onclick=()=>{SE.tap();goView('settings')};$('hudP').onclick=()=>{SE.tap();goView('settings')};
+$('hudSet').onclick=()=>{SE.tap();goView('settings')};$('hudP').onclick=e=>{SE.tap();if(e.target.closest('#hudRk')){openRank();return}goView('settings')};
 $('bnTrack').addEventListener('scroll',()=>{bnDots();bnHold=Date.now()+6000},{passive:true});
 $('bnTrack').onclick=e=>{const b=e.target.closest('[data-bn]');if(!b)return;SE.tap();const x=BN[+b.dataset.bn];if(x&&x.go)x.go()};
 $('hmLive').onclick=()=>{SE.tap();goView('battle')};$('hmGacha').onclick=()=>{SE.tap();goView('gacha')};
@@ -5348,7 +5670,7 @@ function ttlShow(){if(location.hash||/notitle/.test(location.search))return;
   <div class="tt-foot"><b>FAN MADE GAME</b> ・ 非公式ファンメイド作品<br>Ver ${APPV}</div>
   <div class="tt-spl"><div><svg viewBox="150 4 100 44">${'<path d="M168 44L162 14L182 30L200 8L218 30L238 14L232 44Z" fill="#ffd23f" stroke="#ff3d8b" stroke-width="4" stroke-linejoin="round"/>'}</svg>FAN MADE GAME</div></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('ttl');
- let gone=false;const go=e=>{if(gone)return;gone=true;try{ttlSE()}catch(x){}el.classList.add('skip','out');document.documentElement.classList.remove('ttl');setTimeout(()=>el.remove(),340)};
+ let gone=false;const go=e=>{if(gone)return;gone=true;try{ttlSE()}catch(x){}el.classList.add('skip','out');document.documentElement.classList.remove('ttl');setTimeout(()=>el.remove(),340);setTimeout(lsPendChk,500)};
  el.addEventListener('pointerup',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});el.tabIndex=0}
 ttlShow();
 
@@ -5376,6 +5698,323 @@ function cardBack(){if(CBK)return CBK;kdefs();
  <path d="M14 330q12-16 28-8q10-14 26-6q12-14 30-4q14-12 30 0q14-12 30-2q16-10 28 2q14-8 26 4q14-6 24 6V346H14Z" fill="#fff" fill-opacity=".55"/>
  ${['#fff27a','#9fe3ff','#ffc2f0','#ffb3d1','#fff27a'].map((c,i)=>`<rect x="${70+i*26}" y="300" width="7" height="22" rx="3.5" fill="${c}" transform="rotate(${i%2?14:-14} ${73+i*26} 322)"/>`).join('')}
 </svg>`}
+
+/* ===== v3.8 グループパックの価格・LRの限界突破・リーダースキル ===== */
+function kc1(){return st.pack==='ALL'?KC1:KCG1}
+function kc10(){return st.pack==='ALL'?KC10:KCG10}
+function lbOf(id){const v=st.lb&&st.lb[id];return v>0?Math.min(3,v|0):0}
+function lbCan(id){const c=BY[id];if(!c||c.t==='s'||(inv(id).LR||0)<2)return false;return lbOf(id)<3||c.t==='m'}
+function lbDia(n,nw){let h='';for(let i=0;i<3;i++)h+=`<i class="${i<n?'on':''}${nw&&i===n-1?' nw':''}"></i>`;return h}
+function lbTag(c,r){if(r!=='LR'||c.t==='s')return '';const n=lbOf(c.id);if(!n)return '';return n>=3?`<span class="lbf"></span><span class="lbm lbx">${LBCRN}MAX</span>`:`<span class="lbm">${lbDia(n)}</span>`}
+function lbUt(c,r){if(r!=='LR')return '';const n=lbOf(c.id);if(!n)return '';return n>=3?`<span class="utlb lbx">MAX</span>`:`<span class="utlb">${lbDia(n)}</span>`}
+function lbTxt(id){const n=lbOf(id);return n?`<span class="lbd">${lbDia(n)}</span> ＋${n}${n>=3?'（MAX）':''} ・ パワー${LBT[n]}`:'まだ（同じLRがもう1枚あると＋1）'}
+function lsDef(c){return LSDT[c.id]||LSM[lsHash(c.id)%LSM.length]}
+function lsKey(c){const k=st.ls&&st.ls[c.id];return k&&LSD[k]?k:lsDef(c)}
+// ユニットが決まったときに1回だけ、リーダースキルの条件と効果を計算しておく（ライブ中は結果を読むだけ）
+function lsPrep(deck,S){if(!S)return S;const ld=S.lead||null;if(S._lsd===deck&&S._lsl===ld)return S;S._lsd=deck;S._lsl=ld;
+ const cs=(deck||[]).filter(Boolean),L=ld?LSK(ld,S.fz===FZ0):null,x={};let on=false,rx=0,hsx=1,encp=0,lastx=1,kkx=0,trx=1,mox=0;
+ if(L){const v=L.v;
+  switch(L.k){
+   case'grp':on=cs.length===5&&cs.every(c=>c.g===cs[0].g);break;
+   case'all':on=new Set(cs.map(c=>c.g)).size>=3;break;
+   case'col':{const ms=cs.filter(c=>c.t==='m');on=ms.length===5&&new Set(ms.map(cfam)).size===5;break}
+   case'oc':{const ms=cs.filter(c=>c.t==='m');on=ms.length>=3&&ms.every(c=>cfam(c)===cfam(ms[0]));break}
+   case'mem':cs.forEach(c=>{if(c.t==='m'){x[c.id]=1+v;on=true}});break;
+   case'fs':{const o=S.oshi&&cs.find(c=>c.id===S.oshi);if(o){x[o.id]=1+v;on=true}break}
+   case'mv':on=cs.some(c=>c.t==='v');mox=L.x;break;
+   case'rm':on=true;hsx=1+v;break;
+   case'rx':on=true;rx=L.x;break;
+   case'ec':on=true;encp=L.x;break;
+   case'lsp':on=true;lastx=1+v;break;
+   case'kk':on=true;kkx=1+v;break;
+}
+  if(on&&(L.k==='grp'||L.k==='all'||L.k==='col'||L.k==='oc'))cs.forEach(c=>x[c.id]=1+v)}
+ S.lsk=L?L.k:'';S.lsOn=on;S._lsx=x;S.rx=rx;S.hsx=hsx;S.encp=encp;S.lastx=lastx;S.kkx=kkx;S.trx=trx;S.mox=mox;return S}
+function lsInfo(cs,S){lsPrep(cs,S);const k=S.lsk,on=S.lsOn,a=cs.filter(Boolean);let t='ライブ中ずっと発動';
+ if(k==='grp')t=on?'5枚とも同じグループ！ 全員にかかるよ':'5枚を同じグループでそろえると発動';
+ else if(k==='all'){const n=new Set(a.map(c=>c.g)).size;t=on?`${n}グループが集合！ 全員にかかるよ`:`3グループ以上で発動（今は${n}グループ）`}
+ else if(k==='col'){const n=new Set(a.filter(c=>c.t==='m').map(cfam)).size;t=on?'メンカラ5色がそろった！ 全員にかかるよ':`メンバーカード5枚を全部ちがうメンカラにすると発動（今は${n}色）`}
+ else if(k==='oc'){const ms=a.filter(c=>c.t==='m'),n=new Set(ms.map(cfam)).size;t=on?`${cfamN(cfam(ms[0]))}のメンバー${ms.length}人がそろった！ 全員にかかるよ`:ms.length<3?'同じメンカラのメンバーを3人以上入れると発動':`メンバーカードを全員同じメンカラにすると発動（今は${n}色）`}
+ else if(k==='mem'){const n=a.filter(c=>c.t==='m').length;t=on?`対象：メンバーカード${n}枚`:'メンバーカードがいないよ'}
+ else if(k==='fs'){const o=a.find(c=>c.id===S.oshi);t=o?`対象：${esc(o.name)}`:'推しメンがユニットにいないと発動しないよ'}
+ else if(k==='mv'){const n=a.filter(c=>c.t==='v').length;t=on?`MVカード${n}枚の曲で発動`:'MVカードを入れると、その曲で発動'}
+ return {on,t}}
+// アンコールなしの予想でも持ち曲を数える（デッキのMVはかならずセトリに入る）
+function lvMo(songs,km){const a=new Uint8Array(songs+ENCN);let need=Math.min(km,songs);for(let i=0;i<songs;i++)if(Math.random()*(songs-i)<need){a[i]=1;need--}for(let e=0;e<ENCN;e++)a[songs+e]=e<km-songs?1:0;return a}
+// カード詳細：限界突破の欄
+function lbSection(c){if(topR(c.id)!=='LR'||c.t==='s')return '';const n=lbOf(c.id),sp=(inv(c.id).LR||0)-1,mem=c.t==='m',can=sp>0&&(n<3||mem);
+ const head=`<h4>限界突破 <span class="lbd">${lbDia(n)}</span>${n>=3?'<b class="lbmx">MAX</b>':` <small>＋${n} / 3</small>`}</h4>`;
+ const tx=n<3?`同じカードのLRを1枚使うと＋${n+1}（パワー${LBT[n+1]}）${mem?'。リーダースキルも3つの候補から選びなおせるよ':''}`:mem?'限界突破MAX！ LRをもう1枚使うと、リーダースキルだけ選びなおせるよ':'限界突破MAX！';
+ return `<div class="fz lbz">${head}<p class="note" style="margin:0 0 6px">${tx}<br><small>使えるLR：${Math.max(0,sp)}枚（1枚は手元に残るよ）</small></p>${can?`<div class="imrow"><button class="btn fzb" id="lb1">LR 1枚で${n<3?`限界突破 ＋${n+1}`:'スキルを選びなおす'}</button></div>`:''}</div>`}
+async function lbDo(c){if(busy||!lbCan(c.id))return;const n=lbOf(c.id),mem=c.t==='m';SE.tap();
+ addInv(c.id,'LR',-1);st.lb=st.lb||{};const nn=n<3?n+1:0;if(nn)st.lb[c.id]=nn;st.lbN=(st.lbN||0)+1;
+ if(mem){const cur=lsKey(c),p=Object.keys(LSD).filter(k=>k!==cur);for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}st.lsPend={id:c.id,c:p.slice(0,3)}}
+ save();busy=true;try{await lbFx(c,nn,mem)}finally{busy=false}
+ try{renderDex()}catch(e){}
+ if(st.lsPend)lsChoose();else lbAfter(c);try{checkAch()}catch(e){}}
+// 限界突破の演出（軽め・タップでスキップ）
+function lbFx(c,n,mem){return new Promise(res=>{const el=document.createElement('div');el.className='lbfx'+(n>=3?' lbx':'');
+ el.innerHTML=`<div class="lbc">${card(c,{div:true,r:'LR'})}</div><div class="lbt"><small>${n?'LIMIT BREAK':'SKILL CHANCE'}</small><b>${n?(n>=3?'限界突破 MAX!!':`限界突破 ＋${n}!`):'スキル選びなおし'}</b>${n?`<span class="lbd">${lbDia(n,true)}</span><em>パワー${LBT[n]}${mem?' ・ スキルの候補が3つ出たよ':''}</em>`:'<em>3つの候補から選べるよ</em>'}</div><p class="lbh">タップでスキップ</p>`;
+ document.body.appendChild(el);try{n?SE.kyuin():SE.sparkle()}catch(e){}
+ let d=0;const end=()=>{if(d)return;d=1;el.classList.add('out');setTimeout(()=>{el.remove();res()},200)};
+ el.addEventListener('click',end);setTimeout(end,(RM||st.spd==='fast')?800:1800)})}
+// リーダースキルの選択（結果はすぐセーブ。閉じても、またカードを開くと続きから選べる）
+function lsChoose(){const P=st.lsPend;if(!P||!BY[P.id]||BY[P.id].t!=='m'){delete st.lsPend;save();return}
+ const c=BY[P.id],cur=lsKey(c),cs=(P.c||[]).filter(k=>LSD[k]&&k!==cur).slice(0,3);if(cs.length<3){const p=Object.keys(LSD).filter(k=>k!==cur&&!cs.includes(k)).sort(()=>Math.random()-.5);while(cs.length<3&&p.length)cs.push(p.pop());P.c=cs.slice();save()}let sel=null,done=false;
+ const opt=(k,isCur)=>`<button class="lso${isCur?' cur':''}" data-k="${k}"><small>${isCur?'いまのスキル':'候補'}</small><b>${esc(LSD[k].n)}</b><span>${esc(LSD[k].d)}</span></button>`;
+ $('sheet').className='sheet';$('sheet').innerHTML=`<div class="lsc"><h3>リーダースキルを選ぼう</h3><p class="note" style="margin:0">${esc(c.name)}（LR）。候補から1つ選ぶか、いまのスキルのままにできるよ。使ったLRはもどらないよ。</p>${opt(cur,true)}<div class="lsv">候補</div>${cs.map(k=>opt(k,false)).join('')}<div class="acts"><button class="btn" id="lsOk" disabled>スキルを選んでね</button></div></div>`;
+ $('modal').classList.add('on');openId=null;$('sheet').scrollTop=0;
+ const bs=[...$('sheet').querySelectorAll('.lso')];
+ bs.forEach(b=>b.onclick=()=>{if(done)return;SE.tap();sel=b.dataset.k;bs.forEach(x=>x.classList.toggle('on',x===b));const ok=$('lsOk');ok.disabled=false;ok.textContent=sel===cur?'いまのスキルのままにする':`「${LSD[sel].n}」にする`});
+ $('lsOk').onclick=()=>{if(!sel||done)return;done=true;st.ls=st.ls||{};st.ls[c.id]=sel;delete st.lsPend;st.lsRe=(st.lsRe||0)+1;save();
+  try{SE.sparkle()}catch(e){}const b=bs.find(x=>x.dataset.k===sel);if(b){b.classList.add('set');b.querySelector('small').textContent='セット！'}
+  setTimeout(()=>{if($('modal').classList.contains('on'))lbAfter(c)},RM?150:550)}}
+function lsPendChk(){if(st.lsPend&&!document.documentElement.classList.contains('ttl'))lsChoose()}
+setTimeout(lsPendChk,700);
+
+/* ===== v3.9 ミキサー2種・カードの保護・スキップライブ ===== */
+// ミキサーの材料にしないカード：自分で保護したもの・限界突破したもの・スキルを選んだもの
+function mxProt(id){return !!((st.prot&&st.prot[id])||lbOf(id)>0||(st.ls&&st.ls[id])||(st.lsPend&&st.lsPend.id===id))}
+function mxCost(r,m){return (m==='n'?MXCOSTN:MXCOST)[r]}
+function mxPool(r,m){return m==='n'?CARDS.filter(c=>c.r===r):missing(r)}
+function mxAuto(r,need){const o={};for(const [id,n] of spares(r)){if(!need)break;const k=Math.min(n,need);o[id]=k;need-=k}return need?null:o}
+function renderMixer(){const m=st.mxMode==='n'?'n':'u',pn=Object.keys(st.prot||{}).filter(id=>st.prot[id]&&owned(id)).length;
+ const tg=`<div class="mxmode" role="group" aria-label="ミキサーの種類"><button data-mm="n" aria-pressed="${m==='n'}"><b>ふつう</b><small>少ない枚数で回せる・持ってるカードも出る</small></button><button data-mm="u" aria-pressed="${m==='u'}"><b>未所持確定</b><small>まだ持っていないカードだけ出る</small></button></div>`;
+ $('mxgrid').innerHTML=tg+RK.map(r=>{const have=spareTotal(r),cost=mxCost(r,m),pl=mxPool(r,m).length,ok=have>=cost&&pl>0;
+  const lbl=!pl?(m==='u'?'コンプリート！':'カードがないよ'):ok?'ミキサーを回す':`あと${cost-have}枚`;
+  return `<div class="mx r-${r}"><div class="mxh"><span class="pill r-${r}">${r}</span><b>${cost}枚で1回</b></div><div class="cbar"><i style="width:${Math.min(100,have/cost*100)}%"></i></div><p><span>使えるダブり <b>${have}</b>枚</span><span>${m==='u'?'未所持':'出るカード'} <b>${pl}</b>枚</span></p><button class="btn mxbtn" data-mx="${r}"${ok?'':' disabled'}>${lbl}</button></div>`}).join('')
+  +`<p class="note mxnote">各カードのいちばん高いレアの1枚と、保護したカード・限界突破したカード・スキルを選んだカードは材料に使わないよ${pn?`（保護中 ${pn}枚）`:''}。</p>`}
+function openMix(r){const m=st.mxMode==='n'?'n':'u',cost=mxCost(r,m),pl=mxPool(r,m),sp=spares(r);if(busy||!pl.length)return;let sel=mxAuto(r,cost);if(!sel)return;SE.sel();openId=null;
+ const sum=()=>Object.values(sel).reduce((a,b)=>a+b,0);
+ const row=([id,n])=>`<li data-id="${id}"><span class="dot" style="background:${BY[id].c}"></span><span class="mxn">${esc(BY[id].name)}<small>使える ${n}枚</small></span><button class="mxs" data-d="-1" aria-label="へらす">−</button><b>${sel[id]||0}</b><button class="mxs" data-d="1" aria-label="ふやす">＋</button></li>`;
+ $('sheet').className='sheet';$('sheet').innerHTML=`<div class="mxc"><h3>${r}ミキサー<small class="mxk ${m}">${m==='n'?'ふつう':'未所持確定'}</small></h3><p>${m==='n'?`ダブっている${r}を${cost}枚入れると、${r}のカード（${pl.length}枚・持っているカードもふくむ）から1枚出るよ。`:`ダブっている${r}を${cost}枚入れると、まだ持っていない${r}（${pl.length}枚）から1枚出るよ。`}</p><h4>入れるカード <span id="mxSum"></span></h4><ul class="uses mxsel" id="mxSel">${sp.map(row).join('')}</ul><p class="note" style="margin-top:8px">＋−で入れるカードを変えられるよ。各カードのいちばん高いレアの1枚と、保護したカードは使わないよ。</p><div class="acts"><button class="btn" id="mxgo">ミキサーを回す</button><button class="btn alt" id="mxauto">おまかせ</button><button class="btn alt" id="mxno">やめる</button></div></div>`;
+ const upd=()=>{const t=sum(),g=$('mxgo');$('mxSum').innerHTML=`<b class="${t===cost?'ok':''}">${t} / ${cost}枚</b>`;g.disabled=t!==cost;g.textContent=t===cost?'この内容で回す':`あと${cost-t}枚えらんでね`};
+ $('mxSel').onclick=e=>{const b=e.target.closest('.mxs');if(!b)return;const li=b.closest('li'),id=li.dataset.id,d=+b.dataset.d;if(d>0&&sum()>=cost)return;const k=Math.max(0,Math.min(spare(id,r),(sel[id]||0)+d));if(k)sel[id]=k;else delete sel[id];li.querySelector('b').textContent=k;SE.tap();upd()};
+ $('mxauto').onclick=()=>{SE.tap();sel=mxAuto(r,cost)||{};$('mxSel').querySelectorAll('li').forEach(li=>li.querySelector('b').textContent=sel[li.dataset.id]||0);upd()};
+ $('mxgo').onclick=()=>{SE.tap();doMix(r,m,sel)};$('mxno').onclick=()=>{SE.tap();closeM()};
+ $('modal').classList.add('on');upd()}
+function doMix(r,m,sel){if(busy||!sel)return;m=m==='n'?'n':'u';const cost=mxCost(r,m),pl=mxPool(r,m);if(!pl.length)return;
+ const use=Object.entries(sel).filter(x=>x[1]>0);if(use.reduce((a,x)=>a+x[1],0)!==cost||use.some(([id,k])=>k>spare(id,r)))return;
+ for(const [id,k] of use)addInv(id,r,-k);
+ const c=pl[Math.floor(Math.random()*pl.length)],nw=!owned(c.id);addInv(c.id,r,1);st.mix=(st.mix||0)+1;if(m==='n')st.mixN=(st.mixN||0)+1;try{pushRecent([{c,r,isNew:nw}])}catch(e){}save();
+ mixFx(r,use,c,nw)}
+// カード詳細：保護
+function protSection(c){const p=!!(st.prot&&st.prot[c.id]),auto=lbOf(c.id)>0||!!(st.ls&&st.ls[c.id]);
+ return `<div class="fz pz"><h4>カードの保護</h4><p class="note" style="margin:0 0 6px">${auto?'限界突破やスキルを選んだカードなので、ミキサーでは自動で使わないよ。':'保護すると、ミキサーの材料に使われなくなるよ（合成・限界突破はできる）。'}</p>${auto?'':`<div class="imrow"><button class="btn ${p?'':'alt '}pzb" id="protB" aria-pressed="${p}">${p?'保護中（タップで解除）':'このカードを保護する'}</button></div>`}</div>`}
+function bindProt(c){const b=$('protB');if(b)b.onclick=()=>{SE.tap();st.prot=st.prot||{};if(st.prot[c.id])delete st.prot[c.id];else st.prot[c.id]=1;save();openCard(c.id,true);try{renderMixer()}catch(e){}}}
+// スキップライブ：大成功した会場だけ。今のユニットで、ふつうのライブと同じ抽選（lvSimを1回）をして結果だけ出す
+function skipUI(tour,vi){const b=$('bSkip'),n=$('bSkipN');if(!b)return;const L=st.lv,c=L.skc||0,gr=!tour&&vi<VEN.length&&!!(L.great>>vi&1),can=gr&&!!deckCards();
+ b.hidden=!!tour;b.disabled=!can||c<1;b.innerHTML=`スキップ<small>${gr?`のこり${c}枚`:'大成功で解放'}</small>`;if(n)n.hidden=true}
+function lvSkip(again){const L=st.lv,vi=L.sel;if(busy||vi==null||vi>=VEN.length||!(L.great>>vi&1)||(L.skc||0)<1)return;const d=deckCards();if(!d)return;
+ const V=VEN[vi],dy=lvDay(vi),S=lvS(vi,dy,{fz:c=>fuseSteps(c.id),oshi:st.bt.oshi,ki:0,lead:d[0]}),Tg=LVT[vi];
+ const r=lvSim(d,S,V.songs,Tg,1),ok=r.p>0,great=r.pg>0,pts=r.mean,heat=Math.floor(pts/Tg*100),pp=Math.round(pts*V.cap/Tg);
+ const kira=Math.max(10,Math.round(KB[vi]*Math.min(pts/Tg,1.6)*SKIPR/10)*10);
+ L.skc--;st.kira+=kira;L.skN=(L.skN||0)+1;if(great)L.skG=(L.skG||0)+1;delete L.day[vi];save();
+ try{(great?SE.promo:ok?SE.sparkle:SE.lose).call(SE)}catch(e){}
+ $('sheet').className='sheet';$('sheet').innerHTML=`<div class="skr ${great?'g':ok?'o':'f'}"><small>SKIP LIVE ・ STAGE ${vi+1}</small><h3>${esc(V.n)}</h3><p class="skt">${great?'大成功':ok?'成功':'失敗'}</p><dl><dt>盛り上げた人数</dt><dd>${fmtN(pp)}人（達成率${heat}%）</dd><dt>もらったきゅん</dt><dd>${kIco}＋${fmtN(kira)}<small>（ふつうのライブの80%）</small></dd><dt>スキップ券</dt><dd>のこり ${L.skc}枚</dd></dl><p class="note">今のユニットで、ふつうのライブと同じ抽選をして結果だけ出したよ。スキップでは、スキップ券・ミッション・チケットはもらえないよ。</p><div class="acts">${L.skc>0?`<button class="btn" id="skAgain">もう1回スキップ<small>のこり${L.skc}枚</small></button>`:''}<button class="btn alt" id="skClose">とじる</button></div></div>`;
+ $('modal').classList.add('on');openId=null;$('sheet').scrollTop=0;
+ try{kChip();renderHud()}catch(e){}dirty.battle=1;if(curView==='battle')renderBattle();checkAch();
+ const a=$('skAgain');if(a)a.onclick=()=>lvSkip(true);$('skClose').onclick=()=>{SE.tap();closeM()}}
+$('bSkip').onclick=()=>{SE.tap();lvSkip()};
+
+/* ===== v4.1 全国ツアー（ライブ本体は slotLive をそのまま使う） ===== */
+function trSt(id){st.trs=st.trs||{};const o=st.trs[id]||(st.trs[id]={});o.cur=Math.max(0,Math.min(4,o.cur|0));o.best=o.best|0;o.clr=o.clr|0;o.fc=o.fc|0;if(!Array.isArray(o.run))o.run=[];if(o.run.length>o.cur)o.run=o.run.slice(0,o.cur);return o}
+function trOpen(t){return (st.lv.rk|0)>=t.need}
+function trDia(n){return '★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>'}
+// 5公演の進み具合。k：現在の公演の表示（live＝挑戦中・next＝次・ng＝失敗）
+function trPath(t,cur,k){return `<ol class="trp">${t.V.map((v,i)=>{const s=i<cur?'ok':i===cur?k:'';return `<li class="${s}${i===4?' fin':''}"><b>${i===4?'FINAL':`第${i+1}公演`}</b><small>${esc(v.s)}</small>${s==='ok'?'<em>✓</em>':s==='live'?'<em>挑戦中</em>':s==='next'?'<em>次</em>':s==='ng'?'<em>失敗</em>':''}</li>`}).join('')}</ol>`}
+function trBanner(t){return `<div class="trbn" style="--ta:${t.a};--tb:${t.b}"><small>${t.e}</small><b>${t.n}</b><span>${t.V.map(v=>esc(v.s)).join(' → ')}</span></div>`}
+function trEntry(){const ex=(st.lv.rk|0)>=VEN.length,n=TRS.filter(trOpen).length+(ex?1:0),act=TRS.find(t=>trOpen(t)&&trSt(t.id).cur>0);
+ return `<button class="opp ex ven trent" data-trs="1"${n?'':' disabled'}><span class="vb tour">★</span><span><small>全国ツアー ・ ${n?`${n}つのツアーに挑戦できるよ`:'まだ挑戦できない'}</small><b>${act?`${act.n} ${trSt(act.id).cur===4?"TOUR FINAL":`第${trSt(act.id).cur+1}公演`}から再開`:n?'ツアーを選ぶ':'連続公演チャレンジ'}</b><em>${n?'Zepp・ホール・アリーナ・ドーム・全国制覇ツアー':'Zeppダイバーシティのライブを成功させると挑戦できるよ'}</em></span></button>`}
+function openToursSheet(){openId=null;const rk=st.lv.rk|0,X=tourPrep(),dk=!!deckCards();
+ const go=(id,lbl)=>`<button class="btn trgo" data-tgo="${id}"${dk?'':' disabled'}>${lbl}</button>`;
+ const card=t=>{const op=trOpen(t),o=trSt(t.id);return `<div class="trc${op?'':' lock'}${o.clr?' clr':''}">${trBanner(t)}<div class="trm"><span>難易度 <span class="trst">${trDia(t.dif)}</span></span>${o.clr?`<span class="trok">制覇済み${o.clr>1?` ×${o.clr}`:''}</span>`:''}</div>
+  ${op?`${trPath(t,o.cur,'next')}<p class="trinf">${o.cur?`${o.cur}公演連続成功中 ・ `:''}最高 ${o.best}公演</p><p class="trrw">${o.fc?`初回制覇報酬：受け取り済み ・ 制覇するたびに <b>きゅん${fmtN(t.rp)}</b>`:`初回制覇報酬：<b>確定チケット×${t.fc}</b>`}</p>${go(t.id,o.cur?`続きから再開（${o.cur===4?'TOUR FINAL':`第${o.cur+1}公演`}）`:'挑戦する')}`
+  :`<p class="trlk">解放条件：${esc(t.cond)}</p><p class="trrw">初回制覇報酬：確定チケット×${t.fc}</p>`}</div>`};
+ const ex=`<div class="trc ex${rk>=VEN.length?'':' lock'}"><div class="trbn" style="--ta:#ff4f9e;--tb:#ffb020"><small>KAWAII LAB. NATIONAL TOUR</small><b>全国制覇ツアー</b><span>全国の会場をめぐる、終わりのない連続公演</span></div><div class="trm"><span>難易度 <span class="trst">EX</span></span></div>
+  ${rk>=VEN.length?`<p class="trinf">${X.cur?`${X.cur}公演連続成功中 ・ `:''}最高 ${X.best}公演 ・ 次の会場：${esc(VEN[X.nx].s)}</p><p class="trrw">最高記録を更新するとチケット×1（5公演ごとに×3）</p>${go('ex',X.cur?`続きから（第${X.cur+1}公演）`:'挑戦する')}`:`<p class="trlk">解放条件：国立競技場でライブ成功</p>`}</div>`;
+ $('sheet').className='sheet trsh';$('sheet').innerHTML=`<div class="trh"><h3>全国ツアー</h3><button class="pkx-c" id="trX" aria-label="とじる">×</button></div><p class="note" style="margin:0 0 4px">5公演連続で成功するとツアー制覇！失敗すると第1公演から。公演のあいだに編成を変えたり、ほかの画面に行ったりしても進み具合は残るよ。ツアーではスキップライブは使えないよ。</p>${dk?'':'<p class="uvwarn">ユニットが5枚そろっていないよ</p>'}${TRS.map(card).join('')}${ex}`;
+ $('modal').classList.add('on');$('sheet').scrollTop=0;$('trX').onclick=()=>{SE.tap();closeM()};
+ $('sheet').querySelectorAll('[data-tgo]').forEach(b=>b.onclick=()=>{SE.tap();const id=b.dataset.tgo;closeM();if(id==='ex')live(TOUR);else tourLive(id)})}
+function trSum(t,run){const sum=run.reduce((a,r)=>a+r.p,0),av=Math.round(run.reduce((a,r)=>a+r.h,0)/run.length);
+ return `<table class="trsum"><tr><th>公演</th><th>会場</th><th>人数</th><th>達成率</th></tr>${run.map((r,i)=>`<tr${i===4?' class="fin"':''}><td>${i===4?'FINAL':i+1}</td><td>${esc(t.V[i].s)}</td><td>${fmtN(r.p)}</td><td>${r.h}%${r.g?'<b>★</b>':''}</td></tr>`).join('')}<tr class="tot"><td colspan="2">合計</td><td>${fmtN(sum)}</td><td>平均${av}%</td></tr></table>`}
+async function tourLive(id){const t=TRBY[id],me=deckCards();if(!t||!me||busy||!trOpen(t))return;busy=true;
+ const o=trSt(id),si=o.cur,V=t.V[si],fin=si===4,L=st.lv,dk='t_'+id+si,lbl=fin?'TOUR FINAL':`第${si+1}公演`;
+ let d=L.day[dk];if(!d||!G[d.cg]){d=L.day[dk]={cg:CGS[Math.floor(Math.random()*CGS.length)]};save()}
+ const S={fz:c=>fuseSteps(c.id),oshi:st.bt.oshi,ki:0,lead:me[0],cg:d.cg,big:!!V.big,out:false,wx:1},Tg=V.T,e=lvEst(me,S,V.songs,Tg);
+ const ar=$('arena');ar.classList.add('on','exm');ar.classList.remove('vsm','final','rush','dim');fxClear();setVbg(t.bi,'');$('aover').className='aover';LBOSS=fin;RUSHON=false;setTrack('battle');
+ $('around').textContent=`${t.n} ${lbl}`;$('ascore').textContent='';
+ $('abody').innerHTML=`<div class="intro lvin trin"><p class="irk">${t.n} ・ ${fin?'<b class="trfin">TOUR FINAL</b>':lbl}</p><h3 class="vh" style="--vc:${t.a}">${esc(V.n)}</h3>
+  <p class="vcap">キャパ <b>${fmtN(V.cap)}</b>人 ・ セットリスト <b>${V.songs}</b>曲</p>${trPath(t,si,'live')}
+  <ul class="lvcond"><li>今日の客層：<b>${esc(G[d.cg].s)}</b>ファン多め（${esc(G[d.cg].s)}のカードはパワー×${CGX}）</li>${V.big?'<li>大きい会場：役なしだと盛り上がり×0.6</li>':''}</ul>
+  <div class="iu"><small>あなたのユニット</small><div class="mini5">${me.map(c=>bcard(c,S)).join('')}</div>${statHTML(slotStats(me,S),0)}</div>
+  <div class="lvest"><span>見込み <b class="est ${estLbl(e.p)[1]}">${estLbl(e.p)[0]}</b></span></div>
+  <p class="iline">${V.songs}曲のうちに${fmtN(V.cap)}人を盛り上げたら成功。5公演連続で成功するとツアー制覇！失敗すると第1公演からやりなおしだよ。</p></div>`;
+ $('afoot').innerHTML='<button class="btn" id="aGo">ライブスタート！</button><button class="btn alt" id="aQuit">やめる</button>';SE.drop();
+ const quit=await new Promise(r=>{$('aGo').onclick=()=>{SE.tap();r(false)};$('aQuit').onclick=()=>{SE.tap();r(true)}});
+ if(quit){ar.classList.remove('on','exm');busy=false;LBOSS=false;setTrack(viewTrack());openTours();return}
+ const res=await slotLive({V,T:Tg,S,deck:me,name:'あなた',col:'#ff5c8a',human:true,title:V.s,sub:`${t.n} ${lbl}`});
+ // 結果は表示より先にセーブ（再読み込みしても二重にもらえない）
+ const ok=res.ok,great=res.great,heat=Math.floor(res.pts/Tg*100),mul=1+.1*si;
+ const kira=Math.max(10,Math.round(KB[t.bi]*Math.min(res.pts/Tg,1.6)*mul/10)*10);st.kira+=kira;
+ if(ok)L.ok++;else L.ng++;if(great)L.gN++;delete L.day[dk];
+ let comp=null,fcT=0,rpK=0;
+ if(ok){o.run.push({p:res.people,h:heat,g:great?1:0});o.cur++;o.best=Math.max(o.best,o.cur);
+  if(o.cur>=5){comp=o.run.slice();o.clr++;if(!o.fc){o.fc=1;fcT=t.fc;st.tix+=fcT}else{rpK=t.rp;st.kira+=rpK}o.cur=0;o.run=[]}}
+ else{o.cur=0;o.run=[]}
+ st.trN=(st.trN||0)+1;save();
+ $('aover').innerHTML=`<div class="rs3 ${great?'g':ok?'o':'f'}${comp?' trcmp':''}" style="--vc:${t.a}">
+  ${comp?`<div class="trcb"><b>TOUR COMPLETE!!</b><small>${t.n} 制覇${o.clr>1?`（${o.clr}回目）`:''}</small></div>`:''}
+  <div class="rs-hd"><small>${t.n} ${lbl} ・ ${esc(V.n)}</small><p class="rs-t">${great?'大成功':ok?'成功':'失敗'}</p><p class="rs-s">${comp?'5公演すべて成功！':great?'GREAT LIVE!!':ok?'LIVE CLEAR!':'ツアー終了…'}</p></div>
+  <div class="rs-pn"><div class="rs-big"><span>盛り上げた人数</span><b><span id="rsP">0</span><small>人</small></b><span class="rs-cap">会場のキャパ ${fmtN(V.cap)}人</span></div>
+   <div class="rs-bar"><i id="rsBar"></i><em style="left:${(100/1.3).toFixed(1)}%"></em></div>
+   <div class="rs-mt"><span>達成率<b><span id="rsH">0</span>%</b></span><span>1回の最高<b>＋${fmtN(res.rec.maxP)}人</b></span><span>RUSH<b>${res.rec.rush}回</b></span></div></div>
+  ${comp?trSum(t,comp):trPath(t,ok?o.cur:si,ok?'next':'ng')}
+  <div class="rs-rw"><div class="rwd"><span class="ri">${kIco}</span><b id="kgv">+0</b><small>きゅん${si?` ・ ツアー×${mul.toFixed(1)}`:''}</small></div>${fcT?`<div class="rwd t"><span class="ri">${TIXI}</span><b>×${fcT}</b><small>初回制覇報酬</small></div>`:''}${rpK?`<div class="rwd"><span class="ri">${kIco}</span><b>+${fmtN(rpK)}</b><small>制覇ボーナス</small></div>`:''}</div>
+  <p class="rs-streak${ok?'':' l'}">${comp?`${t.n} 制覇！`:ok?`<b>${o.cur}</b>公演連続成功！ 次は${o.cur===4?' TOUR FINAL':`第${o.cur+1}公演`}`:`${lbl}で失敗… 次は第1公演から`}</p>
+  <div class="rs-btn"><button class="btn" id="tNx">${comp?'もう一度ツアーに挑戦':ok?(o.cur===4?'TOUR FINALへ':'次の公演へ'):'第1公演から再挑戦'}</button>
+  <div class="rs-sm"><button class="mini" id="aHome">ホームへ</button><button class="mini" id="tList">ツアー一覧へ</button></div></div></div>`;
+ $('aover').className='aover on';$('afoot').innerHTML='';setTrack(ok?'win':'lose');
+ if(comp)setTimeout(()=>{try{SE.fanfare()}catch(x){}},300);else if(fcT||great)setTimeout(()=>SE.promo(),900);
+ setTimeout(()=>{SE.combo(6);numUp($('kgv'),0,kira,900,'+').then(()=>SE.coin())},350);
+ numUp($('rsP'),0,res.people,1000);numUp($('rsH'),0,heat,1000);requestAnimationFrame(()=>{const b=$('rsBar');if(b)b.style.width=Math.min(100,heat/130*100).toFixed(1)+'%'});
+ if((comp||great)&&!RM)setTimeout(()=>{confetti(st.calm?40:(comp?120:80),PAL.LR);run()},400);
+ busy=false;renderBattle();renderTix();
+ const end=()=>{$('arena').classList.remove('on','rush','dim','final','exm','enc');P=[];LBOSS=false;setTrack(viewTrack());checkAch();kChip()};
+ $('aHome').onclick=()=>{SE.tap();end();goView('home')};$('tList').onclick=()=>{SE.tap();end();openTours()};
+ $('tNx').onclick=()=>{SE.tap();P=[];$('arena').classList.remove('dim','final','enc','rush');tourLive(id)}}
+
+/* ===== v4.2 プレイヤーランク（計算は実績チェックのときだけ。HUDはその結果を表示） ===== */
+function rkTier(v){return RKTIER.find(x=>v>=x[0])}
+function rkTitle(v){const x=RKA.filter(a=>v>=a[0]).pop();return x?x[1]:'新人プロデューサー'}
+function trClr(id){return st.trs&&st.trs[id]&&st.trs[id].clr?1:0}
+function rkCalc(){let own=0,lr=0,lb=0,nN=0;for(const c of CARDS){if(c.t==='s')continue;nN++;if(!owned(c.id))continue;own++;if(topR(c.id)==='LR')lr++;if(lbOf(c.id)>=3)lb++}
+ const L=st.lv,exb=(L.tour&&L.tour.best)||0,trc=TRS.filter(t=>st.trs&&st.trs[t.id]&&st.trs[t.id].fc).length;
+ const p={live:(L.rk|0)*2,star:starTot(),dex:Math.floor(own/5),lr:Math.floor(lr/5),lb:Math.floor(lb/5),ex:Math.min(30,exb),tour:trc*2};
+ RKC={v:1+p.live+p.star+p.dex+p.lr+p.lb+p.ex+p.tour,p,own,lr,lb,nN,trc,exb};return RKC}
+function achCat(a){if(a.cat)return a.cat;const id=a.id;
+ if(/^(p\d|h1$|m1$|m10$|mxN)/.test(id))return 'gacha';
+ if(/^(f1$|f20$|grow$|c2lr$|lb|ls)/.test(id))return 'grow';
+ if(/^(bw|bGold|bLeg|starAll|great|vs1|rush1|oshi3|sk)/.test(id))return 'live';
+ if(/^(ex|tr)/.test(id))return 'tour';
+ if(/^rk\d/.test(id))return 'rank';
+ return 'col'}
+function openRank(){const R=rkCalc(),t=rkTier(R.v),p=R.p,nx=RKA.find(x=>R.v<x[0]),cl=RKA.filter(x=>st.ach['rk'+x[0]]===1).length;
+ const row=(l,v,d)=>`<li><span><b>${l}</b><small>${d}</small></span><em>＋${v}</em></li>`,grp=(l,v)=>`<li class="rkg"><span>${l}</span><em>＋${v}</em></li>`;
+ const rw=x=>x[3]?`きゅん${fmtN(x[3])}`:`確定チケット×${x[2]}`;
+ $('sheet').className='sheet rksh';$('sheet').innerHTML=`<div class="rkh"><span class="rkbig rkt-${t[1]}"><small>${t[2]}</small><b>Rank ${R.v}</b></span><p>${esc(rkTitle(R.v))}</p></div>
+ <h4>ランクの内訳</h4><ul class="rkl">${row('はじめから',1,'Rank 1からスタート')}
+ ${grp('ライブ攻略',p.live+p.star)}${row('会場クリア',p.live,`${st.lv.rk|0} / ${VEN.length}会場（1会場で＋2）`)}${row('ミッション★',p.star,`${starTot()} / ${VEN.length*3}個（1個で＋1）`)}
+ ${grp('図鑑収集',p.dex)}${row('図鑑',p.dex,`${R.own} / ${R.nN}種類（5種類で＋1・${R.own>=R.nN?"コンプリート":`次まで あと${5-R.own%5}種類`}）`)}
+ ${grp('LR・完凸',p.lr+p.lb)}${row('LRのカード',p.lr,`${R.lr}種類（5種類で＋1）`)}${row('限界突破MAX',p.lb,`${R.lb}種類（5種類で＋1）`)}
+ ${grp('ツアー攻略',p.tour+p.ex)}${row('ツアー初制覇',p.tour,`${R.trc} / ${TRS.length}ツアー（1つで＋2）`)}${row('全国制覇ツアー',p.ex,`最高 ${R.exb}公演連続（1公演で＋1・最大＋30）`)}</ul>
+ <h4>次のランク報酬</h4>${nx?`<div class="rknx"><b>Rank ${nx[0]}「${esc(nx[1])}」</b><span>${rw(nx)} ・ あと${nx[0]-R.v}ランク</span></div>`:'<p class="note">今あるランク報酬は全部とどいたよ！</p>'}
+ ${cl?`<button class="btn rkgo" id="rkGo">受け取れるランク報酬が${cl}個あるよ → 実績へ</button>`:''}
+ <p class="note" style="margin-top:10px">ランクは、カード集め・育成・ライブやツアーの攻略で上がるよ。同じライブをくり返すだけでは上がらないよ。ランクでカードのパワーやガチャの確率は変わらないよ。</p>
+ <div class="acts"><button class="btn alt" id="rkX">とじる</button></div>`;
+ $('modal').classList.add('on');openId=null;$('sheet').scrollTop=0;
+ $('rkX').onclick=()=>{SE.tap();closeM()};const g=$('rkGo');if(g)g.onclick=()=>{SE.tap();closeM();ACF='rank';renderAch();goView('achievements')}}
+function renderAch(){
+ const done=ACH.filter(a=>st.ach[a.id]).length,cl=ACH.filter(a=>st.ach[a.id]===1),sum=cl.reduce((s,a)=>s+(a.rw||0),0),kcs=cl.reduce((s,a)=>s+(a.kc||0),0),nsp=cl.filter(a=>a.sp).length;
+ $('achhead').innerHTML=`<span><b>${done}</b> / ${ACH.length} 達成</span>`+(cl.length?`<button class="btn" id="claimAll">まとめて受け取る（${[nsp?`スペシャル${nsp}枚`:'',sum?`チケット${sum}枚`:'',kcs?`きゅん${fmtN(kcs)}`:''].filter(Boolean).join('・')}）</button>`:'');
+ if(!$('achTabs'))$('achlist').insertAdjacentHTML('beforebegin','<div class="achtabs" id="achTabs"></div>');
+ const cnt=k=>cl.filter(a=>k==='all'||achCat(a)===k).length;
+ $('achTabs').innerHTML=ACATS.map(([k,l])=>{const n=cnt(k);return `<button data-acat="${k}" aria-pressed="${ACF===k}">${l}${n?`<i>${n}</i>`:''}</button>`}).join('');
+ $('achTabs').onclick=e=>{const b=e.target.closest('[data-acat]');if(!b)return;SE.tap();ACF=b.dataset.acat;renderAch()};
+ const ord=ACH.filter(a=>ACF==='all'||achCat(a)===ACF).sort((x,y)=>{const k=a=>{const s=st.ach[a.id]||0;return s===1?0:s===0?1:2};return k(x)-k(y)});
+ $('achlist').innerHTML=ord.map(a=>{const s=st.ach[a.id]||0,v=Math.min(a.v(),a.n);
+  return `<li class="${s?'done':''}${s===1?' claim':''}">${MEDAL}<div class="at"><b>${esc(a.t)}</b><span>${esc(a.d)}</span><div class="cbar"><i style="width:${v/a.n*100}%"></i></div><small>${v} / ${a.n}</small></div><div class="ar">${a.sp?`<span class="rw spr">スペシャルカード</span>`:''}${a.rw?`<span class="rw">チケット×${a.rw}</span>`:''}${a.kc?`<span class="rw rwk">きゅん${fmtN(a.kc)}</span>`:''}${s===1?`<button class="btn mini2" data-claim="${a.id}">受け取る</button>`:s===2?'<span class="okd">達成</span>':''}</div></li>`}).join('')||'<li class="empty">この種類の実績はまだないよ</li>';
+ $('nbAch').textContent=cl.length||''}
+
+/* ===== v4.3 ライブ画面（ワンマン・全国ツアー・対バンのタブ） ===== */
+function vBgI(i,dy){return VIMG[i]?`url('${VIMG[i].src}')`:VART(i,VEN[i].out?((dy&&dy.wx)||'sun'):'')}
+function renderCpu(){const L=st.lv,rk=L.rk|0;unitsInit();if(!deckCards()&&st.bt.units.every(u=>u.every(x=>!x)))autoDeck();
+ const mx=Math.min(rk,VEN.length-1);if(L.sel==null||L.sel===TOUR||L.sel>mx||L.sel<0)L.sel=mx;
+ const vi=L.sel,V=VEN[vi],dy=lvDay(vi),gr=L.great>>vi&1,clr=vi<rk,d=deckCards();
+ $('lvClr').textContent=`${Math.min(rk,VEN.length)} / ${VEN.length}会場クリア`;
+ $('lvBan').innerHTML=`<button class="vban" id="vBan" style="--vc:${V.col}" aria-label="会場を変更（いまは${esc(V.s)}）"><span class="vbg5" style="background-image:${vBgI(vi,dy)}"></span><span class="vb5a"><small>STAGE ${String(vi+1).padStart(2,'0')}${V.boss?' ・ ラスボス':''}</small><em class="vst5 ${gr?'g':clr?'c':'n'}">${gr?'大成功済み':clr?'クリア済み':'挑戦中'}</em></span><span class="vb5b"><b>${esc(V.n)}</b><span class="vb5m">${esc(V.k)} ・ ${fmtN(V.cap)}人 ・ ${V.songs}曲</span><span class="vb5f">${starHTML(vi)}<span class="vchg">会場を変更 ›</span></span></span></button>`;
+ const u=curUnit(),cs=u.map(id=>id&&BY[id]&&owned(id)?BY[id]:null),uS=unitS(cs);
+ $('lvUt').innerHTML=[0,1,2].map(i=>`<button data-u5="${i}" aria-pressed="${st.bt.uSel===i}">ユニット${i+1}</button>`).join('');
+ $('lvU5').innerHTML=cs.map((c,i)=>`<button class="lvc${i?'':' ld'}" data-c5="${i}" aria-label="${i?'メンバー'+(i+1):'リーダー'}${c?'：'+esc(c.name):'（空き）'}">${utile(c,{lead:!i&&!!c,pw:c?uPow(c,uS):null})}</button>`).join('');
+ $('oshiSel').innerHTML=oshiOpts(st.bt.oshi);
+ if(!d){$('bunit').innerHTML=`<p class="uvwarn lvwarn">${ALLB.filter(c=>owned(c.id)).length>=5?`ユニット${st.bt.uSel+1}がまだ5枚そろっていないよ。「編成変更」から選んでね`:'カードを5枚持っていないとライブできないよ。ガチャで集めてね'}</p>`;$('lvDetS').textContent='くわしい情報';$('lvDetB').innerHTML='';$('bStart').disabled=true;$('bStart').innerHTML='ライブ開始';skipUI(false,vi);return}
+ const S=lvS(vi,dy,{fz:c=>fuseSteps(c.id),oshi:st.bt.oshi,ki:0,lead:d[0]}),Tg=LVT[vi],e=lvEst(d,S,V.songs,Tg),ts=slotStats(d,uS),Lk=LSK(d[0]),el=estLbl(e.p);lsPrep(d,S);
+ $('bunit').innerHTML=`<div class="lvinf"><div class="lvi"><small>成功見込み</small><b class="est ${el[1]}">${el[0]}</b></div><div class="lvi"><small>リーダースキル</small><b class="lvsk${Lk&&!S.lsOn?' off':''}">${Lk?esc(Lk.n):'なし'}</b>${Lk&&!S.lsOn?'<em>条件未達成</em>':''}</div></div>`;
+ $('lvDetS').innerHTML=`<span>客層 <b>${esc(G[dy.cg].s)}</b>${V.out?` ・ ${WX[dy.wx].e}${WX[dy.wx].n}`:''} ・ ミッション ★${starN(vi)}/3 ・ くわしく</span>`;
+ $('lvDetB').innerHTML=`<ul class="lvcond">${condTxt(vi,dy).map(x=>`<li>${x}</li>`).join('')}</ul>${Lk?`<p class="ldline">♛ <b>${esc(Lk.n)}</b>：${esc(Lk.d)}${S.lsOn?'':'<br><small>今のユニットでは条件を満たしていないよ</small>'}</p>`:'<p class="ldline">リーダーがMVカードなので、リーダースキルはなし</p>'}${misHTML(vi)}${statHTML(ts,0)}`;
+ $('bStart').disabled=false;$('bStart').innerHTML=`ライブ開始 ▶<small>${clr?(gr?'クリア済み':'はじめて大成功でチケット×1'):`はじめて成功でチケット×${LVREW[vi]}`}</small>`;
+ skipUI(false,vi)}
+function openVenues(){const L=st.lv,rk=L.rk|0;openId=null;const ng=VEN.filter((v,i)=>L.great>>i&1).length;
+ $('sheet').className='sheet vsel5';$('sheet').innerHTML=`<div class="trh"><h3>会場を選ぶ</h3><button class="pkx-c" id="vsX" aria-label="とじる">×</button></div><p class="vsum5">クリア <b>${Math.min(rk,VEN.length)}</b>/${VEN.length} ・ 大成功 <b>${ng}</b> ・ ★ <b>${starTot()}</b>/${VEN.length*3}</p>
+ <div class="vgrid5">${VEN.map((v,i)=>{const op=i<=rk,clr=i<rk,gr=L.great>>i&1;return `<button class="vcd5${op?'':' lock'}${L.sel===i?' on':''}" data-v5="${i}"${op?'':' disabled'} style="--vc:${v.col}"><span class="vbg5" style="background-image:${vBgI(i,L.day[i])}"></span><span class="vc5t"><small>STAGE ${i+1}</small>${L.sel===i?'<i>選択中</i>':''}</span><span class="vc5b"><b>${esc(v.s)}</b><span class="vcs5">${op?`<em class="${gr?'g':clr?'c':'n'}">${gr?'大成功':clr?'クリア':'挑戦中'}</em>${starHTML(i)}`:`<em class="l">🔒 ${esc(VEN[i-1].s)}をクリア</em>`}</span></span></button>`}).join('')}</div>`;
+ $('modal').classList.add('on');$('sheet').scrollTop=0;$('vsX').onclick=()=>{SE.tap();closeM()};
+ $('sheet').querySelector('.vgrid5').onclick=e=>{const b=e.target.closest('[data-v5]');if(!b||b.disabled)return;SE.sel();st.lv.sel=+b.dataset.v5;save();closeM();renderBattle()}}
+// 全国ツアー：タブの中に直接並べる
+function trCard5(t){const op=trOpen(t),o=trSt(t.id),dk=!!deckCards();
+ return `<div class="trc5${op?'':' lock'}"><div class="trbn5" style="--ta:${t.a};--tb:${t.b}"><span class="trt5"><small>${t.e}</small><b>${t.n}</b></span><span class="trbr"><span class="trst">${trDia(t.dif)}</span>${o.clr?`<em class="trok">制覇${o.clr>1?'×'+o.clr:'済み'}</em>`:''}</span></div>
+ ${op?`${trPath(t,o.cur,'next')}<div class="trft"><span><b>${o.cur?`${o.cur}公演連続成功中`:'第1公演から'}</b><small>最高 ${o.best}公演 ・ ${o.fc?`制覇ボーナス きゅん${fmtN(t.rp)}`:`初回制覇 チケット×${t.fc}`}</small></span><button class="btn trgo5" data-tgo="${t.id}"${dk?'':' disabled'}>${o.cur?(o.cur===4?'FINALへ':`第${o.cur+1}公演へ`):'挑戦する'}</button></div>`
+ :`<p class="trlk5">🔒 ${esc(t.cond)}で解放 ・ 初回制覇 チケット×${t.fc}</p>`}</div>`}
+function renderTourTab(){const rk=st.lv.rk|0,X=tourPrep(),dk=!!deckCards(),op=rk>=VEN.length;
+ $('trList').innerHTML=`${dk?'':'<p class="uvwarn lvwarn">ユニットが5枚そろっていないよ</p>'}${TRS.map(trCard5).join('')}<div class="trc5 ex${op?'':' lock'}"><div class="trbn5" style="--ta:#ff4f9e;--tb:#ffb020"><span class="trt5"><small>KAWAII LAB. NATIONAL TOUR</small><b>全国制覇ツアー</b></span><span class="trbr"><span class="trst">EX</span></span></div>
+ ${op?`<div class="trft"><span><b>${X.cur?`${X.cur}公演連続成功中`:'第1公演から'}</b><small>最高 ${X.best}公演 ・ 次は${esc(VEN[X.nx].s)} ・ 記録更新でチケット</small></span><button class="btn trgo5" data-tgo="ex"${dk?'':' disabled'}>${X.cur?`第${X.cur+1}公演へ`:'挑戦する'}</button></div>`:`<p class="trlk5">🔒 国立競技場でライブ成功で解放 ・ 終わりのない連続公演</p>`}</div>
+ <p class="note trn5">5公演連続で成功すると制覇。失敗すると第1公演から。公演のあいだに編成を変えてもOK。ツアーではスキップは使えないよ。</p>`}
+function openTours(){closeM();st.bt.mode='tour';save();dirty.battle=1;if(curView!=='battle')goView('battle');else renderBattle()}
+$('lvBan').onclick=e=>{if(e.target.closest('#vBan')){SE.sel();openVenues()}};
+$('lvUt').onclick=e=>{const b=e.target.closest('[data-u5]');if(!b||busy)return;SE.sel();st.bt.uSel=+b.dataset.u5;unitSync();save();renderBattle()};
+$('lvU5').onclick=e=>{if(e.target.closest('[data-c5]')){SE.tap();uvFrom='battle';goView('unit')}};
+$('trList').onclick=e=>{const b=e.target.closest('[data-tgo]');if(!b||b.disabled||busy)return;SE.tap();const id=b.dataset.tgo;if(id==='ex')live(TOUR);else tourLive(id)};
+// 開発者用：きゅん＋1万・全カード＋5枚（押す前のセーブは「元に戻す」用に保存）
+(()=>{const ok=()=>{const p=$('devPw');if(!p||p.value!=='0112'){devUI('パスワードがちがうよ');return false}return true};
+ const bak=()=>{try{if(!localStorage.getItem('kawalab-devbak'))localStorage.setItem('kawalab-devbak',localStorage.getItem('kawalab-gacha-v1')||JSON.stringify(st));return true}catch(e){devUI('保存できなかったので中止したよ');return false}};
+ const k=$('devK');if(k)k.onclick=()=>{if(!ok()||!bak())return;st.kira+=10000;save();try{SE.coin()}catch(e){}renderTix();devUI('きゅんを＋10,000したよ。「元に戻す」で押す前に戻せるよ')};
+ const c=$('devC5');if(c)c.onclick=()=>{if(!ok()||!bak())return;let n=0;CARDS.forEach(x=>{if(x.t==='s')return;addInv(x.id,x.r,5);n++});save();SE.sel();rerender();checkAch(true);devUI(`${n}種類のカードを元のレアで＋5枚ずつしたよ。「元に戻す」で押す前に戻せるよ`)}})();
+// 下のナビの実際の高さ（セーフエリア込み）を測って、ライブ開始・編成画面のボタンをその真上に固定する
+function navFit(){const t=document.querySelector('.tabs');if(t)document.documentElement.style.setProperty('--navReal',t.offsetHeight+'px')}
+navFit();addEventListener('resize',navFit,{passive:true});
+
+/* ===== v4.4 合成専用の画面（合成の処理は fuseOnce / lbDo をそのまま使う） ===== */
+let FZM='r';const FZS={},FZF={g:'',r:'',t:''};
+function lbAfter(c){if(curView==='fuse'){closeM();renderFuse()}else openCard(c.id,true)}
+function fzList(m){const out=[];for(const c of CARDS){if(c.t==='s'||!owned(c.id))continue;const tr=topR(c.id);
+  if(m==='r'){if(tr==='LR'&&!canFuse(c.id))continue}else if(m==='lb'){if(tr!=='LR'||lbOf(c.id)>=3)continue}else if(c.t!=='m'||tr!=='LR'||lbOf(c.id)<3)continue;
+  out.push(c)}return out}
+function fzCan(m,c){if(m==='r')return canFuse(c.id);const sp=(inv(c.id).LR||0)-1;return sp>0&&(m==='ls'||lbOf(c.id)<3)}
+function fzMat(m,c){if(m==='r'){const k=fuseCount(c.id);return k?`合成 ${k}回`:'素材不足'}return `素材 ×${Math.max(0,(inv(c.id).LR||0)-1)}`}
+function fzEmpty(m){return m==='r'?'強化できるカードがないよ':m==='lb'?'限界突破できるLRのカードがないよ。レアリティ強化でLRにしよう':'限界突破MAX（＋3）のメンバーカードがまだないよ'}
+function lbR(c,v){st.lb=st.lb||{};const o=st.lb[c.id];if(v)st.lb[c.id]=v;else delete st.lb[c.id];try{return card(c,{div:true,r:'LR'})}finally{if(o==null)delete st.lb[c.id];else st.lb[c.id]=o}}
+function renderFuse(){const m=FZM,cnt={};for(const k of ['r','lb','ls'])cnt[k]=fzList(k).filter(c=>fzCan(k,c)).length;
+ const fl=$('fzFl');if(!fl.dataset.ok){fl.dataset.ok=1;fl.querySelector('[data-ff=g]').insertAdjacentHTML('beforeend',[...new Set(CARDS.filter(c=>c.t!=='s').map(c=>c.g))].map(g=>`<option value="${g}">${esc((G[g]||{}).s||g)}</option>`).join(''))}
+ $('fzTab').innerHTML=[['r','レアリティ強化'],['lb','限界突破'],['ls','スキル厳選']].map(([k,l])=>`<button data-fm="${k}" aria-pressed="${m===k}">${l}${cnt[k]?`<i>${cnt[k]}</i>`:''}</button>`).join('');
+ $('fzCnt').textContent=`合成できる ${cnt[m]}種類`;
+ const L=fzList(m).filter(c=>(!FZF.g||c.g===FZF.g)&&(!FZF.r||topR(c.id)===FZF.r)&&(!FZF.t||c.t===FZF.t)),ok=c=>fzCan(m,c)?0:1;
+ L.sort((a,b)=>ok(a)-ok(b)||RK.indexOf(topR(a.id))-RK.indexOf(topR(b.id))||myPow(b)-myPow(a));
+ if(!FZS[m]||!L.some(c=>c.id===FZS[m]))FZS[m]=L.length?L[0].id:null;
+ $('fzGrid').innerHTML=L.length?L.map(c=>`<button class="fzi${fzCan(m,c)?' ok':''}${FZS[m]===c.id?' on':''}" data-fz="${c.id}" aria-label="${esc(c.name)}">${utile(c)}<em>${fzMat(m,c)}</em></button>`).join(''):`<p class="note fzemp">${fzEmpty(m)}</p>`;
+ renderFzPrev()}
+function renderFzPrev(){const m=FZM,c=FZS[m]&&BY[FZS[m]],g=$('fzGo'),al=$('fzAll'),K=m==='r'?'RARITY UP':m==='lb'?'LIMIT BREAK':'SKILL SELECT';
+ if(!c){$('fzPrev').innerHTML=`<div class="fzpv m-${m} emp"><small class="fzk">${K}</small><p>${fzEmpty(m)}</p></div>`;g.disabled=true;g.textContent=m==='r'?'合成する':m==='lb'?'限界突破する':'スキルを厳選する';al.hidden=true;return}
+ const iv=inv(c.id),tr=topR(c.id),n=lbOf(c.id),Lk=LSK(c),skn=Lk?esc(Lk.n):'なし（MVカード）',stp=r=>Math.max(0,RK.indexOf(c.r)-RK.indexOf(r));
+ let A,M,B,rows,can,btn,k=0;
+ if(m==='r'){const f=fuseFrom(c.id),ff=f||RK.slice().reverse().find(r=>r!=='LR'&&(iv[r]||0)>=1)||tr,u=upR(ff)||'LR';can=!!f;k=can?fuseCount(c.id):0;
+  const nt=RK.indexOf(u)<RK.indexOf(tr)?u:tr,pA=myPow(c),pB=Math.round((c.pT+stp(nt)*FZB)*(nt==='LR'?LBX[n]:1));
+  A=card(c,{div:true,r:ff});M=card(c,{div:true,r:ff});B=card(c,{div:true,r:u});
+  rows=[['レア',`${ff} → <b class="up">${u}</b>${nt===tr&&u!==tr?` <small>（いちばん上は${tr}のまま）</small>`:''}`],['パワー',pB>pA?`${pA} → <b class="up">${pB}</b>`:`${pA}（変わらない）`],['必要な素材',`同じカードの${ff} ×2`],['持っている数',`${ff} ${iv[ff]||0}枚${can?'':` ・ あと${Math.max(1,2-(iv[ff]||0))}枚`}`],['リーダースキル',`${skn} ・ 再抽選なし`]];
+  btn=can?`${ff}×2 → ${u}に合成`:'素材が足りないよ'}
+ else{const sp=(iv.LR||0)-1;
+  if(m==='lb'){can=sp>0&&n<3;A=lbR(c,n);M=lbR(c,0);B=lbR(c,n+1);
+   rows=[['凸段階',`LR＋${n} → <b class="up">LR＋${n+1}</b>${n+1>=3?' <b class="mx">MAX</b>':''}`],['パワーボーナス',`${n?LBT[n]:'なし'} → <b class="up">${LBT[n+1]}</b>`],['パワー',`${myPow(c)} → <b class="up">${Math.round((c.pT+stp('LR')*FZB)*LBX[n+1])}</b>`],['必要な素材','同じカードのLR ×1'],['持っている数',`LR ${iv.LR||0}枚（使えるのは${Math.max(0,sp)}枚）`],['リーダースキル',c.t==='m'?`${skn} → <b class="up">候補3つから選びなおし</b>`:'なし（MVカード）']];
+   btn=can?`限界突破する（＋${n+1}）`:'同じLRがもう1枚必要だよ'}
+  else{can=sp>0;A=lbR(c,3);M=lbR(c,0);B=lbR(c,3);
+   rows=[['凸段階','LR＋3 MAX（変わらない）'],['パワー',`${myPow(c)}（変わらない）`],['必要な素材','同じカードのLR ×1'],['持っている数',`LR ${iv.LR||0}枚（使えるのは${Math.max(0,sp)}枚）`],['リーダースキル',`<b class="up">${skn}</b> → 候補3つ＋いまのスキルから選ぶ`]];
+   btn=can?'スキルを厳選する':'同じLRがもう1枚必要だよ'}}
+ $('fzPrev').innerHTML=`<div class="fzpv m-${m}"><small class="fzk">${K}</small><div class="fzrow"><div class="fzc">${A}</div><span class="fzop">＋</span><div class="fzc fzm">${M}<em>素材</em></div><span class="fzop">→</span><div class="fzc fzb">${B}</div></div><b class="fzn">${esc(c.name)}</b>${m==='ls'?'<p class="fzls">パワーと凸段階はそのまま。リーダースキルだけを選びなおすよ</p>':''}<dl class="fzd">${rows.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
+ g.disabled=!can;g.textContent=btn;al.hidden=!(m==='r'&&k>1);if(!al.hidden)al.textContent=`まとめて（${k}回）`}
+$('fzTab').onclick=e=>{const b=e.target.closest('[data-fm]');if(!b||busy)return;SE.sel();FZM=b.dataset.fm;renderFuse()};
+$('fzGrid').onclick=e=>{const b=e.target.closest('[data-fz]');if(!b||busy)return;SE.tap();FZS[FZM]=b.dataset.fz;$('fzGrid').querySelectorAll('.fzi.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderFzPrev();
+ const p=$('fzPrev'),sc=$('scr');if(p&&sc&&p.getBoundingClientRect().top<0)sc.scrollTo({top:Math.max(0,sc.scrollTop+p.getBoundingClientRect().top-80),behavior:RM?'auto':'smooth'})};
+$('fzFl').onchange=e=>{const s=e.target;if(!s.dataset||!s.dataset.ff)return;FZF[s.dataset.ff]=s.value;renderFuse()};
+$('fzGo').onclick=()=>{if(busy)return;const c=BY[FZS[FZM]];if(!c||!fzCan(FZM,c))return;if(FZM==='r'){SE.tap();const r=fuseOnce(c.id);if(!r)return;save();fuseFx(c,r[0],r[1],1)}else lbDo(c)};
+$('fzAll').onclick=()=>{if(busy||FZM!=='r')return;const c=BY[FZS[FZM]];if(!c)return;SE.tap();let first=null,k=0,x;while((x=fuseOnce(c.id))){if(!first)first=x[0];k++}save();if(k)fuseFx(c,first,topR(c.id),k)};
 
 }
 </script>
